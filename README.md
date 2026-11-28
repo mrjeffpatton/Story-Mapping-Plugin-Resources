@@ -9,6 +9,6 @@ WebP, under 400px wide and no more than 400px tall (never enlarged), roughly 3â€
 
 The plugin loads them by web address through jsDelivr, for example:
 
-    https://cdn.jsdelivr.net/gh/mrjeffpatton/story-mapping-plugin-resources@main/inline-images/team-at-the-wall-sketch.webp
+    https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@main/inline-images/team-at-the-wall-sketch.webp
 
 They're generated from the plugin's `shared/images/` folder by `shared/scripts/make_inline_images.py`.
