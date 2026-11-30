@@ -1,0 +1,12 @@
+{
+  "name": "story-mapping",
+  "owner": { "name": "Jeff Patton", "url": "https://jpattonassociates.com" },
+  "plugins": [
+    {
+      "name": "story-mapping",
+      "source": "./plugin",
+      "version": "0.9.0",
+      "description": "Jeff Patton's story mapping, from the author of User Story Mapping. It helps you do the thinking; it doesn't do it for you."
+    }
+  ]
+}

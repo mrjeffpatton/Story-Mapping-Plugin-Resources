@@ -1,0 +1,76 @@
+---
+name: understand-users
+description: Helps someone (or a group) understand their users more deeply — identify user types by differences that make a difference (including systems and AI agents), build profiles, and optionally create proto-personas — and record them as user cards with pictures above the story map. Use when someone says "who are our users", "user types", "personas", "proto-persona", "user profiles", "segment our users", or after framing a story.
+---
+
+# Understand Users
+
+Step 2 on the story mapping path. Help them build simple, honest user models: who the story is about, how they differ in ways that matter, and what we believe versus what we know about them. User models hang above the map as cards.
+
+## Before you start
+
+Do the **standard start** in `../../shared/core-principles.md` (§0; paths are relative to this skill's base directory). Also read `references/user-models.md`.
+
+**Requires: Big Story.** We need to know what's being proposed and whose problem it solves before we can tell which users matter.
+
+*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+
+## Open
+
+One sentence: you'll help them describe the people (and systems) in their story, separate what they know from what they believe, and keep only what changes the design. **Offer to explain first** (core principles §2), with buttons: **Explain it first** · **I know it — let's go**. If they want it, use "Users: types, profiles, and proto-personas" in `../../shared/explanations.md`. Suggest they have fun with it — names, pictures, and personalities make users memorable, and that makes the map better. Ask whether they have research, interview notes, analytics, or existing personas to read first; play back what you find rather than copying it in.
+
+## 1. Identify user types
+
+Start from the users named in the frame. Ask who else is involved: people who use it, people who pay or choose it, people affected by it, administrators, collaborators — and **systems or AI agents** that do part of the work.
+
+**Look hard for systems and agents.** Don't add one by default, but don't miss one either. Read the frame and the idea for work no person does: recommending or matching, scheduling, sending reminders or notifications, syncing with another service, deciding something automatically, an AI assistant acting for someone. When you spot one, suggest it as a user type and say what it does in the story ("Something has to pick what to watch when you're both in the room — is that a recommendation system we should map?").
+
+Separate types by **differences that make a difference** in how or why they'd use the solution: goals and motivations; responsibilities or role; place and time of use; collaborators; organization size and type. Challenge lumping ("Would a first-time parent and a parent of four really use it the same way?"), splitting on irrelevant differences, and "everyone." Ask which type is primary — the one whose story you'd tell first.
+
+Each type gets a **type card**: a short bold title and a short description, kept small, with its picture inside the card (a stick figure in Jeff's pen style for a person, a droid for a system or agent). Show them as a small row of cards, each with the label **User type** above it.
+
+## 2. Profile the types that matter
+
+For each important type, ask one question at a time (core principles §2c), filling the profile card's three sections:
+- **About** — relevant general information: background, expertise, technology skills.
+- **Behavior** — what they do routinely where this solution matters; how often; with whom; where; other tools; workarounds.
+- **Motivations** — pains to avoid, obstacles in the way, rewards and joys.
+
+The profile is a canvas: name and user type across the top, then a 2×2 — **Picture** upper left, **About** upper right, **Behavior** lower left, **Motivations** lower right — with the label **User profile** above it.
+
+Fill the profile the house way (core principles §8): short bold phrases and real lists, not paragraphs. Apply the **relevancy test** to every detail — *"Pass the relevancy test. If noting it wouldn't change what you build, leave it out."*: *Would knowing this change the way we design or build the solution?* If not, leave it out. **Speak in examples** — not "tech savvy" but "keeps three calendar apps synced and complains when they don't match."
+
+Challenge every behavior and desire claim: "How do you know? Have you watched them? Talked to them? Seen data?" Record facts with sources and assumptions with confidence and cost if wrong. Claims about future behavior ("they'll check it daily") are always assumptions. In a group, ask the people closest to real users first, and treat disagreement as a sign of what nobody really knows yet.
+
+## 3. Offer to personify (optional)
+
+Offer a persona for the primary type: an example person built from the profile gives the team a shared design target. Built on beliefs rather than research, it's a **proto-persona** (persona hypothesis) — say so on the card. It uses the same canvas as a profile, with the label **Proto-persona** above it, and its name and user type across the top. Personas make most sense for large, diverse, changing user groups; with a handful of users they know by name, profiles are enough.
+
+If yes: let them pick the name and the representative details (offer labeled examples if they're stuck — have fun with names). Then ask which beliefs in it are riskiest and what could check them.
+
+## 4. Pictures
+
+Cards have pictures:
+- **User types** get a stick figure and **user profiles** a head-and-shoulders figure, both in Jeff's own pen style (`../../shared/pen-style.md`). **Proto-personas** get a manga picture in the house art style (`../../shared/art-style.md`).
+- **Tailor every figure to the person they're imagining.** Choose the pose, prop and hair that say who this is (the nurse with a clipboard, the courier with a parcel, the grandparent with a cane), and record it on the card as `Figure: pose …; props …; hair …` so it's drawn the same way every time. Say the choice in a playful line ("Front Desk gets a headset — she's on the phone half the day").
+- **When it needs real choices** (a likeness from a description they give, a new pose, a group), draw two or three options (A, B, C) with `scripts/jeff_figures.py`, show them side by side, and ask: **"Is this the right direction? Which do you like best?"** Wait for their answer before drawing more. Never draw a likeness from a photo of a real person; work from a description of their features.
+- Offer to help them choose one: they can paste or attach an image, or point to one on their computer. Save it next to the map file (e.g., `pictures/dana.jpg`) and reference it with **Picture**. Don't search the web for photos of real people; suggest illustrations, stock images they have rights to, or the default house-style picture.
+- **Systems and AI agents** get a robot from the plugin's own cast of original droids (see the reference) — pick the one whose personality fits the system's job and say why in a playful line. Don't draw droids or characters from films or other franchises.
+
+## Show and confirm
+
+**Confirm by looking.** Put each user card on the evidence board, below the epic canvas, which stays where it is. Use the real card in Jeff's style (type, profile, or persona; see `../../shared/visuals.md`). Every card has a small label above it saying what kind it is (User type, User profile, Proto-persona), so people can tell them apart at a glance. Your suggestions they haven't kept yet have a dashed outline. Never use tags, and never the word "draft".
+
+Then ask straight out: "Does this look right? What have I got wrong? What's missing?" Then ask, with buttons: **Keep them all for now** · **Let's go through them** · **Throw them away** (core principles §1). Record what they keep, log your suggestions in **Claude's Suggestions**, and redraw those cards with a plain outline straight away. Never fall back to a text list of the card's fields.
+
+If the board is a Claude Whiteboard or Design canvas, add: "You can change anything right on the card. I'll read your changes back and record them." Then read their edits, play back what changed, and record the version they kept.
+
+**Watch for ripple effects** (core principles §2e). What people say about their users often changes the opportunity/epic canvas and the hypothesis. A user type might turn out to be two types. The problem might be different from what we thought. The people who most need this might not be the ones named in the frame. When that happens, say so right away, show the canvas or hypothesis before → after, and ask whether they agree. Then offer the confidence question again.
+
+## Record
+
+Write each user they've kept to **## Users** using the card formats in the file-format guide (`Card: type | profile | persona`, `Kind: person | system | agent`, `Picture`, `Droid`, About, Behavior, Motivations). Add facts/assumptions, decisions, discussions, and a Change Log line.
+
+## End
+
+Summarize, list key assumptions about users, and ask if they're ready to **build-the-backbone** — a high-level map of the story. If how users cope today is uncertain and today's journey isn't already a waiting discussion, suggest **map-todays-journey** — without pushing; if they skip it, record it as a skipped discussion.

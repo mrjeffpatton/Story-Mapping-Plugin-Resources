@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How's story mapping going? · A note for Jeff Patton</title>
+<meta name="description" content="Send Jeff Patton an anonymous usage note from the story mapping plugin, and tell him how it's going.">
+<style>
+:root{--ink:#1f2328;--muted:#6b6b6b;--line:#e3e0d8;--paper:#faf8f3;--green:#2f8a4a;--lightgreen:#cfe9d4;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 .4rem}
+h2{font-size:1.3rem;margin:2.2rem 0 .6rem}
+.lede{font-size:1.1rem;margin:.2rem 0 1rem}
+.by{color:var(--muted);font-size:.9rem;margin:0 0 1.6rem}
+blockquote{margin:1.6rem 0;padding:.4rem 0 .4rem 1.1rem;border-left:5px solid var(--green);font-size:1.2rem;line-height:1.45}
+blockquote b{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:6px;padding:1rem 1.1rem;margin:.6rem 0}
+.note-row{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid #f0ede6}
+.note-row:last-child{border-bottom:0}
+.note-row input{margin-top:.3rem;accent-color:var(--green)}
+.note-row label{flex:1}
+.note-row .k{font-weight:600}
+.note-row .v{color:#3a3f44}
+.steps{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.3rem;font-size:.88rem}
+.steps span{display:inline-flex;align-items:center;gap:.35rem}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--green);background:#fff;display:inline-block}
+.dot.open{background:var(--lightgreen)}.dot.done{background:var(--green)}
+.small{font-size:.88rem;color:var(--muted)}
+.none{background:#fff8d6;border:1px solid #e8d27a;border-radius:6px;padding:.8rem 1rem}
+label.f{display:block;font-weight:600;margin:1.1rem 0 .3rem}
+label.f small{font-weight:400;color:var(--muted)}
+textarea,input[type=email]{width:100%;font:inherit;padding:.6rem .7rem;border:1px solid #cfcac0;border-radius:6px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:.55rem;align-items:flex-start;margin:.7rem 0}
+.check input{margin-top:.3rem;accent-color:var(--green)}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+button{font:inherit;font-weight:600;border-radius:6px;padding:.7rem 1.2rem;cursor:pointer;border:2px solid var(--green)}
+button.primary{background:var(--green);color:#fff}
+button.secondary{background:#fff;color:var(--green)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.status{font-size:.92rem}
+.thanks{display:none;background:#eaf6ec;border:1px solid #b9dcc0;border-radius:8px;padding:1.2rem 1.3rem;margin-top:1.4rem}
+.thanks h2{margin-top:0}
+details{margin-top:.8rem}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem;background:#f4f2ec;border-radius:6px;padding:.7rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>How's story mapping going?</h1>
+  <p class="lede">I'm practicing what I preach. This plugin is my release to learn, and I'd really like some data on how it's going for you.</p>
+  <p class="by">Jeff Patton, author of <i>User Story Mapping</i></p>
+
+  <h2>What you'd send</h2>
+  <p>This is everything in your usage note. It says which steps and skills you've used and how far along you are. It doesn't include anything about your idea: no titles, cards, users, names or notes. Untick anything you'd rather leave out.</p>
+  <div id="note" class="card"></div>
+
+  <blockquote><b>Data tells me what happened, but not why.</b>It'll take some subjective stuff to pair with the objective stuff you just sent for me to really make it better.</blockquote>
+
+  <h2>Tell me how it's going</h2>
+  <p class="small">All optional. A sentence or two helps a lot.</p>
+  <label class="f" for="good">What's working for you?</label>
+  <textarea id="good" placeholder="The part that clicked, the moment it was worth it…"></textarea>
+  <label class="f" for="bad">What's getting in your way, or what did you expect that didn't happen?</label>
+  <textarea id="bad" placeholder="Where you got stuck, confused, or bored…"></textarea>
+
+  <label class="f" for="email">Your email <small>(optional, only if you'd like me to contact you to talk)</small></label>
+  <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+  <div class="check"><input id="ok" type="checkbox"><label for="ok">Yes, it's OK for Jeff to contact me to talk about how it's going.</label></div>
+
+  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+  <div class="actions">
+    <button id="send" class="primary" type="button">Send it to Jeff</button>
+    <button id="copy" class="secondary" type="button">Copy it instead</button>
+    <span id="status" class="status" role="status"></span>
+  </div>
+  <p class="small">Nothing is sent until you press <b>Send it to Jeff</b>. Your email is used only to contact you, and only if you tick the box.</p>
+
+  <div id="thanks" class="thanks">
+    <h2>Thank you.</h2>
+    <p>That's a small win for me: I learned something for the price of your minute. If you left your email, I may get in touch to hear the <i>why</i> behind it.</p>
+  </div>
+
+  <details><summary>See exactly what will be sent</summary><pre id="raw"></pre></details>
+
+  <footer>Story mapping plugin by Jeff Patton · <a href="https://jpattonassociates.com">jpattonassociates.com</a></footer>
+</main>
+
+<script>
+// ---- Jeff: set one of these before publishing ----------------------------------------------
+// endpoint: the Google Apps Script web app (usage/apps-script.gs) that appends each note to Jeff's
+//           "Story Mapping Plugin — Usage Notes" sheet. It ends in /exec.
+// email:    fallback for the Send button when there's no endpoint.
+const CONFIG = { endpoint: "https://script.google.com/macros/s/AKfycby8lC5_QrW1yPEa3-vDAQV78R_050nkRWp5WcIPXHV90gZV6UkEyyLFdxtOzKnolZpr/exec", email: "" };
+// ---------------------------------------------------------------------------------------------
+
+const ORDER = ["Get some context","Frame your idea","Dig deeper on users","Map the solution","Expand the map",
+  "Create your release strategy","Development strategy & build","Release and learn",
+  "Map your users' journey today","Envision your solution","Identify metrics","Test confidence & find your next best test"];
+
+function decode(){
+  const m = location.hash.match(/[#&]n=([A-Za-z0-9_-]+)/);
+  if(!m) return null;
+  try{
+    let b = m[1].replace(/-/g,"+").replace(/_/g,"/"); while(b.length % 4) b += "=";
+    const bytes = Uint8Array.from(atob(b), c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }catch(e){ return null; }
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const note = decode();
+
+// one row per thing in the note, each with a checkbox
+const ROWS = note ? [
+  ["plugin", "Plugin version", note.plugin],
+  ["dates", "When", `started ${note.started || "?"}, last worked on ${note.last || "?"} · ${note.working_days ?? "?"} working days`, ["started","last","working_days"]],
+  ["ideas_in_folder", "Story maps in the folder", note.ideas_in_folder],
+  ["now", "Where you are", note.now],
+  ["steps", "Progress", null],
+  ["skills_used", "Skills used", (note.skills_used||[]).join(", ") || "none recorded"],
+  ["board", "Evidence board", note.board || "not recorded"],
+  ["map_size", "Map size", note.map_size ? `${note.map_size.activities} activities, ${note.map_size.steps} steps, ${note.map_size.details} details` : ""],
+  ["releases", "Releases planned", note.releases],
+  ["built_with_claude", "Built with Claude", note.built_with_claude ? "yes" : "no"],
+  ["discussions_waiting", "Discussions still waiting", note.discussions_waiting],
+  ["idea", "Anonymous idea id", note.idea + " (lets me tell notes about the same idea apart; it can't be turned back into anything)"],
+] : [];
+
+const box = document.getElementById("note");
+if(!note){
+  box.outerHTML = '<div class="none"><b>No usage note came with this link.</b> That\'s fine: you can still tell me how it\'s going below. To include one, ask Claude: "Make a usage note for Jeff."</div>';
+}else{
+  box.innerHTML = ROWS.map(([key,label,val],i) => {
+    let v = val;
+    if(key === "steps"){
+      v = '<div class="steps">' + ORDER.filter(k => note.steps && k in note.steps).map(k => {
+        const st = note.steps[k]; const cls = st === "done" ? "done" : st === "open" ? "open" : "";
+        return `<span><i class="dot ${cls}"></i>${esc(k)}</span>`; }).join("") + "</div>";
+    } else v = esc(v ?? "");
+    return `<div class="note-row"><input type="checkbox" id="r${i}" data-key="${key}" checked><label for="r${i}"><span class="k">${esc(label)}</span><br><span class="v">${v}</span></label></div>`;
+  }).join("");
+}
+
+function payload(){
+  const kept = {};
+  if(note){
+    kept.v = note.v;
+    document.querySelectorAll(".note-row input").forEach(cb => {
+      if(!cb.checked) return;
+      const row = ROWS.find(r => r[0] === cb.dataset.key);
+      (row[3] || [row[0]]).forEach(k => { if(k in note) kept[k] = note[k]; });
+    });
+  }
+  const ok = document.getElementById("ok").checked;
+  const email = document.getElementById("email").value.trim();
+  return {
+    note: note ? kept : null,
+    working: document.getElementById("good").value.trim(),
+    in_the_way: document.getElementById("bad").value.trim(),
+    contact_ok: ok && !!email,
+    email: ok ? email : "",
+    sent_at: new Date().toISOString().slice(0,10),
+    website: document.getElementById("website").value
+  };
+}
+function refreshRaw(){ document.getElementById("raw").textContent = JSON.stringify(payload(), null, 2); }
+document.addEventListener("input", refreshRaw); document.addEventListener("change", refreshRaw); refreshRaw();
+
+function asText(p){
+  const lines = ["Story mapping plugin: a note for Jeff", ""];
+  if(p.note) lines.push("Usage note:", JSON.stringify(p.note, null, 2), "");
+  if(p.working) lines.push("What's working:", p.working, "");
+  if(p.in_the_way) lines.push("What's in the way:", p.in_the_way, "");
+  lines.push(p.contact_ok ? `OK to contact me: ${p.email}` : "Please don't contact me.");
+  return lines.join("\n");
+}
+const status = document.getElementById("status");
+function done(){ document.getElementById("thanks").style.display = "block"; status.textContent = ""; document.getElementById("send").disabled = true; }
+
+document.getElementById("send").onclick = async () => {
+  const p = payload();
+  if(document.getElementById("email").value.trim() && !document.getElementById("ok").checked){
+    status.textContent = "Tick the box if you'd like me to contact you (otherwise your email isn't sent).";
+  }
+  if(CONFIG.endpoint){
+    status.textContent = "Sending…";
+    try{
+      // text/plain keeps this a "simple" request, which Google Apps Script accepts from another site
+      const body = JSON.stringify(p);
+      try{
+        const r = await fetch(CONFIG.endpoint, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body, redirect:"follow"});
+        const j = await r.json();
+        if(!j.ok) throw new Error(j.error || "not ok");
+      }catch(e){
+        if(e instanceof TypeError){ await fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body}); }
+        else throw e;
+      }
+      done();
+    }catch(e){
+      status.textContent = "That didn't go through. Try again, or use Copy it instead and email it.";
+    }
+  }else if(CONFIG.email){
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Story mapping plugin: a note for Jeff")}&body=${encodeURIComponent(asText(p))}`;
+    done();
+  }else{
+    status.textContent = "Sending isn't set up yet. Use Copy it instead.";
+  }
+};
+document.getElementById("copy").onclick = async () => {
+  try{ await navigator.clipboard.writeText(asText(payload())); status.textContent = "Copied. Paste it into an email to Jeff."; }
+  catch(e){ status.textContent = "Couldn't copy. Open “See exactly what will be sent” and copy it from there."; }
+};
+</script>
+</body>
+</html>

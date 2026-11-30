@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Mapping Plugin</title>
+<meta name="description" content="Jeff Patton's story mapping plugin for Claude. Use a story map to explore your idea, find the holes, test the risks, and release it as a series of small wins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, but a working tool: warm, plain, a little dry, like Jeff in a workshop
+   IDEA   the page is a story map on a wall: index cards with heavy coloured edges, Begin circle, End stop sign
+   PICTURE the plugin's own journey laid out as a story map in the house palette, a pen stick figure as the user
+   COLOUR white wall, near-black ink; activity orange leads, step blue supports, the detail palette as accents
+   TYPE   Figtree for headings and text, Kalam (marker on a card) for card text
+   LAYOUT title and download across the top, the map full width beneath; phone: title, map (scrolls sideways), download */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171b);--ink:light-dark(#1b1c1f,#eceae6);--soft:light-dark(#5b5d63,#a9abb1);--rule:light-dark(#e4e2de,#2c2f35);--panel:light-dark(#f6f5f2,#1d2025);
+--act:#ee8a2a;--actbg:light-dark(#fff1e2,#2e2216);--step:#2f7fd8;--stepbg:light-dark(#e9f2fd,#17243a);
+--good:#d0a018;--goodbg:light-dark(#fff8dc,#2c2714);--better:#3a9e5a;--betterbg:light-dark(#e8f6ec,#15291d);
+--best:#8a5cc7;--bestbg:light-dark(#f2ecfb,#251c33);--rec:#d6504b;--recbg:light-dark(#fdecea,#33191a);
+--go:#5fbf77;--stop:#ef8b86}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);text-wrap:balance;margin-bottom:18px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 44px;align-items:center}
+.photo{margin:0}
+.photo img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:6px}
+.lede{font-size:19px;max-width:38em;margin-top:16px}
+.by{color:var(--soft);font-size:15px;margin-top:10px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px;text-decoration:none;border:2px solid var(--ink)}
+.btn:hover{background:var(--act);border-color:var(--act);color:#1b1c1f}
+.btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid var(--step);outline-offset:3px}
+.btn.alt{background:transparent;color:var(--ink);font-size:16px;min-height:44px}
+.btn.alt:hover{background:var(--panel);color:var(--ink);border-color:var(--ink)}
+.small{font-size:14px;color:var(--soft)}
+/* the map */
+.mapband{padding-top:8px}
+.scroll{overflow-x:auto;padding-bottom:8px}
+.map{display:grid;grid-template-columns:48px repeat(5,minmax(140px,1fr)) 48px;gap:0 8px;min-width:860px;max-width:1080px;margin:0 auto;align-items:start}
+.lane{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin-bottom:6px}
+.lab{font-size:13px;color:var(--soft);align-self:start;padding-top:4px;line-height:1.2}
+.card{background:var(--c);border-left:5px solid var(--e);padding:5px 8px 6px;font:700 14.5px/1.2 Kalam,cursive;color:var(--ink);text-align:left;min-height:38px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.card small{font:600 11px/1 Figtree,sans-serif;color:var(--soft);letter-spacing:.02em}
+.col{display:flex;flex-direction:column;gap:5px}
+.a{--c:var(--actbg);--e:var(--act)}.s{--c:var(--stepbg);--e:var(--step)}.g{--c:var(--goodbg);--e:var(--good)}
+.b{--c:var(--betterbg);--e:var(--better)}.x{--c:var(--bestbg);--e:var(--best)}.r{--c:var(--recbg);--e:var(--rec)}
+.begin,.end{width:42px;height:42px;display:grid;place-items:center;font:800 10px Figtree,sans-serif;color:#10301a}
+.begin{border-radius:50%;background:var(--go)}
+.end{background:var(--stop);color:#6b1210;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.user{grid-column:2/4;display:flex;gap:10px;align-items:flex-end;background:var(--bg);border:1.5px solid var(--rule);padding:5px 10px;max-width:300px}
+.user svg{width:32px;height:42px;flex:none}
+.user b{display:block;font:700 15px/1.15 Kalam,cursive}
+.user span{font-size:13px;color:var(--soft)}
+.slice{grid-column:1/-1;border-top:2px dashed var(--soft);margin:4px 0 8px;padding-top:4px;font-size:13px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:14px;height:14px;border-left:5px solid var(--e);background:var(--c);vertical-align:-2px;margin-right:6px}
+/* sections */
+.alt-bg{background:var(--panel)}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.pt{background:var(--bg);border-left:6px solid var(--e);padding:16px 18px}
+.pt p{margin:8px 0 0;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.chat{border:1.5px solid var(--rule);background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{padding:12px 14px;border-radius:12px;font-size:16px;max-width:92%}
+.msg.c{background:var(--panel)}
+.msg.u{background:var(--stepbg);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:8px}
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.box{background:var(--bg);border:1.5px solid var(--rule);padding:20px}
+.box ol{padding-left:20px;margin:10px 0 0}
+.box li{margin-bottom:10px}
+.cmd{display:flex;gap:8px;align-items:stretch;margin-top:6px}
+.cmd code{flex:1;background:var(--panel);border:1px solid var(--rule);padding:10px 12px;font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.copy{flex:none;min-width:64px;min-height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer;border-radius:4px}
+.copy:hover{background:var(--panel)}
+.quote{font:700 clamp(22px,2.6vw,30px)/1.25 Kalam,cursive;border-left:7px solid var(--act);padding:4px 0 4px 18px;margin:0 0 16px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){.top,.two,.install{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lede{font-size:17px}.btn{width:100%;justify-content:center}.photo img{max-height:240px}}
+@media(prefers-reduced-motion:no-preference){.map .card{animation:pin .5s ease-out both;animation-delay:calc(var(--i,0)*40ms)}@keyframes pin{from{opacity:0;transform:translateY(-6px) rotate(-1.5deg)}}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Story map your idea, with Claude as your coach</h1>
+      <p class="lede">A Claude plugin that helps you use a story map the way I would: to explore your idea, find the holes in your thinking, spot the risks worth testing, decide what to measure, and release it as a series of small wins.</p>
+      <p class="by">By Jeff Patton, author of <i>User Story Mapping</i> · Early release, v0.9.0</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/releases/latest/download/story-mapping.zip">Download the plugin</a>
+        <a class="btn alt" href="#install">How to install it</a>
+      </div>
+      <p class="small">Works in the Claude app and in Claude Code.</p>
+    </div>
+    <figure class="photo"><img src="high-five.jpg" width="1100" height="733" alt="A woman high-fives a robot in front of a story map on a whiteboard"></figure>
+  </div>
+</header>
+
+<section class="band mapband" aria-label="What the plugin covers, as a story map">
+  <div class="wrap">
+    <div class="scroll">
+      <div class="map" id="map"></div>
+    </div>
+    <div class="key">
+      <span><i class="a"></i>Activity</span><span><i class="s"></i>Step (a skill)</span><span><i class="g"></i>What you get</span>
+      <span><i class="b"></i>Better</span><span><i class="x"></i>Best</span><span><i class="r"></i>When things go wrong</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt-bg">
+  <div class="wrap">
+    <h2>What it helps you do</h2>
+    <div class="grid5">
+      <div class="pt a"><h3>Explore your idea</h3><p>Frame who it's for, the problem, and why it matters, then tell the whole story of using it.</p></div>
+      <div class="pt s"><h3>Find the holes</h3><p>Walk the map step by step. The gaps in your thinking show up as gaps on the wall.</p></div>
+      <div class="pt r"><h3>Spot the risks</h3><p>Check your confidence, name your riskiest assumptions, and find the next best test for each.</p></div>
+      <div class="pt b"><h3>Know what to measure</h3><p>Find where to watch for real changes in what people do, and the one metric that matters.</p></div>
+      <div class="pt x"><h3>Release small wins</h3><p>Slice the map into small, successful releases, starting with one you'll learn from.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>It helps you map. It doesn't map for you.</h2>
+      <p>Claude asks questions one at a time, shows back what it heard, and confirms you mean the same thing before moving on. It makes lots of suggestions. It also asks "Are you sure? How do you know?" when you state something about people or technology that you haven't actually seen. You'll still do the thinking. Sorry about that.</p>
+      <ul class="plain">
+        <li><b>An evidence board</b>, like the ones in detective movies, that grows as you work. View it as a web page, a Claude Whiteboard, or in Miro, FigJam or Mural.</li>
+        <li><b>Your map stays yours.</b> It's a plain Markdown file on your own drive that you can read and edit.</li>
+        <li><b>Pick up where you left off.</b> A progress map shows where you are, even days later.</li>
+        <li><b>On your own or with a room full of people.</b> Built for both.</li>
+      </ul>
+    </div>
+    <div class="chat" aria-label="How a first session starts">
+      <div class="msg u">Help me story map my idea.</div>
+      <div class="msg c">Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?</div>
+      <div class="chips"><span>Explain it first</span><span>I know it, let's start</span></div>
+      <div class="msg c">We'll be using an evidence board, just like you've seen lots of times in detective movies…</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt-bg" id="install">
+  <div class="wrap">
+    <h2>Install it</h2>
+    <div class="install">
+      <div class="box">
+        <h3>In the Claude app</h3>
+        <ol>
+          <li><a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/releases/latest/download/story-mapping.zip">Download the plugin file</a> (story-mapping.zip).</li>
+          <li>In the Claude desktop app, open your plugins and upload the file.</li>
+          <li>Start a new chat and say <b>"Help me story map my idea."</b></li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>In Claude Code</h3>
+        <ol>
+          <li>Add the marketplace:
+            <div class="cmd"><code id="c1">/plugin marketplace add mrjeffpatton/Story-Mapping-Plugin-Resources</code><button class="copy" data-for="c1">Copy</button></div></li>
+          <li>Install the plugin:
+            <div class="cmd"><code id="c2">/plugin install story-mapping@story-mapping</code><button class="copy" data-for="c2">Copy</button></div></li>
+          <li>Say <b>"Help me story map my idea."</b></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>It's early. Tell me how it goes.</h2>
+      <p>This is a soft release. I'm testing it with people like you before it goes anywhere public. When you finish a release or save your place, the plugin will offer to send me an anonymous note about how you used it. It's opt-in, and it never includes anything about your idea.</p>
+      <p><a href="https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/usage/">Send a note</a> · <a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/issues">Report a problem</a></p>
+    </div>
+    <div>
+      <p class="quote">Data tells me what happened, but not why.</p>
+      <p class="small">So if something's working, or getting in your way, I'd really like to hear about it.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Story Mapping Plugin for Claude · Jeff Patton</span>
+    <span><a href="https://www.jpattonassociates.com">jpattonassociates.com</a> · <a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const cols = [
+    {a:'Frame it', s:['Frame the story','Test confidence'], d:[['g','Opportunity/epic canvas'],['g','A hypothesis to test']]},
+    {a:'Know your users', s:['Understand users','Map today’s journey'], d:[['g','User types, profiles, proto-personas'],['g','Pains, joys and workarounds']]},
+    {a:'Map the solution', s:['Build the backbone','Expand the map'], d:[['g','Good enough'],['b','Better'],['x','Best'],['r','What goes wrong']]},
+    {a:'Plan releases', s:['Slice a release strategy','Identify metrics','Test risky assumptions'], d:[['g','Smallest successful release'],['g','The one metric that matters'],['g','Next best test']]},
+    {a:'Build and learn', s:['Plan development','Send to delivery','Release and learn'], d:[['g','Walking skeleton'],['g','Jira, CSV or build with Claude'],['g','What actually happened']]}
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let i = 0;
+  const card = (k, t, tag) => `<div class="card ${k}" style="--i:${i++}">${esc(t)}${tag ? `<small>${tag}</small>` : ''}</div>`;
+  const fig = `<svg viewBox="0 0 46 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+    <path d="M17 26 C12 22 9 17 6 11"/><path d="M29 26 C33 24 37 25 41 27"/>
+    <path d="M19 40 C18 47 17 52 15 58"/><path d="M21 40 C20 47 19 52 17.5 58"/>
+    <path d="M26 40 C27 47 28 52 30 58"/><path d="M28 40 C29 47 30.5 52 32.5 58"/></g>
+    <circle cx="23" cy="10" r="7.5" fill="currentColor"/><path d="M16 21 Q23 18 30 21 L29 41 Q23 43 17 41 Z" fill="currentColor"/></svg>`;
+  const lane = (label, html) => `<div class="lane"><div class="lab">${label}</div>${html}<div></div></div>`;
+  let h = `<div class="lane"><div></div><div class="user">${fig}<div><b>Someone with an idea</b><span>That's you, or your whole team</span></div></div></div>`;
+  h += `<div class="lane"><div class="begin">Begin</div>${cols.map(c => card('a', c.a)).join('')}<div class="end">End</div></div>`;
+  h += lane('Steps', cols.map(c => `<div class="col">${c.s.map(s => card('s', s)).join('')}</div>`).join(''));
+  h += `<div class="slice">Any time: envision the experience in a narrative, a design comic or UI screens</div>`;
+  h += lane('What you get', cols.map(c => `<div class="col">${c.d.map(([k, t]) => card(k, t)).join('')}</div>`).join(''));
+  document.getElementById('map').innerHTML = h;
+
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const t = document.getElementById(b.dataset.for).textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.for)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
+}
+</script>
+</body>
+</html>
