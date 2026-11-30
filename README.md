@@ -29,3 +29,7 @@ Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 3. Zip the contents of `plugin/` and replace `download/story-mapping.zip` with it.
 
 The download link never changes, so the page always hands out the current version.
+
+## License
+
+The plugin and everything in this repo are © 2026 Jeff Patton, licensed under [Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt it with credit, for non-commercial purposes. For commercial use, ask Jeff.
