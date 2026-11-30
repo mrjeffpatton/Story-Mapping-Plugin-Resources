@@ -7,7 +7,7 @@ Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 
 ## Installing
 
-- **Claude app:** download `story-mapping.zip` and upload it as a plugin.
+- **Claude app:** download `story-mapping-claude-plugin.zip` and upload it as a plugin.
 - **Claude Code:**
 
       /plugin marketplace add mrjeffpatton/Story-Mapping-Plugin-Resources
