@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Story Mapping Plugin</title>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7FJN0TMFKR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7FJN0TMFKR');
+</script>
 <meta name="description" content="Jeff Patton's story mapping plugin for Claude. Use a story map to explore your idea, find the holes, test the risks, and release it as a series of small wins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +113,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="lede">A Claude plugin that helps you use a story map the way I would: to explore your idea, find the holes in your thinking, spot the risks worth testing, decide what to measure, and release it as a series of small wins.</p>
       <p class="by">By Jeff Patton, author of <i>User Story Mapping</i> · Early release, v0.9.0</p>
       <div class="cta">
-        <a class="btn" href="download/story-mapping-claude-plugin.zip">Download the plugin</a>
+        <a class="btn" href="download/story-mapping-claude-plugin.zip" data-track="top button">Download the plugin</a>
         <a class="btn alt" href="#install">How to install it</a>
       </div>
       <p class="small">Works in the Claude app and in Claude Code.</p>
@@ -167,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="box">
         <h3>In the Claude app</h3>
         <ol>
-          <li><a href="download/story-mapping-claude-plugin.zip">Download the plugin file</a> (story-mapping-claude-plugin.zip).</li>
+          <li><a href="download/story-mapping-claude-plugin.zip" data-track="install steps">Download the plugin file</a> (story-mapping-claude-plugin.zip).</li>
           <li>In the Claude desktop app, open your plugins and upload the file.</li>
           <li>Start a new chat and say <b>"Help me story map my idea."</b></li>
         </ol>
@@ -232,6 +240,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   h += lane('What you get', cols.map(c => `<div class="col">${c.d.map(([k, t]) => card(k, t)).join('')}</div>`).join(''));
   document.getElementById('map').innerHTML = h;
 
+  const track = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, Object.assign({transport_type: 'beacon'}, params)); } catch (e) {} };
+  document.querySelectorAll('a[data-track]').forEach(a => a.addEventListener('click', () =>
+    track('plugin_download', {link_location: a.dataset.track, file_name: 'story-mapping-claude-plugin.zip'})));
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () =>
+    track('claude_code_copy', {command: b.dataset.for === 'c1' ? 'marketplace add' : 'plugin install'})));
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
     const t = document.getElementById(b.dataset.for).textContent;
     try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
