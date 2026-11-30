@@ -3,7 +3,7 @@
 Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 
 **Landing page:** https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/
-**Download:** https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/download/story-mapping.zip
+**Download:** https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/download/story-mapping-claude-plugin.zip
 
 ## Installing
 
@@ -16,7 +16,7 @@ Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 ## What's here
 
 - `index.html`, `high-five.jpg`: the landing page (GitHub Pages).
-- `download/story-mapping.zip`: the current plugin, zipped. The landing page's download button points here.
+- `download/story-mapping-claude-plugin.zip`: the current plugin, zipped. The landing page's download button points here.
 - `plugin/`: the current plugin source. Claude Code installs from here.
 - `.claude-plugin/marketplace.json`: makes this repo a Claude Code plugin marketplace.
 - `usage/`: the opt-in usage note page.
@@ -26,7 +26,7 @@ Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 
 1. Replace `plugin/` with the new version, and bump `version` in `plugin/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
 2. Update the version on the landing page (`index.html`).
-3. Zip the contents of `plugin/` and replace `download/story-mapping.zip` with it.
+3. Zip the contents of `plugin/` and replace `download/story-mapping-claude-plugin.zip` with it.
 
 The download link never changes, so the page always hands out the current version.
 
