@@ -23,7 +23,7 @@ Claude's suggestions that haven't been kept yet go in `<name>.draft.md` beside t
 - Only content they've **kept** goes in the file, meaning confirmed, or "keep your suggestions for now" (see core principles). Everything kept that came from Claude is logged in **Claude's Suggestions**.
 - Use their words. Light tidying is fine; changing meaning is not.
 - Every map card is a **short verb phrase**.
-- Facts carry their source. Assumptions carry an ID (`A1`, `A2`, …) and are listed in **Assumptions & Evidence**.
+- Facts carry an ID (`F1`, `F2`, …) and their source. Assumptions carry an ID (`A1`, `A2`, …). Both are listed in **Assumptions & Evidence** (shown on the board as **Facts & assumptions**, facts first). An assumption is a potential fact: when one is confirmed, give it an F# and note "was A4". When a discussion (D#) is answered, mark it *done* with where the answer went ("→ F5", "→ Decisions 2026-12-01").
 - Keep the headings and field labels below exactly — the visual view and whiteboard export depend on them.
 - New sections are allowed: any other `## Heading` is shown in the visual view as a plain panel, in file order.
 - **Empty sections stay.** Keep every heading from the template, even when empty: in what people see, an empty section shows its heading with "A discussion we still need to have" — or, if they skipped it, "A discussion we skipped — we'll have it later" with its D#. So when someone skips something, always add the matching discussion with its **Where**.
@@ -53,6 +53,7 @@ Claude's suggestions that haven't been kept yet go in `<name>.draft.md` beside t
 ## Build History
 ## Claude's Suggestions
 ## Where We Stopped      (only when they've taken a break — core principles §11b)
+## Activity Log         (time and satisficing per step, for the usage note — core principles §11e)
 ## Change Log
 ```
 
@@ -319,7 +320,7 @@ A `### Confidence check — <date> — <level>` block records the five questions
 
 ## Progress
 
-The progress map (core principles §11c). One row per step, in this order, plus a `Now:` line. Status is `not yet`, `open`, or `done`.
+The progress map (core principles §11c). One row per step, in this order, plus a `Now:` line. Status is `not yet` (not started), `started` (also written `open` or `satisficed`: begun, more to do), or `done` (mostly done). A step they satisficed is `started`, never `done`.
 
 ```markdown
 ## Progress
@@ -327,7 +328,7 @@ The progress map (core principles §11c). One row per step, in this order, plus 
 |---|---|---|
 | Get some context | done | idea notes shared |
 | Frame your idea | done | budget talk skipped |
-| Dig deeper on users | open | Triage Assistant: decide later |
+| Dig deeper on users | satisficed | Triage Assistant: decide later |
 | Map the solution | done | |
 | Expand the map | done | |
 | Create your release strategy | open | R2 cost not discussed |
@@ -355,10 +356,24 @@ Only when they take a break (core principles §11b). One short note, replaced ea
 - **Waiting:** D2, D3
 ```
 
+## Activity Log
+
+One line per event, with a real time from the system clock (core principles §11e). Steps use the progress map's names. Nothing about the idea goes here. `usage_note.py` turns it into minutes and satisfice counts per step (a gap over 30 minutes is a break).
+
+```markdown
+## Activity Log
+- 2026-12-01 10:31 · Frame your idea · start
+- 2026-12-01 10:36 · Frame your idea · exchange
+- 2026-12-01 10:52 · Frame your idea · satisficed
+- 2026-12-01 10:53 · Dig deeper on users · start
+- 2026-12-01 11:40 · Dig deeper on users · end of session
+- 2026-12-02 09:05 · Map the solution · board changes
+```
+
 ## Narrative · Experience · Delivery · Build History · Claude's Suggestions · Change Log
 
 - **Narrative:** the story text, or a link to `<name>.narrative.md`.
-- **Experience:** (shown on the board as **Envision the experience**) `- **Board:** <what they chose: Claude Whiteboard, web page, Miro…>` and `- **Evidence board:** <link>` first. Then links to the comic, screens, storyboard, prototype, and any Miro, FigJam or Mural boards.
+- **Experience:** (shown on the board as **Envision the experience**) `- **Board:** <what they chose: Claude Whiteboard, web page, Miro…>` and `- **Evidence board:** <link>` first; `- **Web board:** <link>` when the HTML board is published as an artifact that saves people's changes (core principles §8b). Then links to the comic, screens, storyboard, prototype, and any Miro, FigJam or Mural boards. Add `[needs refresh]` to any of them that a later change has made out of date (the board shows "Needs a refresh").
 - **Delivery:** what was sent where and when (when a team builds it).
 - **Build History:** one `###` per slice or release that went live, newest at the top, with what it included. Used when Claude builds it (core principles §12):
 
@@ -406,6 +421,7 @@ Status is one of *kept for now*, *reviewed — kept*, *changed*, *thrown away*, 
 | Delivery | send-to-delivery |
 | Build History; `[built]` and `[added]` tags | whoever builds it with Claude (core principles §12) |
 | Claude's Suggestions | every skill, when Claude's suggestions are kept or reviewed |
+| Activity Log | every skill, as it goes (core principles §11e) |
 | Change Log | every skill |
 
 ## The visual view
@@ -416,7 +432,9 @@ Status is one of *kept for now*, *reviewed — kept*, *changed*, *thrown away*, 
 - the map as index cards with release lanes, built status and a color key
 - the release strategy (output → target outcome → metrics → impact) and development strategies
 - what we've built, risks and next best tests, measures
-- panels for discussions, decisions, assumptions and Claude's suggestions
+- panels for discussions, decisions, facts & assumptions and Claude's suggestions
+- a legend saying what each letter (F, A, D, M, T, R) means and where to find them all
+- on the web page: drag cards between release lanes, edit cards, add cards, and a "Send changes to Claude" button (core principles §8b)
 
 ```bash
 python3 <plugin>/shared/scripts/render_map.py path/to/name.storymap.md          # writes name.storymap.html beside it

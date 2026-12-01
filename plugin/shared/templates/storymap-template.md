@@ -81,5 +81,7 @@ Now: Get some context
 | ID | Suggestion | Where | Date | Status |
 |---|---|---|---|---|
 
+## Activity Log
+
 ## Change Log
 - {{DATE}} — File created

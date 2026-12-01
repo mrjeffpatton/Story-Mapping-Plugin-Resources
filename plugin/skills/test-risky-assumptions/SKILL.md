@@ -64,6 +64,8 @@ Put the scores on the board as a new `### Confidence check — <date> — <level
 
 ## 2. Gather and rank the assumptions
 
+**Facts, assumptions and risks.** Say this plainly, in Jeff's words, the first time it matters: *an assumption is a potential fact — something we're not sure of until we test it or get more evidence. Assumptions become risks when they must be true for your idea to succeed.* So the question for each assumption is: "If this turned out to be false, would the idea still work?" The ones that must be true are the ones to test (core principles §3). When a test confirms one, it becomes a fact (F#) and moves up in the Facts & assumptions panel.
+
 Pull together:
 - The assumptions already in **## Assumptions & Evidence** (collected while framing, understanding users, and mapping), especially those tagged on cards in the backbone or in the release's slice.
 - New ones surfaced by the five questions.

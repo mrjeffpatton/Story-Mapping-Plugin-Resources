@@ -92,7 +92,18 @@ shared/examples/clinic-booking.storymap.md
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.8.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.10.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.10.0
+*From Jeff and Chris's test run, 2026-12-01.*
+- **Edit the map on the web page:** drag cards between release lanes, click a card to edit it, or + add a card. The page saves your changes for Claude (or use **Send changes to Claude** to copy them). Claude picks them up without a play-by-play, updates anything that ripples (release audience, outcomes, impact, metrics), and asks before rebuilding what you've envisioned; anything left for later is marked "Needs a refresh".
+- **Satisfice — good enough for now.** After each step's board is up and there's more to ask, Claude offers to keep going or satisfice and come back later. A satisficed step shows as *started* on the progress map, never dark.
+- **What the letters mean:** a legend on every board for F, A, D, M, T and R tags, with where to find them all (and where the Decisions are).
+- **Facts & assumptions together,** facts first. Assumptions are potential facts; they become risks when they must be true for your idea to succeed. Answered questions become facts or decisions.
+- **Better examples of the evidence board:** the whole board, big and rough, then the same board on a Claude Whiteboard, a web page and Miro.
+- **A clearer close:** the PDF summary offered every time, with a **Make the PDF summary** button, and the feedback ask set apart with its own headline and link.
+- **Back after 30 minutes?** Claude asks whether to keep going or stop for the day; the web page shows a gentle "Done for the day?" note after 30 idle minutes.
+- **The usage note** now includes rough minutes and times satisficed per step (from a new `## Activity Log`), and the page asks how much fun it was, from 1 ("I'd have rather gone to the dentist") to 5 ("over the top fun").
 
 ### What's new in 0.9.0
 - **A progress map** at the top of every evidence board: eight steps, an any-time line below, a loop from Release and learn back to the release strategy, and dots for not yet, open and done. Claude keeps it current in a new `## Progress` section, so you can stop and pick up a day later.

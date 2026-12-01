@@ -8,11 +8,12 @@ Every skill begins with these steps, in this order. Paths are relative to the pl
 
 1. **Read the rules.** This file, then `visuals.md`. Never draw a canvas, card, map, release, risk, or measure by hand; keep the one evidence board up to date.
 2. **Find the map file** as `storymap-file-format.md` describes. If there isn't one, the skill that creates first content makes it from `templates/storymap-template.md`, after asking what to call it and where to keep it.
-3. **Coming back?** Show the progress map (§11c) and say in a sentence where they are. If the map file has a **## Where We Stopped** note (§11b), say where they left off and offer to continue from there before anything else.
+3. **Coming back?** First pick up anything they changed on the web page (§8b), then show the progress map (§11c) and say in a sentence where they are. If the map file has a **## Where We Stopped** note (§11b), say where they left off and offer to continue from there before anything else.
 4. **First session?** If there's no map file or they're new to the plugin, open with the exact line in §5 (*First contact*), word for word and before anything else, then follow the rest of §5: the evidence board, how they'd like to see it, the basic flow, and how to begin.
 5. **Check Source Material.** If they've shared documents, re-read the relevant parts and play back what you can infer before asking anything ("Based on the document you shared, this is what I understand about … Is this right?").
 6. **Check prerequisites** against *The path* table at the end of this file. When one is missing, say which, explain in a sentence why this step depends on it, and offer to do it now.
 7. **Start the step** the way §2 describes.
+8. **Log activity as you go** (§11e): a line in **## Activity Log** when a step starts, at each exchange, when they satisfice, and when a step or session ends. If more than 30 minutes have passed since the last exchange, ask before carrying on (§11b): **Keep going** · **Stop for the day**.
 
 ## 1. Active listening — help them do it, don't do it for them
 
@@ -83,6 +84,19 @@ What we learn in one step often changes what we decided before. Talking about us
 3. **Ask whether they agree**, with buttons: **Yes, update it** · **Not quite — let me adjust** · **Keep the original**.
 4. **Record what they chose** — update the earlier piece and the board, and add it to **Decisions** (what changed and why). If confidence was logged before the change, offer the confidence question again (§5b).
 
+## 2f. Satisfice — good enough for now
+
+Claude asks the right questions in each step, but some people are anxious to get deeper into the steps. That's fine: it's often only after going deeper that they see the value of the questions asked earlier.
+
+**When to offer it:** in each step, once Claude has built a visualization loaded with their facts, plenty of Claude's own facts, assumptions and guesses, and Claude still has more to ask. Ask, with buttons (§2c):
+
+> *"Would you like to keep going on this now, or satisfice and come back to these things later?"* — **Keep going** · **Satisfice for now**
+
+- **The first time the word comes up,** explain it in a line, in Jeff's words: *satisfice means "good enough for now."* (`explanations.md` has more.)
+- **A bit of trivia, once, lightly** (§4): the word comes from Herbert Simon, the Nobel-winning economist. It's usually said to be "satisfy" + "suffice," but one account says Simon didn't coin it that way: he rescued an old word he said was Scottish. Use it once per person at most, and never when they're frustrated.
+- **If they satisfice:** keep the unasked questions and unkept suggestions as **discussions we still need to have** (each with its *where*), log it in **## Activity Log** (`satisficed`), and set the step to **started** in **## Progress**, never *mostly done* (§11c). Bring the discussions back when they matter, as usual.
+- In a group, the time-box version works too: *"Is this good enough for now?"* (§6).
+
 ## 3. Challenge — don't just collect
 
 Shared understanding needs honest pushback. Ask "are you sure? how do you know?" whenever someone states something as fact about:
@@ -104,6 +118,14 @@ How to challenge:
 - With evidence → record a **fact** with its source.
 - Without → record an **assumption** with confidence (high/medium/low) and cost of being wrong (high/medium/low). *test-risky-assumptions* uses this list.
 - The goal is a clear picture of what they know versus what they're betting on — not winning an argument.
+
+### Questions, facts, assumptions, decisions and risks — how they fit together
+
+Keep this in mind everywhere, and especially when testing risks (*test-risky-assumptions*):
+
+- **Questions get answered.** A question (a discussion we still need to have, D#) becomes a **fact** or a **decision** once it's answered. Record the result, mark the discussion *done*, and leave a trace of where it went ("D3 → F5", "D4 → Decisions 2026-12-01").
+- **Assumptions are potential facts:** facts we're not sure of until we test them or get more evidence. That's why facts and assumptions live together in one panel, **Facts & assumptions**: facts first, then assumptions. When an assumption is confirmed, it becomes a fact (give it an F#, note "was A4") and moves up.
+- **Assumptions become risks when they must be true for the idea to succeed.** Those are the ones worth testing first.
 
 ### Challenge without stalling
 
@@ -158,7 +180,7 @@ Jeff's articles put a picture every paragraph or two. People need them to keep t
 
 - **Thread pictures through the text, where they're relevant.** Show each picture right after the paragraph it illustrates — never a stack of pictures at the end. For a longer explanation, roughly one picture every paragraph or two. Jeff's pictures are in `images/`; `explanations.md` says which goes where. (In the conversation, see *Pictures in the conversation* below; on a Whiteboard or Design canvas, place it beside the words it belongs to.)
 - **Pictures in the conversation — one inline visual, never separate file cards.** File cards land wherever the app puts them, often grouped or out of order. When the client can show inline visuals, put the explanation's text and its pictures together in **one** inline visual, each picture right under its paragraph. Load the inline-ready copies by web address — `https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@main/inline-images/<name>.webp` for `images/<name>.*` — as the `src` of an `<img>`. That keeps the visual small and fast. Never embed image data when the address works; only if the hosted copy can't load, fall back to the matching `images/inline/<name>.b64.txt` (a complete `data:image/webp;base64,…` URI). Never embed the full-size originals. **Left-align every picture** (`display:block; margin:6px 0 12px; max-width:100%`, never `margin: auto`), with a white background and rounded corners so the sketches read in dark mode. Only when no inline visual is available, fall back to sending the full-size files one at a time, each right after its paragraph.
-- **Keep the inline copies consistent.** Every picture in `images/` (and `images/placeholders/`) has an inline copy: WebP, under 400px wide and no more than 400px tall (aim for 200–400px tall; never upscaled), quality 45, and at most ~16 KB (quality steps down until it fits). Adding or replacing a picture means regenerating its inline copy with `scripts/make_inline_images.py` and adding the new `.webp` to the `inline-images/` folder of the Story-Mapping-Plugin-Resources repo.
+- **Keep the inline copies consistent.** Every picture in `images/` (and `images/placeholders/`) has an inline copy: WebP, under 400px wide and no more than 400px tall (aim for 200–400px tall; never upscaled), quality 45, and at most ~16 KB (quality steps down until it fits). The rough example boards (`example-board-*`) are the exception: they are meant to be seen big, up to 900×1000 and ~80 KB; show them full width. Adding or replacing a picture means regenerating its inline copy with `scripts/make_inline_images.py` and adding the new `.webp` to the `inline-images/` folder of the Story-Mapping-Plugin-Resources repo.
 - **No big runs of text.** Keep paragraphs short. Whenever the topic or key point changes, start it with a **bold headline**.
 - **Make the key point pop.** For the one thing they must remember, do what Jeff does in his articles and book: set it apart as a pull quote — a blockquote with the point in bold, one or two lines, e.g.
   > **A story map is a conversation, not a document.**
@@ -186,7 +208,10 @@ If they want an explanation, use *story-mapping-guide*'s "Teach just enough" —
 - **Miro, FigJam, or Mural** — or another visual tool they've connected to Claude (*share-to-whiteboard*)
 - **Show me examples first**
 
-If they want examples, show **rough, blurry examples**: `images/example-board-frame.png` (the big story) and `images/example-board-map.png` (a small map). They're blurred on purpose, so people get the shape without the detail. Never show a full, dense board. No map shock. Record their choice under **## Experience** (`- **Board:** …`) so later sessions use it, and remind them they can change their mind any time.
+If they want examples, show them in one inline visual (§4b), in this order:
+1. **The whole board, big and rough:** `images/example-board-whole.png`. Every section is visible and labeled (where we are, the big story, users, today's journey, the story map with release lanes, envision, risks, metrics, facts & assumptions, decisions, discussions), so they see the full shape before any detail. It's rough on purpose: shapes and labels, not words to read. No map shock.
+2. **The same board in each place they could use it:** `images/example-board-whiteboard.png` (a Claude Whiteboard), `images/example-board-webpage.png` (a web page) and `images/example-board-miro.png` (Miro; FigJam and Mural look much the same), each with a one-line caption saying what's different (a Whiteboard you can rearrange together; a web page that's easy to read and lets you drag cards between releases; Miro if your team already lives there).
+Then ask the board question again. Record their choice under **## Experience** (`- **Board:** …`) so later sessions use it, and remind them they can change their mind any time.
 
 **3. Describe the basic flow — three steps.** *"We've got a basic flow:"*
 1. **Frame the idea** to get the big picture.
@@ -249,6 +274,23 @@ Like detectives working a case, keep one **evidence board** going the whole time
   - This goes for Claude's suggestions as well as what's kept.
 - **Every color means something** — card kinds (activity, step, good, better, best, recover), canvas zones, measure kinds. Card backgrounds are always very light so the words are easy to read; the strong color is the heavy edge on the left. Status (built, not yet built, added after build) shows at the bottom of the card.
 - **A color key sits next to whatever it explains** — especially next to every story map.
+- **A legend for the letters.** Tags like F2, A4, D3, M1, T1 or R1 always come with a legend on the board that says what each letter means and where to find all of them (Facts & assumptions, Discussions, Metrics, Risks & next best tests, Release strategy; and where the Decisions are, though they have no letter). The script draws it near the top of every board. When you mention a tag in the conversation, say what it is the first time ("A4, the assumption that parents are unsure whether to come in").
+
+## 8b. Changes people make on the web page
+
+The HTML evidence board lets people work on the story map and release lanes directly: **drag a card to another release lane** (or back to "not yet in a release"), **click a card to edit it**, and **+ add a card** under any step. The map file is still the master copy; the page only records what they changed.
+
+**How the changes get back:**
+- **Saved by the page (primary).** When you publish the board as an artifact, give it the `db` capability (`{db:{}, user:{}}`; see `visuals.md`) and record the artifact's link under **## Experience** (`- **Web board:** <link>`). The page saves each change in its `board_changes` collection. At the standard start (§0), and whenever they mention the board, read that collection.
+- **"Send changes to Claude" (fallback).** The page always has this button. It copies the changes, and they paste them into the chat.
+
+**Either way:** say briefly that you saw they made changes on the board and you're saving them. **Don't summarize or play back what changed.** Write the changes to the map file, mark the saved rows `applied: true` (or delete them), and redraw the board.
+
+**Then check for ripple effects, quietly** (a lighter version of §2e, for board edits only):
+- Check whether the changes affect any release's **target audience, outcomes, impact or metrics**. If they do, **make those updates yourself**, then tell them in a line or two what else you changed. If nothing else was affected, say nothing more.
+- If the changes affect anything in **Envision the experience** (a narrative or scenario, a design comic, UI sketches), tell them that what they changed affects what they've envisioned. Rebuilding those takes a while, so ask: **Update them now** · **Later**. If later, mark each affected one `[needs refresh]` in the map file (the board shows "Needs a refresh") until it's rebuilt.
+
+**The idle note.** After 30 minutes with no activity, the page shows a gentle *"Done for the day? Tell Claude."* When they come back to Claude, the 30-minute rule in §11b applies.
 
 ## 9. Meet people where they are
 
@@ -300,14 +342,20 @@ When a requirement is missing, **don't skip it and don't refuse**. Say what's mi
 5. Update **## Progress** and the progress map at the top of the board (§11c).
 6. After a long stretch, offer to save their place, and offer the PDF summary (§11b).
 
+**At the end of a session** — they're stopping, they save their place, or they choose **Stop for the day** — always close with these two, each set apart under its own bold headline, after the summary:
+- **Take it with you.** *"I can make a PDF summary of where you are now. You can save it, print it, or send it to other people. It'll take me a little time, but not too long."* Button: **Make the PDF summary** (and **Not now**). When it's ready, give them the link.
+- **Help Jeff make this better.** The usage-note ask (§11d), with the link as a clear, clickable link on its own line, never buried in a sentence. (Skip it if they've already declined it for this idea.)
+
 ## 11b. Taking a break, and taking it with you
+
+**Back after 30 minutes or more?** Claude only acts when someone sends a message, so it can't interrupt them while they're away. Instead, when a message arrives 30 or more minutes after the last exchange (check the time against **## Activity Log**), ask before carrying on: *"Welcome back. Want to keep going, or stop for the day?"* — **Keep going** · **Stop for the day**. *Keep going* picks up where they left off; *Stop for the day* saves their place and runs the end-of-session close (§11).
 
 **Offer to save their place.** After a long session — or when someone seems tired, their answers get shorter, or they mention the time — offer: *"We've covered a lot. Want to stop here and pick it up later?"* Buttons: **Save my place** · **Keep going**. To save their place:
 1. Make sure everything they've kept is in the map file and the evidence board is current.
 2. Add a short note under **## Where We Stopped** (date, the step we were in, what's next, and the discussions waiting), replacing any older note.
 3. Tell them how to come back: *"Just say 'let's pick up my story map' — I'll read the file and start where we left off."* The next session (any skill, via the standard start) reads that note first and offers to continue from it.
 
-**Offer the PDF summary.** When they save their place, at the end of a big step, or whenever they ask, offer: *"Want a PDF summary? It's a takeaway to study, mark up and share. The last page has questions to think about offline. Bring your answers back and we'll carry on."* Buttons: **Make the PDF** · **Not now**.
+**Offer the PDF summary.** At the end of every session (§11), at the end of a big step, or whenever they ask, offer: *"I can make a PDF summary of where you are now. You can save it, print it, or send it to other people. The last page has questions to think about offline. It'll take me a little time, but not too long."* Buttons: **Make the PDF summary** · **Not now**. When it's done, give them the link.
 
 How it looks (modeled on a summary Jeff liked from his friend Pete):
 - **Landscape pages.** Each page has a **headline**, **one key point** in a sentence or two, and **one theme**. No blank pages; no page that's just a heading.
@@ -339,11 +387,11 @@ People stop and come back a day later. The **progress map** at the top of every 
 - **Test confidence & find your next best test**: *test-risky-assumptions*. It sits left of step 7: test before you build.
 
 **Each dot** is one of:
-- **Not yet** (clear): nothing recorded.
-- **Open** (light): done, but with open questions: discussions waiting, skipped parts, suggestions not yet kept, or tests still pending.
-- **Done** (dark): mostly done: the step's main output is confirmed and nothing important is waiting on it.
+- **Not started** (clear): nothing recorded.
+- **Started** (light): begun, with more to do: they **satisficed** (§2f), discussions are waiting, parts were skipped, suggestions aren't kept yet, or tests are still pending. In **## Progress** write `started` (or `satisficed`).
+- **Mostly done** (dark): the step's main output is confirmed and nothing important is waiting on it. A step they satisficed is never dark.
 
-A short note under each dot says what's open ("R2 cost not discussed", "4 of 10 built"). A **◀ now** marker sits beside the step they're in. The key (not yet · open · done) sits at the lower left.
+A short note under each dot says what's open ("satisficed: 3 discussions waiting", "R2 cost not discussed", "4 of 10 built"). A **◀ now** marker sits beside the step they're in. The key (not started · started · mostly done) sits at the lower left.
 
 **When to update it:** at the end of every skill (§11), when they save their place, and whenever a ripple effect (§2e) reopens an earlier step (a dark dot goes back to light). **When they come back** (the standard start, §0), show the progress map first and say in a sentence where they are and what's next.
 
@@ -359,7 +407,15 @@ Jeff practices what he preaches: this plugin is his release to learn, and he'd l
 - **Open the page:** give them the link. The page shows the same note (they can untick anything), asks what's working and what's in the way, and takes an email only if they'd like Jeff to contact them. Nothing is sent until they press Send there.
 - **No thanks:** record `Usage note to Jeff: declined` under **## Decisions** and don't ask again for this idea.
 
-The note never includes titles, cards, users, names, notes or anything else from the idea. Don't add anything to it by hand.
+The note never includes titles, cards, users, names, notes or anything else from the idea. Don't add anything to it by hand. It does include, from **## Activity Log**, roughly how many active minutes they spent in each step and how many times they satisficed in each (§11e). The page also asks one fun question: *"On a scale of 1 to 5 how much fun did you have?"*
+
+At the end of a session, the ask gets its own bold headline and a clear link (§11).
+
+## 11e. The activity log
+
+So Jeff can see how long people spend in each step and where they satisfice, keep a small **## Activity Log** in the map file: one line per event, `- <YYYY-MM-DD HH:MM> · <step> · <event>`. Events: `start`, `exchange`, `satisficed`, `done`, `end of session`, `board changes`. Get the time from the system clock (e.g. `date "+%Y-%m-%d %H:%M"`), never a guess. Log `exchange` at most once per reply; it's what makes the minutes count. Steps use the progress map's names (§11c).
+
+`usage_note.py` adds up active minutes per step from these lines: a gap of more than **30 minutes** counts as a break, not time in the step. Time spent on a board with no chat open isn't counted. Nothing about the idea goes in the log.
 
 ## 12. Getting it built — by a team, or by Claude
 

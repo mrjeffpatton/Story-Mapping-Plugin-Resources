@@ -14,3 +14,13 @@ https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/usage/
 2. Replace the starter code with `apps-script.gs` and save.
 3. **Deploy → New deployment → Web app**. Execute as: **Me**. Who has access: **Anyone**. Authorize when asked.
 4. Copy the web app URL (it ends in `/exec`) into `CONFIG.endpoint` near the bottom of `index.html`.
+
+## Updating the script (v0.10.0: fun rating, time and satisficing per step)
+
+The page now also sends a 1–5 fun rating with "Want to say more?", and the note carries minutes and times satisficed per step.
+Until the script is updated, all of that still lands in the sheet's last column (the raw note). To give it proper columns:
+
+1. Open the sheet, then **Extensions → Apps Script**, and replace the code with the new `apps-script.gs`. Save.
+2. **Deploy → Manage deployments**, pick the existing web app, click the pencil, set **Version: New version**, and **Deploy**. The URL stays the same, so the page doesn't change.
+
+The script adds the new columns after the existing ones (from column 35) and labels them on the first note it receives.

@@ -13,6 +13,20 @@ const STEPS = ["Get some context", "Frame your idea", "Dig deeper on users", "Ma
   "Map your users' journey today", "Envision your solution", "Identify metrics",
   "Test confidence & find your next best test"];
 const MAX_TEXT = 4000;
+// Columns added in plugin v0.10.0, after the original 34: fun, more about the fun, total minutes,
+// then minutes per step and times satisficed per step. ensureHeaders() labels them if row 1 is blank there.
+const FIRST_NEW_COLUMN = 35;
+const NEW_HEADERS = ['Fun (1-5)', 'Fun: say more', 'Total minutes']
+  .concat(STEPS.map(function (s) { return 'Minutes: ' + s; }))
+  .concat(STEPS.map(function (s) { return 'Satisficed: ' + s; }));
+
+function num(v) { return (v === undefined || v === null || v === '') ? '' : (Number(v) || 0); }
+
+function ensureHeaders(sheet) {
+  const range = sheet.getRange(1, FIRST_NEW_COLUMN, 1, NEW_HEADERS.length);
+  const have = range.getValues()[0];
+  if (have.every(function (v) { return v === ''; })) range.setValues([NEW_HEADERS]);
+}
 
 function clip(v, n) {
   if (v === undefined || v === null) return '';
@@ -53,10 +67,21 @@ function doPost(e) {
       p.contact_ok ? clip(p.email, 200) : '',
       clip(JSON.stringify(n), 6000),
     ]);
+    const mins = n.step_minutes || {};
+    const sat = n.satisficed || {};
+    const fun = p.fun != null ? p.fun : n.fun;
+    const total = STEPS.reduce(function (t, s) { return t + (Number(mins[s]) || 0); }, 0);
+    row.push(fun ? Math.max(1, Math.min(5, Number(fun) || 0)) : '',
+             clip(p.fun_more != null ? p.fun_more : n.fun_more, MAX_TEXT),
+             Object.keys(mins).length ? total : '');
+    STEPS.forEach(function (s) { row.push(num(mins[s])); });
+    STEPS.forEach(function (s) { row.push(Object.keys(mins).length || Object.keys(sat).length ? (Number(sat[s]) || 0) : ''); });
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      SpreadsheetApp.openById(SHEET_ID).getSheets()[0].appendRow(row);
+      const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+      ensureHeaders(sheet);
+      sheet.appendRow(row);
     } finally {
       lock.releaseLock();
     }

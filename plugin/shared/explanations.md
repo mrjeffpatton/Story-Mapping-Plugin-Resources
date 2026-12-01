@@ -63,7 +63,7 @@ Then the fuller description:
 > **The board always shows what we know right now.**
 
 **You pick how to see it.** A Claude Whiteboard you can rearrange and edit yourself, a web page, or Miro, FigJam or Mural.
-*Picture: `images/example-board-frame.png`, then `images/example-board-map.png` (blurred on purpose; only when they ask for examples)*
+*Pictures (only when they ask for examples): `images/example-board-whole.png` (the whole board, rough, every section labeled), then the same board as `images/example-board-whiteboard.png`, `images/example-board-webpage.png` and `images/example-board-miro.png`. Rough on purpose; core principles §5.*
 
 **Colors mean something.** The color key next to the map says what each one means.
 
@@ -224,6 +224,31 @@ Usually it's some research or watching users, a prototype, or a technical experi
 
 Pick the cheapest one that answers the question. Agree beforehand what you'll do if the answer is yes, no, or maybe.
 </details>
+
+## Facts, assumptions and risks
+
+**Assumptions are potential facts.** A fact is something we know, with evidence behind it. An assumption is something we think is true but aren't sure of yet, until we test it or get more evidence. That's why they share one panel on the board: facts first, then assumptions. When an assumption checks out, it moves up and becomes a fact.
+
+> **Assumptions become risks when they must be true for your idea to succeed.**
+
+Questions work the same way: once a discussion we still need to have is answered, it becomes a fact or a decision.
+
+---
+
+## Satisficing — good enough for now
+
+*(Jeff's word from his teaching. Offer it whenever there's more to ask but they're eager to move on; core principles §2f.)*
+
+**Satisfice means "good enough for now."** We could keep asking questions in this step all day. But a lot of the questions only start to feel important once you've gone deeper and seen where they matter. So it's fine to say "good enough for now," move on, and come back later. Nothing is lost: the open questions wait on the board as discussions we still need to have.
+
+> **Satisfice: good enough for now.**
+
+<details><summary>Where the word comes from</summary>
+
+Herbert Simon, the economist and Nobel prize winner, used "satisficing" to describe how people really decide: when finding the best answer is impossible or costs too much, we settle on one that's good enough. It's usually explained as "satisfy" + "suffice." One account says Simon didn't invent it that way at all: he rescued an old word that he said was Scottish. Use this bit of trivia once, lightly.
+</details>
+
+---
 
 ## Measures
 

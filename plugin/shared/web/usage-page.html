@@ -47,6 +47,15 @@ details{margin-top:.8rem}
 summary{cursor:pointer;color:var(--green);font-weight:600}
 pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem;background:#f4f2ec;border-radius:6px;padding:.7rem}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+.fun{background:var(--card);border:1px solid var(--line);border-left:6px solid #e0a43c;border-radius:6px;padding:1rem 1.1rem;margin:.6rem 0}
+.fun .q{font-weight:600;margin:0 0 .7rem}
+.scale{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-start}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:64px;cursor:pointer;font-weight:600}
+.scale input{width:20px;height:20px;accent-color:#e0a43c;margin:0}
+.scale small{font-weight:400;color:var(--muted);font-size:.75rem;text-align:center;max-width:110px;line-height:1.2}
+.ptable{border-collapse:collapse;font-size:.88rem;margin-top:.3rem}
+.ptable td,.ptable th{border-bottom:1px solid #f0ede6;padding:.2rem .7rem .2rem 0;text-align:left}
+.ptable th{font-weight:600;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -63,6 +72,18 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 
   <h2>Tell me how it's going</h2>
   <p class="small">All optional. A sentence or two helps a lot.</p>
+  <div class="fun" role="group" aria-labelledby="funq">
+    <p class="q" id="funq">On a scale of 1 to 5 how much fun did you have? Where 5 means over the top fun, and 1 means I'd have rather gone to the dentist.</p>
+    <div class="scale">
+      <label><input type="radio" name="fun" value="1">1<small>I'd have rather gone to the dentist</small></label>
+      <label><input type="radio" name="fun" value="2">2</label>
+      <label><input type="radio" name="fun" value="3">3</label>
+      <label><input type="radio" name="fun" value="4">4</label>
+      <label><input type="radio" name="fun" value="5">5<small>Over the top fun</small></label>
+    </div>
+    <label class="f" for="funmore">Want to say more?</label>
+    <textarea id="funmore" placeholder="What made it fun, or not…"></textarea>
+  </div>
   <label class="f" for="good">What's working for you?</label>
   <textarea id="good" placeholder="The part that clicked, the moment it was worth it…"></textarea>
   <label class="f" for="bad">What's getting in your way, or what did you expect that didn't happen?</label>
@@ -127,6 +148,8 @@ const ROWS = note ? [
   ["releases", "Releases planned", note.releases],
   ["built_with_claude", "Built with Claude", note.built_with_claude ? "yes" : "no"],
   ["discussions_waiting", "Discussions still waiting", note.discussions_waiting],
+  ...((note.step_minutes && Object.keys(note.step_minutes).length) || (note.satisficed && Object.keys(note.satisficed).length)
+      ? [["time", "Time in each step, and times you satisficed (good enough for now)", null, ["step_minutes","satisficed"]]] : []),
   ["idea", "Anonymous idea id", note.idea + " (lets me tell notes about the same idea apart; it can't be turned back into anything)"],
 ] : [];
 
@@ -140,6 +163,11 @@ if(!note){
       v = '<div class="steps">' + ORDER.filter(k => note.steps && k in note.steps).map(k => {
         const st = note.steps[k]; const cls = st === "done" ? "done" : st === "open" ? "open" : "";
         return `<span><i class="dot ${cls}"></i>${esc(k)}</span>`; }).join("") + "</div>";
+    } else if(key === "time"){
+      const sm = note.step_minutes || {}, sf = note.satisficed || {};
+      v = '<table class="ptable"><tr><th>Step</th><th>Minutes (roughly)</th><th>Times satisficed</th></tr>' +
+        ORDER.filter(k => k in sm || k in sf).map(k => `<tr><td>${esc(k)}</td><td>${esc(sm[k] ?? "—")}</td><td>${esc(sf[k] ?? 0)}</td></tr>`).join("") +
+        '</table><span class="small">Breaks over 30 minutes aren\'t counted.</span>';
     } else v = esc(v ?? "");
     return `<div class="note-row"><input type="checkbox" id="r${i}" data-key="${key}" checked><label for="r${i}"><span class="k">${esc(label)}</span><br><span class="v">${v}</span></label></div>`;
   }).join("");
@@ -155,10 +183,17 @@ function payload(){
       (row[3] || [row[0]]).forEach(k => { if(k in note) kept[k] = note[k]; });
     });
   }
+  const funPick = document.querySelector('input[name="fun"]:checked');
+  const fun = funPick ? Number(funPick.value) : null;
+  const funMore = document.getElementById("funmore").value.trim();
+  // also kept inside the note, so the sheet's raw note column has them even before the script is updated
+  if(note){ if(fun) kept.fun = fun; if(funMore) kept.fun_more = funMore; }
   const ok = document.getElementById("ok").checked;
   const email = document.getElementById("email").value.trim();
   return {
     note: note ? kept : null,
+    fun: fun,
+    fun_more: funMore,
     working: document.getElementById("good").value.trim(),
     in_the_way: document.getElementById("bad").value.trim(),
     contact_ok: ok && !!email,
@@ -173,6 +208,8 @@ document.addEventListener("input", refreshRaw); document.addEventListener("chang
 function asText(p){
   const lines = ["Story mapping plugin: a note for Jeff", ""];
   if(p.note) lines.push("Usage note:", JSON.stringify(p.note, null, 2), "");
+  if(p.fun) lines.push(`Fun (1-5): ${p.fun}`, "");
+  if(p.fun_more) lines.push("More about the fun:", p.fun_more, "");
   if(p.working) lines.push("What's working:", p.working, "");
   if(p.in_the_way) lines.push("What's in the way:", p.in_the_way, "");
   lines.push(p.contact_ok ? `OK to contact me: ${p.email}` : "Please don't contact me.");

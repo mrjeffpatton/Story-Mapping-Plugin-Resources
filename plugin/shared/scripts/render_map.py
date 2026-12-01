@@ -33,7 +33,7 @@ KNOWN_SECTIONS = {
     "Source Material", "Big Story", "Users", "Other Context", "Today's Journey", "Story Map", "Orientation Map",
     "Releases", "Development Strategy", "Open Questions & Holes", "Discussions We Still Need to Have", "Decisions",
     "Assumptions & Evidence", "Confidence Log", "Risks & Tests", "Measures", "Narrative", "Experience",
-    "Delivery", "Change Log", "Build History", "Claude's Suggestions", "Where We Stopped", "Progress",
+    "Delivery", "Change Log", "Build History", "Claude's Suggestions", "Where We Stopped", "Activity Log", "Progress",
 }
 
 # Epic canvas boxes: key, title, matching keywords (lowercase), zone
@@ -1046,7 +1046,7 @@ def render_map_grid(m, releases, users, measures, base_dir, journey=False):
     for a in m["activities"]:
         if not a["steps"]:
             continue
-        out.append(f'<div class="card activity{draft_cls(a)}"><div class="ctext">{inline_md(a["title"])}</div></div>')
+        out.append(f'<div class="card activity{draft_cls(a)}" data-act="{E(a["title"])}"><div class="ctext">{inline_md(a["title"])}</div></div>')
         for _ in a["steps"][1:]:
             out.append('<div></div>')
     out.append('<div></div>')
@@ -1057,14 +1057,14 @@ def render_map_grid(m, releases, users, measures, base_dir, journey=False):
     else:
         out.append('<div class="lane-label">steps</div>')
     for _, _, s in steps:
-        out.append(f'<div class="card step{draft_cls(s)}"><div class="ctext">{inline_md(s["title"])}</div></div>')
+        out.append(f'<div class="card step{draft_cls(s)}" data-step="{E(s["title"])}"><div class="ctext">{inline_md(s["title"])}</div></div>')
     if end:
         out.append(f'<div class="endwrap"><div class="stop{" draft" if m.get("draft_end") else ""}" title="Ends">'
                    f'<span>{inline_md(end)}</span></div></div>')
     else:
         out.append('<div></div>')
 
-    def cell(cards, building=False, in_lane=False):
+    def cell(cards, building=False, in_lane=False, step=None, rel=""):
         inner = []
         for c in cards:
             k = card_kind(c)
@@ -1073,15 +1073,16 @@ def render_map_grid(m, releases, users, measures, base_dir, journey=False):
             nb = " notyet" if building and not c.get("built") else ""
             # the verb phrase first; the kind (Good, Better…) goes small at the bottom with tags and status
             foot = (f"<span class=ctype>{E(label)}</span>" if label else "") + badges(tags) + card_status(c, building)
-            inner.append(f'<div class="card detail k-{k}{nb}{draft_cls(c)}">'
+            inner.append(f'<div class="card detail k-{k}{nb}{draft_cls(c)}" data-card="{E(c["text"])}">'
                          f'<div class="ctext">{inline_md(c["text"])}</div>'
                          f'{("<div class=cfoot>" + foot + "</div>") if foot else ""}</div>')
-        return '<div class="cell">' + "".join(inner) + "</div>"
+        attrs = f' data-step="{E(step)}" data-rel="{E(rel)}"' if step is not None and not journey else ""
+        return f'<div class="cell"{attrs}>' + "".join(inner) + "</div>"
 
     if journey or not releases:
         out.append('<div class="lane-label">details</div>')
         for _, _, s in steps:
-            out.append(cell(s["details"]))
+            out.append(cell(s["details"], step=s["title"]))
         out.append('<div></div>')
     else:
         rel_ids = [r["id"] for r in releases]
@@ -1096,12 +1097,12 @@ def render_map_grid(m, releases, users, measures, base_dir, journey=False):
             prog = (f'<div class="relprog"><div class="relbar"><span style="width:{int(100 * nbuilt / max(1, len(allc)))}%"></span></div>'
                     f'{nbuilt} of {len(allc)} built</div>') if building else ""
             out.append(f'<div class="lane-label rel-label{draft_cls(r)}"><div class="relname"><b>{E(r["id"])}</b> {inline_md(r["name"])}</div>{prog}{mhtml}</div>')
-            for col in lane:
-                out.append(cell(col, building, True).replace('class="cell"', 'class="cell lanecell"', 1))
+            for (_, _, st), col in zip(steps, lane):
+                out.append(cell(col, building, True, st["title"], r["id"]).replace('class="cell"', 'class="cell lanecell"', 1))
             out.append('<div class="rel-label"></div>')
         out.append('<div class="lane-label rel-label"><div class="relname">not yet in a release</div></div>')
         for _, _, s in steps:
-            out.append(cell([c for c in s["details"] if not c["releases"] or c["releases"][0] not in rel_ids], False, False).replace('class="cell"', 'class="cell lanecell"', 1))
+            out.append(cell([c for c in s["details"] if not c["releases"] or c["releases"][0] not in rel_ids], False, False, s["title"], "").replace('class="cell"', 'class="cell lanecell"', 1))
         out.append('<div class="rel-label"></div>')
     out.append("</div>")
     return "".join(out)
@@ -1402,7 +1403,7 @@ def whiteboard_progress(p, add, x0, y0, width):
     # key, lower left, under step 1
     ky = atop
     add({"type": "text", "x": x0, "y": ky, "text": "**Key**", "size": "small"})
-    for j, (lab, st) in enumerate((("Not yet done", ""), ("Done, open questions", "open"), ("Mostly done", "done"))):
+    for j, (lab, st) in enumerate(zip(KEY_LABELS, ("", "open", "done"))):
         add({"type": "shape", "kind": "ellipse", "x": x0, "y": ky + 32 + j * 30, "w": 18, "h": 18, "color": fill.get(st, "#ffffff"),
              "stroke": "#2f8a4a", "text": ""})
         add({"type": "text", "x": x0 + 26, "y": ky + 30 + j * 30, "text": lab, "size": "small"})
@@ -1437,6 +1438,8 @@ def whiteboard_envision(p, add, shape, y):
             title = m.group(1) or re.sub(r"\*\*|\(.*?\)|\[|\]", "", line).strip(" -:")[:80]
             kind = "design" if "claude.ai/artifact" in href and re.search(r"comic|screen|design|storyboard", line, re.I) else "web"
             add({"type": "link", "href": href, "title": title, "kind": kind, "x": lx, "y": ly})
+            if re.search(r"\[needs refresh\]", line, re.I):
+                add({"type": "text", "x": lx + 330, "y": ly + 10, "text": "**Needs a refresh**", "size": "small", "color": "#8a5a00"})
             ly += 110
         else:
             add({"type": "text", "x": lx, "y": ly, "text": re.sub(r"\*\*", "", line), "size": "small", "wrap": 520})
@@ -1552,6 +1555,13 @@ def whiteboard_elements(doc):
     PY = 230
     if meta.get("type") != "orientation":
         PY = whiteboard_progress(p, add, 0, PY, 1700)
+    # --- what the letters mean, and where to find them all (to the right of the progress map)
+    leg = tag_legend_items(p)
+    if leg:
+        ltxt = ("**What the letters mean**\nTags like F2 or D3 point to one item. To find them all:\n"
+                + "\n".join(f"**{l}{'#' if l != '—' else ''}** {m} → {w}" for l, m, w, _a in leg))
+        lh = fit_height(ltxt, 560, 14)
+        shape(1800, 230, 560, lh, ltxt, "#fafafa", "rect", "small", False, "left")
 
     # --- the frame: epic canvas in Jeff's layout, hypothesis to its right, user models below
     X0, Y0 = 0, PY + 60 + SECTION_HEAD
@@ -1899,6 +1909,10 @@ def whiteboard_elements(doc):
                 for c in plan["cards"]]
         ttl = plan["title"] if "development" in plan["title"].lower() else f"Development strategy — {plan['title']}"
         y_cursor = table(ttl, ["Card", "Opening game", "Mid game", "End game"], rows, y_cursor)
+    fa = facts_first(p.get("assumptions"))
+    if fa and fa.get("rows"):
+        add({"type": "text", "x": 0, "y": y_cursor - 70, "text": FACTS_NOTE, "size": "small", "wrap": 1200})
+        y_cursor = table("Facts & assumptions", fa["header"], fa["rows"], y_cursor + 30)
     if p["decisions"] and p["decisions"].get("rows"):
         y_cursor = table("Decisions made", p["decisions"]["header"], p["decisions"]["rows"], y_cursor)
     if p.get("confidence") and p["confidence"].get("rows"):
@@ -2442,8 +2456,8 @@ def render_discussions(ds):
             "<p class='legend'>Say “let's have D# now” any time.</p>")
 
 
-def section(title, body_html, key=None):
-    return f"<section><h2>{E(title)}</h2>{body_html}</section>"
+def section(title, body_html, key=None, sid=None):
+    return f"<section{(' id=' + chr(34) + sid + chr(34)) if sid else ''}><h2>{E(title)}</h2>{body_html}</section>"
 
 
 PANEL_EDGES = {"assumptions": "#d1a400", "decisions": "#2f7fc9", "discussions": "#7e57c2", "risks": "#d64545",
@@ -2461,8 +2475,8 @@ def panel(title, body_html, kind="plain", twistie=False, summary="", open_=False
     return f'<div class="xpanel" style="--edge:{edge}"><div class="xtitle">{E(title)}</div>{sm}<div class="xbody">{body_html}</div></div>'
 
 
-def panel_section(title, body_html, kind="plain", twistie=False, summary="", open_=False):
-    return f"<section>{panel(title, body_html, kind, twistie, summary, open_)}</section>"
+def panel_section(title, body_html, kind="plain", twistie=False, summary="", open_=False, sid=None):
+    return f"<section{(' id=' + chr(34) + sid + chr(34)) if sid else ''}>{panel(title, body_html, kind, twistie, summary, open_)}</section>"
 
 
 def render_build_history(items):
@@ -2493,8 +2507,60 @@ def suggestion_summary(t):
     return " · ".join(f"{n} {E(k)}" for k, n in counts.items())
 
 
-def ph_section(title, key):
-    return section(title, placeholder(key, SECTION_PROMPTS.get(key)))
+def ph_section(title, key, sid=None):
+    return section(title, placeholder(key, SECTION_PROMPTS.get(key)), sid=sid)
+
+
+# ---------------------------------------------------------------- facts & assumptions, and the reference-letter legend
+
+def facts_first(t):
+    """The Assumptions & Evidence table with facts first, then assumptions (assumptions are potential facts)."""
+    if not t or not t.get("rows"):
+        return t
+    def rank(r):
+        rid = (r[0] if r else "").strip().upper()
+        kind = " ".join(r).lower()
+        return 0 if rid.startswith("F") or (" fact " in f" {kind} " and not rid.startswith("A")) else 1 if rid.startswith("A") else 2
+    return dict(t, rows=sorted(t["rows"], key=rank))
+
+
+FACTS_NOTE = ("Facts first, then assumptions. An assumption is a potential fact: something we're not sure of until we test it "
+              "or get more evidence. When one is confirmed, it moves up into the facts. Assumptions that must be true for the "
+              "idea to succeed are risks.")
+
+
+def tag_legend_items(p):
+    """(letter, meaning, where to find them all, anchor) for each kind of reference actually on the board."""
+    ids = [(r[0] if r else "").strip().upper() for r in ((p.get("assumptions") or {}).get("rows") or [])]
+    out = []
+    if any(i.startswith("F") for i in ids):
+        out.append(("F", "Fact", "Facts & assumptions panel (facts first)", "facts"))
+    if any(i.startswith("A") for i in ids):
+        out.append(("A", "Assumption — a potential fact we haven't confirmed", "Facts & assumptions panel (after the facts)", "facts"))
+    if p.get("discussions"):
+        out.append(("D", "Discussion we still need to have", "Discussions we still need to have panel", "discussions"))
+    if (p.get("measures") or {}).get("rows"):
+        out.append(("M", "Metric (measure)", "Metrics section", "metrics"))
+    if (p.get("risk_board") or {}).get("tests"):
+        out.append(("T", "Next best test", "Risks & next best tests", "risks"))
+    if p.get("releases"):
+        out.append(("R", "Release", "Release strategy, and the lanes on the story map", "releases"))
+    d = p.get("decisions") or {}
+    if d.get("rows") or d.get("bullets"):
+        out.append(("—", "Decisions (no letter)", "Decisions made panel", "decisions"))
+    return out
+
+
+def render_tag_legend(p):
+    items = tag_legend_items(p)
+    if not items:
+        return ""
+    rows = "".join(f'<li><b class="tl-l">{E(l)}{"#" if l != "—" else ""}</b> <span>{E(m)}</span> → <a href="#{a}">all of them: {E(w)}</a></li>'
+                   for l, m, w, a in items)
+    return (f'<section id="legend"><div class="xpanel tlegend" style="--edge:#8a877f"><div class="xtitle">What the letters mean</div>'
+            f'<div class="xbody"><p class="legend">Tags like F2 or D3 point to one item. Here\'s what each letter means, and where to find them all.</p>'
+            f'<ul class="tl">{rows}</ul></div></div></section>')
+
 
 
 # ---------------------------------------------------------------- the progress map (core principles §11c)
@@ -2504,7 +2570,9 @@ TIMELINE = ["Get some context", "Frame your idea", "Dig deeper on users", "Map t
 ANYTIME = ["Map your users' journey today", "Envision your solution", "Identify metrics",
            "Test confidence & find your next best test"]
 ANYTIME_AT = (0.44, 0.55, 0.66, 0.77)   # positions along the timeline: after framing, before the build
-STATUS_WORDS = {"done": "done", "mostly done": "done", "open": "open", "not yet": "not yet", "not started": "not yet", "": "not yet"}
+STATUS_WORDS = {"done": "done", "mostly done": "done", "open": "open", "started": "open", "satisficed": "open",
+                "good enough for now": "open", "not yet": "not yet", "not started": "not yet", "": "not yet"}
+KEY_LABELS = ("Not started", "Started — more to do (or satisficed)", "Mostly done")
 
 
 def _step_key(name):
@@ -2584,8 +2652,8 @@ def render_progress(p, title):
             '<path d="M93.75 36 L93.75 6 L68.75 6 L68.75 34" fill="none" stroke="#2f8a4a" stroke-width="2.5" stroke-dasharray="6 5" '
             'vector-effect="non-scaling-stroke"/></svg><span class="pm-arrowhead"></span>'
             '<span class="pm-looplabel">After each release: learn, then re-plan the releases</span></div>')
-    key = ('<div class="pm-key"><b>Key</b><span><i class="pm-dot"></i>Not yet done</span>'
-           '<span><i class="pm-dot pm-open"></i>Done, open questions</span><span><i class="pm-dot pm-done"></i>Mostly done</span></div>')
+    key = (f'<div class="pm-key"><b>Key</b><span><i class="pm-dot"></i>{KEY_LABELS[0]}</span>'
+           f'<span><i class="pm-dot pm-open"></i>{E(KEY_LABELS[1])}</span><span><i class="pm-dot pm-done"></i>{KEY_LABELS[2]}</span></div>')
     return (f'<section id="progress"><div class="pm-wrap"><div class="pm-head"><h2>Where we are</h2>'
             f'<span class="pm-sub">{E(title)} — progress so far</span>{dl}</div>'
             f'<div class="pm-timeline">{loop}{"".join(cells)}</div>'
@@ -2607,7 +2675,11 @@ def render_envision(p):
     def block(title, how, items, empty):
         h = f"<div class='envh'><h3>{E(title)}</h3><span class='envhow'>{E(how)}</span></div>"
         if items:
-            return h + "<ul class='blist'>" + "".join(f"<li>{inline_md_links(x)}</li>" for x in items) + "</ul>"
+            def li(x):
+                stale = re.search(r"\[needs refresh\]", x, re.I)
+                x = re.sub(r"\s*\[needs refresh\]", "", x, flags=re.I)
+                return f"<li>{inline_md_links(x)}" + (' <span class="stale">Needs a refresh</span>' if stale else "") + "</li>"
+            return h + "<ul class='blist'>" + "".join(li(x) for x in items) + "</ul>"
         return h + f"<p class='envnote'>{E(empty)}</p>"
     parts.append(block("Design comic", "adds people, sometimes rough screens", comics,
                        "Not made yet. Ask for a design comic (manga house style) any time."))
@@ -2666,6 +2738,102 @@ section>h2{position:sticky;top:0;z-index:30;font-size:2rem;margin:1.6rem 0 .8rem
 """
 
 
+# ---------------------------------------------------------------- the web page: edit the map and releases, send changes to Claude (#59), idle note (#64)
+
+EDIT_CSS = """
+.tl{list-style:none;margin:.3rem 0 0;padding:0}.tl li{margin:.25rem 0}.tl-l{display:inline-block;min-width:2.2em}
+.tlegend{max-width:820px}.editnote{color:#2f6f3f}
+.editable .card.detail{cursor:grab}.editable .card.detail.dragging{opacity:.4}
+.editable .lanecell.dropok,.editable .cell.dropok{outline:2px dashed #2f7fc9;outline-offset:-2px;background:#eef4fb}
+.editable .ctext[contenteditable=true]{outline:2px solid #2f7fc9;background:#fff;cursor:text}
+.addcard{display:block;width:100%;margin:4px 0 0;border:1px dashed #b9b6ad;background:transparent;color:#8a877f;border-radius:4px;font:inherit;font-size:.8rem;cursor:pointer;padding:2px}
+.addcard:hover{border-color:#2f7fc9;color:#2f7fc9}
+.card.changed{box-shadow:0 0 0 2px #2f7fc9}
+#cbar{position:fixed;right:16px;bottom:16px;z-index:100;background:#fff;border:1px solid #d8d4c8;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12);
+  padding:10px 12px;font-size:.85rem;max-width:340px;display:flex;flex-direction:column;gap:6px}
+#cbar button{background:#2f7fc9;color:#fff;border:0;border-radius:6px;padding:7px 10px;font-weight:600;cursor:pointer;font-size:.85rem}
+#cbar[hidden]{display:none}.stale{display:inline-block;margin-left:6px;background:#fff1d6;border:1px solid #e0a43c;color:#8a5a00;border-radius:10px;padding:0 8px;font-size:.75rem;font-weight:600}#cbar .cstat{color:#6b6b6b}
+#idlenote{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:101;background:#fff8d6;border:1px solid #e8d27a;border-radius:10px;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);padding:12px 16px;font-size:.95rem;display:none;align-items:center;gap:12px}
+#idlenote button{border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:#6b6b6b}
+"""
+
+IDLE_JS = """<div id="idlenote" role="status"><span><b>Done for the day?</b> Tell Claude, and it'll save your place.</span>
+<button type="button" aria-label="Dismiss" id="idleclose">×</button></div>
+<script>
+(function(){
+  var LIMIT=30*60*1000, last=Date.now(), note=document.getElementById('idlenote'), dismissed=false;
+  function act(){last=Date.now();dismissed=false;note.style.display='none';}
+  ['mousemove','mousedown','keydown','scroll','touchstart','wheel'].forEach(function(e){window.addEventListener(e,act,{passive:true});});
+  document.getElementById('idleclose').onclick=function(){dismissed=true;note.style.display='none';};
+  setInterval(function(){if(!dismissed&&Date.now()-last>=LIMIT)note.style.display='flex';},30000);
+})();
+</script>"""
+
+EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount">0</span></div>
+<div class="cstat" id="cstat"></div>
+<button type="button" id="csend">Send changes to Claude</button>
+<div class="cstat" id="chint">Copies your changes. Paste them into your chat with Claude.</div></div>
+<script>
+(function(){
+  var c0=document.querySelector('.grid .cell[data-step]'); if(!c0)return; var grid=c0.closest('.grid');
+  var root=grid.closest('section'); root.classList.add('editable');
+  var KEY='storymap-changes:'+document.title, changes=[], db=null;
+  try{changes=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){changes=[];}
+  var bar=document.getElementById('cbar'),cnt=document.getElementById('ccount'),stat=document.getElementById('cstat');
+  function relName(r){return r?r:'not yet in a release';}
+  function describe(c){
+    if(c.type==='move')return 'Moved "'+c.card+'" (step: '+c.step+') from '+relName(c.from)+' to '+relName(c.to)+(c.toStep&&c.toStep!==c.step?' (now under step: '+c.toStep+')':'');
+    if(c.type==='edit')return 'Changed '+c.what+' "'+c.from+'" to "'+c.to+'"'+(c.step?' (step: '+c.step+')':'');
+    if(c.type==='add')return 'Added card "'+c.text+'" under step: '+c.step+' in '+relName(c.rel);
+    return JSON.stringify(c);}
+  function text(){return 'Changes I made on the story map web page ('+document.title+'):\n'+changes.map(function(c){return '- '+describe(c);}).join('\n');}
+  function refresh(){bar.hidden=!changes.length;cnt.textContent=changes.length+(changes.length===1?' change':' changes');
+    stat.textContent=db?'Saved for Claude. Next time you talk to Claude, it will pick them up.':'Not saved to Claude yet. Use the button below.';}
+  function save(c){
+    c.at=new Date().toISOString(); changes.push(c);
+    try{localStorage.setItem(KEY,JSON.stringify(changes));}catch(e){}
+    if(db){try{db.collection('board_changes').doc(c.at.replace(/[^0-9]/g,'')+Math.floor(Math.random()*1000)).set({change:c,text:describe(c),applied:false});}catch(e){}}
+    refresh();}
+  function cellOf(el){return el.closest('.cell[data-step]');}
+  function wire(card){
+    card.draggable=true;
+    card.addEventListener('dragstart',function(e){card.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',card.dataset.card||'');}catch(_){} window.__drag=card;});
+    card.addEventListener('dragend',function(){card.classList.remove('dragging');});
+    var t=card.querySelector('.ctext');
+    t.addEventListener('click',function(){if(t.isContentEditable)return;t.dataset.before=t.innerText.trim();t.contentEditable='true';t.focus();card.draggable=false;});
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();t.blur();}if(e.key==='Escape'){t.innerText=t.dataset.before;t.blur();}});
+    t.addEventListener('blur',function(){t.contentEditable='false';card.draggable=true;var now=t.innerText.trim(),was=t.dataset.before;
+      if(card.dataset.isnew==='1'){card.dataset.isnew='';if(!now){card.remove();return;}var c=cellOf(card);card.dataset.card=now;save({type:'add',text:now,step:c.dataset.step,rel:c.dataset.rel});card.classList.add('changed');return;}
+      if(now&&was!==undefined&&now!==was){var c2=cellOf(card);save({type:'edit',what:'card',from:was,to:now,step:c2?c2.dataset.step:''});card.dataset.card=now;card.classList.add('changed');}});
+  }
+  root.querySelectorAll('.cell[data-step] .card.detail').forEach(wire);
+  root.querySelectorAll('.cell[data-step]').forEach(function(cell){
+    cell.addEventListener('dragover',function(e){if(window.__drag){e.preventDefault();cell.classList.add('dropok');}});
+    cell.addEventListener('dragleave',function(){cell.classList.remove('dropok');});
+    cell.addEventListener('drop',function(e){e.preventDefault();cell.classList.remove('dropok');var card=window.__drag;window.__drag=null;if(!card)return;
+      var from=cellOf(card);if(from===cell)return;
+      cell.insertBefore(card,cell.querySelector('.addcard'));card.classList.add('changed');
+      save({type:'move',card:card.dataset.card,step:from.dataset.step,from:from.dataset.rel,to:cell.dataset.rel,toStep:cell.dataset.step});});
+    var b=document.createElement('button');b.type='button';b.className='addcard';b.textContent='+ add a card';b.title='Add a card here';
+    b.onclick=function(){var card=document.createElement('div');card.className='card detail k-detail';card.dataset.isnew='1';
+      card.innerHTML='<div class="ctext"></div>';cell.insertBefore(card,b);wire(card);var t=card.querySelector('.ctext');t.dataset.before='';t.contentEditable='true';t.focus();};
+    cell.appendChild(b);});
+  root.querySelectorAll('.card.step[data-step],.card.activity[data-act]').forEach(function(card){
+    var t=card.querySelector('.ctext'),what=card.dataset.act?'activity':'step';
+    t.addEventListener('click',function(){if(t.isContentEditable)return;t.dataset.before=t.innerText.trim();t.contentEditable='true';t.focus();});
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();t.blur();}if(e.key==='Escape'){t.innerText=t.dataset.before;t.blur();}});
+    t.addEventListener('blur',function(){t.contentEditable='false';var now=t.innerText.trim();if(now&&now!==t.dataset.before){save({type:'edit',what:what,from:t.dataset.before,to:now});card.classList.add('changed');}});});
+  document.getElementById('csend').onclick=function(){var s=text();
+    function done(){document.getElementById('chint').textContent='Copied. Paste it into your chat with Claude.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Copy this and paste it into Claude:',s);});}
+    else{prompt('Copy this and paste it into Claude:',s);}};
+  refresh();
+  if(window.claude&&window.claude.use){window.claude.use('db').then(function(d){db=d;refresh();}).catch(function(){});}
+})();
+</script>"""
+
+
 def render_html(doc, source_name, base_dir, piece="all"):
     global DISCUSSIONS
     p = doc["parsed"]
@@ -2681,6 +2849,7 @@ def render_html(doc, source_name, base_dir, piece="all"):
     if piece in ("all", "progress") and not is_orient:
         H.append(render_progress(p, title))
     if piece == "all":
+        H.append(render_tag_legend(p))
         src = parse_bullets(doc["raw"].get("Source Material", ""))
         H.append(panel_section("Source material", "<ul>" + "".join(f"<li>{inline_md(x)}</li>" for x in src) + "</ul>")
                  if src else ph_section("Source material", "Source Material"))
@@ -2732,16 +2901,18 @@ def render_html(doc, source_name, base_dir, piece="all"):
         if p["map"] and p["map"]["activities"]:
             intro = " · ".join(inline_md(i) for i in begin_end(p["map"])[2])
             legend = (map_key(p["map"], rel) + "<p class='legend'>Tags: <span class='b rel'>R1</span> release "
-                      "<span class='b asm'>A#</span> assumption <span class='b mes'>M#</span> measure "
-                      "<span class='b hole'>D#</span> discussion we still need to have</p>")
+                      "<span class='b asm'>F# / A#</span> fact / assumption <span class='b mes'>M#</span> measure "
+                      "<span class='b hole'>D#</span> discussion we still need to have · <a href='#legend'>where to find them all</a></p>"
+                      + ("<p class='legend editnote'>You can change this map right here: drag cards between release lanes, "
+                         "click a card to edit it, or use + to add one. Claude will pick up your changes.</p>" if not is_orient else ""))
             H.append(section(label, f"<p class='legend'>{intro}</p>{legend}<div class='scroll'>"
                              f"{render_map_grid(p['map'], rel, users, p['measures'], base_dir)}</div>"))
         else:
             H.append(ph_section(label, "Story Map"))
 
     if want("releases") and not is_orient:
-        H.append(section("Release strategy", "".join(render_release(r, p["map"], p["measures"]) for r in rel))
-                 if rel else ph_section("Release strategy", "Releases"))
+        H.append(section("Release strategy", "".join(render_release(r, p["map"], p["measures"]) for r in rel), sid="releases")
+                 if rel else ph_section("Release strategy", "Releases", sid="releases"))
     if piece == "all" and not is_orient:
         H.append(section("Envision the experience", render_envision(p)))
     if want("dev") and not is_orient:
@@ -2752,9 +2923,9 @@ def render_html(doc, source_name, base_dir, piece="all"):
                                twistie=piece != "built", open_=True,
                                summary=f'{len(p["build_history"])} so far, newest first'))
     if want("risks") and not is_orient:
-        H.append(f"<section>{render_risk_board(p)}</section>")
+        H.append(f'<section id="risks">{render_risk_board(p)}</section>')
     if want("measures") and not is_orient:
-        H.append(section("Metrics", render_measure_board(p)))
+        H.append(section("Metrics", render_measure_board(p), sid="metrics"))
     if want("envision") and not is_orient and piece != "all":
         H.append(section("Envision the experience", render_envision(p)))
     if piece in ("narrative",):
@@ -2763,17 +2934,18 @@ def render_html(doc, source_name, base_dir, piece="all"):
         H.append(panel_section("Confidence log", render_table(p["confidence"]), "confidence") if p["confidence"] and p["confidence"]["rows"]
                  else ph_section("Confidence log", "Confidence Log"))
     if want("discussions"):
-        H.append(panel_section("Discussions we still need to have", render_discussions(p["discussions"]), "discussions"))
+        H.append(panel_section("Discussions we still need to have", render_discussions(p["discussions"]), "discussions", sid="discussions"))
 
     if piece == "all":
         d = p["decisions"]
         if d and (d.get("rows") or d.get("bullets")):
             body = render_table(d) if d.get("rows") else "<ul>" + "".join(f"<li>{inline_md(x)}</li>" for x in d["bullets"]) + "</ul>"
-            H.append(panel_section("Decisions made", body, "decisions"))
+            H.append(panel_section("Decisions made", body, "decisions", sid="decisions"))
         else:
-            H.append(ph_section("Decisions", "Decisions"))
-        H.append(panel_section("Assumptions & evidence", render_table(p["assumptions"]), "assumptions")
-                 if p["assumptions"] and p["assumptions"]["rows"] else ph_section("Assumptions & evidence", "Assumptions & Evidence"))
+            H.append(ph_section("Decisions", "Decisions", sid="decisions"))
+        H.append(panel_section("Facts & assumptions", f"<p class='legend'>{E(FACTS_NOTE)}</p>" + render_table(facts_first(p["assumptions"])),
+                               "assumptions", sid="facts")
+                 if p["assumptions"] and p["assumptions"]["rows"] else ph_section("Facts & assumptions", "Assumptions & Evidence", sid="facts"))
         H.append(panel_section("Confidence log", render_table(p["confidence"]), "confidence")
                  if p["confidence"] and p["confidence"]["rows"] else ph_section("Confidence log", "Confidence Log"))
         if not is_orient:
@@ -2793,12 +2965,14 @@ def render_html(doc, source_name, base_dir, piece="all"):
     piece_label = "" if piece == "all" else f" · {piece}"
     head = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{E(title)} — {'Orientation' if is_orient else 'Story'} Map{E(piece_label)}</title><style>{CSS}{RISK_CSS}{PROGRESS_CSS}</style></head><body>"
+            f"<title>{E(title)} — {'Orientation' if is_orient else 'Story'} Map{E(piece_label)}</title><style>{CSS}{RISK_CSS}{PROGRESS_CSS}{EDIT_CSS}</style></head><body>"
             f"<header><h1>{E(title)}</h1><p>{'Orientation map' if is_orient else 'Story map'}{E(piece_label)} · view generated from "
             f"<code>{E(source_name)}</code>{' · updated ' + E(meta['updated']) if meta.get('updated') else ''}. "
             f"The Markdown file is the master copy.</p></header>")
     foot = (f"<footer>Story mapping plugin by Jeff Patton{(' · v' + E(ver)) if ver else ''} · "
-            f"regenerate this view after editing the Markdown file.</footer></body></html>")
+            f"regenerate this view after editing the Markdown file.</footer>"
+            + (EDIT_JS if piece in ("all", "map") and not is_orient else "")
+            + (IDLE_JS if piece == "all" else "") + "</body></html>")
     return head + "".join(H) + foot
 
 

@@ -32,6 +32,8 @@ So: keep **one evidence board per idea**, alive the whole time, through every st
 - **Claude's suggestions that haven't been kept yet** have a dashed outline (a gray outline on a Whiteboard). The word "draft" never appears.
 - **A color key sits next to whatever it explains**: above every map and journey map, under the canvas, above the measures. It shows only what's actually on that piece. The script draws the keys. Never remove them.
 - **Section headings are way-finders, like street signs.** Each section's heading sits at its top left, bold, one size below the board title, and stays readable at any zoom. On a Whiteboard the script makes them board text (container titles shrink as you zoom out); in the HTML view they stay stuck to the top while you scroll the section.
+- **A legend for the letters.** Next to the progress map sits **What the letters mean**: F fact, A assumption, D discussion, M metric, T next best test, R release, and where the Decisions are. Each line says where to find all of that kind (on the web page, a link). It shows only the letters actually on the board. The script draws it. Never remove it.
+- **Facts & assumptions share one panel:** facts first, then assumptions, with a line saying an assumption is a potential fact, and that assumptions that must be true for the idea to succeed are risks.
 - **The progress map comes first,** at the top of every board, with a link to download the PDF summary beside it (core principles §11c, §11b).
 - **Real lists.** A paragraph that's really a list becomes a list. In narrow spaces (small cards, canvas boxes, user-card quadrants), drop the bullets and start each item on a new line.
 - **Explanations on any page** follow core principles §4b: pictures threaded through the text, bold headlines, pull quotes, and supporting detail folded under twisties (`<details>`).
@@ -86,6 +88,10 @@ When the Design type is available, use it for **design comics, UI screens, story
 ## Route 3 — the HTML evidence board (the web page; always available)
 
 When they chose a web page, or when Whiteboard isn't available, the full HTML view (`render_map.py <file> --draft <draftfile>`) *is* the evidence board. Regenerate it after every confirmed change, write it next to their map file (on their computer, if connected), and show it. Use `--only <piece>` to show just the piece being worked on. If the session can publish an HTML page as an artifact, publish the script's output — never a hand-made version.
+
+**People can change the map on the web page** (core principles §8b): drag cards between release lanes, click a card to edit it, + add a card, and edit step and activity names. The page keeps a list of their changes and shows a **Send changes to Claude** button that copies them for pasting into the chat. After 30 idle minutes it shows *"Done for the day? Tell Claude."*
+
+**Let the page save changes for Claude.** When you publish the board as an artifact and the artifact tool offers capabilities, declare `{db:{}, user:{}}` for it (publish first, then declare, the first time). The page then also saves each change to its `board_changes` collection (`{change, text, applied:false}`). Record the artifact's link under **## Experience** as `- **Web board:** <link>`. At the standard start, read that collection with the artifact tool's database read action; for each row not yet applied, update the map file, then set `applied: true`. Republish the regenerated page to the same artifact, so the link never changes. Where the page can't save (a local file, no capability), the button is the way back.
 
 ## Route 4 — Miro, FigJam, Mural (or another connected tool)
 

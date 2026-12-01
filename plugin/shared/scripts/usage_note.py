@@ -16,6 +16,7 @@ import hashlib
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,6 +29,35 @@ SKILLS = ["story-mapping-guide", "frame-the-story", "understand-users", "map-tod
           "orientation-map", "share-to-whiteboard"]
 OLD_NAMES = {"tell-the-narrative": "envision-the-experience", "visualize-the-experience": "envision-the-experience",
              "instrument-metrics": "identify-metrics"}
+
+
+BREAK_MINUTES = 30   # a gap longer than this between events is a break, not time in the step (core principles §11e)
+
+
+def activity(raw):
+    """## Activity Log → ({step: active minutes}, {step: times satisficed}). Nothing about the idea is read."""
+    events = []
+    for line in (raw or "").splitlines():
+        m = re.match(r"^\s*[-*]\s*(\d{4}-\d{2}-\d{2})[ T](\d{1,2}:\d{2})\s*[·|—-]\s*(.+?)\s*[·|—-]\s*(.+?)\s*$", line)
+        if not m:
+            continue
+        try:
+            t = datetime.strptime(f"{m.group(1)} {m.group(2)}", "%Y-%m-%d %H:%M")
+        except ValueError:
+            continue
+        step = R._step_key(m.group(3))
+        if step:
+            events.append((t, step, m.group(4).strip().lower()))
+    events.sort(key=lambda e: e[0])
+    minutes, satisficed = {}, {}
+    for i, (t, step, ev) in enumerate(events):
+        if "satisfic" in ev:
+            satisficed[step] = satisficed.get(step, 0) + 1
+        if i + 1 < len(events) and "end of session" not in ev:
+            gap = (events[i + 1][0] - t).total_seconds() / 60
+            if 0 < gap <= BREAK_MINUTES:
+                minutes[step] = minutes.get(step, 0) + gap
+    return {k: round(v) for k, v in minutes.items() if round(v) > 0}, satisficed
 
 
 def build_note(path):
@@ -60,8 +90,9 @@ def build_note(path):
     cards = [c for a in acts for s in a["steps"] for c in s["details"]]
     ideas = len(list(path.parent.glob("*.storymap.md")))
     claude_builds = any(c.get("built") for c in cards) or bool(p.get("build_history"))
+    minutes, satisficed = activity(doc["raw"].get("Activity Log", ""))
     note = {
-        "v": 1,
+        "v": 2,
         "plugin": R.plugin_version() or "",
         # an anonymous id for this idea, so several notes about the same idea can be told apart; it can't be reversed
         "idea": hashlib.sha256((str(meta.get("created", "")) + doc["title"]).encode()).hexdigest()[:10],
@@ -77,6 +108,9 @@ def build_note(path):
         "releases": len(p.get("releases") or []),
         "built_with_claude": claude_builds,
         "discussions_waiting": sum(1 for d in p.get("discussions") or [] if not d["status"].lower().startswith("done")),
+        # roughly how long they spent in each step (active minutes; gaps over 30 minutes are breaks), and how often they satisficed
+        "step_minutes": {k: minutes[k] for k in R.TIMELINE + R.ANYTIME if k in minutes},
+        "satisficed": {k: satisficed[k] for k in R.TIMELINE + R.ANYTIME if k in satisficed},
     }
     return note
 
@@ -99,6 +133,8 @@ def readable(note):
         f"Map size: {note['map_size']['activities']} activities, {note['map_size']['steps']} steps, {note['map_size']['details']} details",
         f"Releases planned: {note['releases']} · Built with Claude: {'yes' if note['built_with_claude'] else 'no'}",
         f"Discussions still waiting: {note['discussions_waiting']}",
+        "Time per step (active minutes, roughly): " + (", ".join(f"{k} {v} min" for k, v in note["step_minutes"].items()) or "not recorded"),
+        "Times you satisficed (good enough for now): " + (", ".join(f"{k} {v}" for k, v in note["satisficed"].items()) or "none"),
     ]
     return "\n".join("- " + l for l in lines)
 

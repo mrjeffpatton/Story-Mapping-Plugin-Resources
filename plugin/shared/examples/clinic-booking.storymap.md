@@ -293,6 +293,21 @@ It's 6:50 on a Tuesday and Dana's son Leo wakes up with a fever and a cough. She
 - **Next:** finish R1 (confirmation, front-desk view), then review with partner families
 - **Waiting:** D2, D3
 
+## Activity Log
+- 2026-11-16 09:00 · Get some context · start
+- 2026-11-16 09:12 · Get some context · exchange
+- 2026-11-16 09:20 · Frame your idea · start
+- 2026-11-16 09:34 · Frame your idea · exchange
+- 2026-11-16 09:50 · Frame your idea · satisficed
+- 2026-11-16 09:51 · Dig deeper on users · start
+- 2026-11-16 10:20 · Dig deeper on users · exchange
+- 2026-11-16 10:35 · Dig deeper on users · satisficed
+- 2026-11-16 10:36 · Dig deeper on users · end of session
+- 2026-11-17 13:00 · Map the solution · start
+- 2026-11-17 13:25 · Map the solution · exchange
+- 2026-11-17 14:30 · Expand the map · start
+- 2026-11-17 14:52 · Expand the map · done
+
 ## Change Log
 - 2026-11-29 — Fully loaded demo for the evidence board review
 - 2026-11-17 — Example updated for v0.2.0
