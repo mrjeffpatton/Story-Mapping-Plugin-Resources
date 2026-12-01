@@ -379,6 +379,11 @@ def parse_file(path):
 
 # ---------------------------------------------------------------- drafts
 
+def _differs(a, b):
+    norm = lambda t: re.sub(r"\s+", " ", str(t or "")).strip().lower()
+    return norm(a) != norm(b)
+
+
 def merge_draft(doc, draft):
     """Overlay Claude's draft (same file format) on the confirmed file. Anything only in the draft is marked draft."""
     p, d = doc["parsed"], draft["parsed"]
@@ -387,12 +392,18 @@ def merge_draft(doc, draft):
         if not p.get("canvas"):
             p["canvas"] = {"boxes": {}, "loose": []}
         p["canvas"].setdefault("draft_boxes", set())
+        p["canvas"].setdefault("rewrites", {})
         for k, v in d["canvas"]["boxes"].items():
             if k not in p["canvas"]["boxes"] and v:
                 p["canvas"]["boxes"][k] = v
                 p["canvas"]["draft_boxes"].add(k)
+            elif v and _differs(p["canvas"]["boxes"].get(k, ""), v):
+                # a suggested rewrite of kept content: shown beside the kept text, never in place of it
+                p["canvas"]["rewrites"][k] = v
     if d.get("hypothesis") and not (p.get("hypothesis") and p["hypothesis"].get("text")):
         p["hypothesis"] = dict(d["hypothesis"], draft=True)
+    elif d.get("hypothesis") and d["hypothesis"].get("text") and _differs(p["hypothesis"]["text"], d["hypothesis"]["text"]):
+        p["hypothesis"] = dict(p["hypothesis"], rewrite=d["hypothesis"])
     names = {u["title"].lower() for u in p["users"]}
     for u in d["users"]:
         if u["title"].lower() not in names:
@@ -434,11 +445,13 @@ def merge_draft(doc, draft):
         if not pr:
             p["releases"].append(dict(dr, draft=True))
             continue
-        labels = {l.lower() for l, _ in pr["fields"]}
+        labels = {l.lower(): v for l, v in pr["fields"]}
         for l, v in dr["fields"]:
             if l.lower() not in labels:
                 pr["fields"].append((l, v))
                 pr["draft"] = True
+            elif v and _differs(labels[l.lower()], v):
+                pr.setdefault("rewrites", {})[l] = v
     # assumptions and measures (table rows, by ID); risk checks and tests (by heading)
     p.setdefault("draft_ids", set())
     for key in ("assumptions", "measures"):
@@ -803,6 +816,9 @@ def render_canvas(canvas):
         isd = key in canvas.get("draft_boxes", set())
         body = f"<p>{narrow_list(val)}</p>" if (val and "\n" not in val.strip() and "; " in val) else block_md(val or "")
         inner = (body + (DRAFT_BADGE if isd else "")) if val else placeholder(f"Canvas: {title}", small=True)
+        rw = canvas.get("rewrites", {}).get(key)
+        if rw:
+            inner += f'<div class="rewrite"><div class="rwlab">Suggested rewrite</div>{block_md(rw)}</div>'
         if not val and key == "metrics":
             inner += f'<p class="phlater">{E(METRICS_LATER)}</p>' 
         # Text fit: the grid grows each box to its content; long content also gets a slightly smaller font.
@@ -819,6 +835,10 @@ def render_canvas(canvas):
 def render_hypothesis(h):
     if not h:
         return ""
+    if h.get("rewrite"):
+        base = render_hypothesis(dict(h, rewrite=None))
+        rw = render_hypothesis(dict(h["rewrite"], draft=False, rewrite=None))
+        return base + f'<div class="rewrite hrewrite"><div class="rwlab">Suggested rewrite — keep it, change it, or throw it away</div>{rw}</div>'
     if h.get("draft"):
         return render_hypothesis(dict(h, draft=False)).replace('<div class="hyp">', '<div class="hyp draft">' + DRAFT_BADGE, 1)
     if not h.get("parts"):
@@ -1155,7 +1175,10 @@ def render_release(r, m, measures):
     return (f'<div class="release{dc}"><h3>{DRAFT_BADGE if dc else ""}{E(r["id"])}: {inline_md(r["name"])} {kind}</h3>'
             f'{f"<div class=tusers><strong>Target users:</strong> {inline_md(tu)}</div>" if tu else ""}'
             f'{chain}{f"<ul class=rrest>{rest}</ul>" if rest else ""}'
-            f'{f"<div class=ph phsmall><div class=phlabel>Discussions for this release</div><ul>{extra_ph}</ul></div>" if extra_ph else ""}</div>')
+            + (('<div class="rewrite"><div class="rwlab">Suggested rewrites</div><ul>'
+                + "".join(f"<li><strong>{E(l)}:</strong> {inline_md(v)}</li>" for l, v in r["rewrites"].items()) + "</ul></div>")
+               if r.get("rewrites") else "")
+            + f'{f"<div class=ph phsmall><div class=phlabel>Discussions for this release</div><ul>{extra_ph}</ul></div>" if extra_ph else ""}</div>')
 
 
 def render_dev(plan):
@@ -1575,6 +1598,8 @@ def whiteboard_elements(doc):
     for key, title, _k, zone in CANVAS_BOXES:
         val = canvas["boxes"].get(key, "")
         texts[key] = f"**{title}**\n" + (val if val else pending_text(f"Canvas: {title}"))
+        if canvas.get("rewrites", {}).get(key):
+            texts[key] += f"\n\n*Suggested rewrite:*\n{canvas['rewrites'][key]}"
     # Text fit: grow the boxes until every box's words fit (the Whiteboard's smallest text size is already in use).
     CW = 210
     longest = max(len(t) for t in texts.values())
@@ -1619,6 +1644,11 @@ def whiteboard_elements(doc):
                 els[el]["stroke"] = col
             hy += lh   # no space between the parts
         hyp_bottom = hy
+        if h.get("rewrite") and h["rewrite"].get("text"):
+            rt = "*Suggested rewrite — keep it, change it, or throw it away:*\n" + h["rewrite"]["text"]
+            rh = max(90, fit_height(rt, HW, 14))
+            shape(HX, hyp_bottom + 20, HW, rh, rt, "#ffffff", "rect", "small", True, "left")
+            hyp_bottom += 20 + rh
     else:
         body = "**Hypothesis**\n" + (h["text"] if h and h.get("text") else pending_text("Hypothesis"))
         hh = max(140, fit_height(body, HW, 16))
@@ -2752,7 +2782,10 @@ EDIT_CSS = """
 #cbar{position:fixed;right:16px;bottom:16px;z-index:100;background:#fff;border:1px solid #d8d4c8;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12);
   padding:10px 12px;font-size:.85rem;max-width:340px;display:flex;flex-direction:column;gap:6px}
 #cbar button{background:#2f7fc9;color:#fff;border:0;border-radius:6px;padding:7px 10px;font-weight:600;cursor:pointer;font-size:.85rem}
-#cbar[hidden]{display:none}.stale{display:inline-block;margin-left:6px;background:#fff1d6;border:1px solid #e0a43c;color:#8a5a00;border-radius:10px;padding:0 8px;font-size:.75rem;font-weight:600}#cbar .cstat{color:#6b6b6b}
+#cbar[hidden]{display:none}
+.rewrite{margin-top:.5rem;padding:.4rem .55rem;border:2px dashed #8a877f;border-radius:4px;background:#fff}
+.rwlab{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#6b6b6b;margin-bottom:.2rem}
+.hrewrite .hyp{margin:0}.stale{display:inline-block;margin-left:6px;background:#fff1d6;border:1px solid #e0a43c;color:#8a5a00;border-radius:10px;padding:0 8px;font-size:.75rem;font-weight:600}#cbar .cstat{color:#6b6b6b}
 #idlenote{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:101;background:#fff8d6;border:1px solid #e8d27a;border-radius:10px;
   box-shadow:0 4px 18px rgba(0,0,0,.12);padding:12px 16px;font-size:.95rem;display:none;align-items:center;gap:12px}
 #idlenote button{border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:#6b6b6b}

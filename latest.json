@@ -1,7 +1,7 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "date": "2026-12-01",
-  "whats_new": "You can now drag cards between releases right on the web page, and Claude notices without making a fuss about it. There's a word for when you're done enough: satisfice. Look it up, or don't, that's kind of the point. Plus a legend for all those F2s and D3s, because nobody should have to guess what a D is.",
+  "whats_new": "You can now drag cards between releases right on the web page, and Claude notices without making a fuss about it. There's a word for when you're done enough: satisfice. Look it up, or don't, that's kind of the point. Plus a legend for all those F2s and D3s, because nobody should have to guess what a D is. New this time: Claude has stopped asking \"what's next?\" every thirty seconds like a kid in the back seat, and it puts its suggested rewrites on the board instead of muttering them in the chat. And the plugin now tells you when there's a newer version. Once. Politely. Then it lets it go.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

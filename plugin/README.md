@@ -92,7 +92,14 @@ shared/examples/clinic-booking.storymap.md
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.10.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.11.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.11.0
+*Claude has stopped asking "what's next?" every thirty seconds like a kid in the back seat. Thanks, Brad.*
+- **One question at the end of every step:** "Is this good enough for now?" Move on, keep working, or satisfice and come back later. The next step is offered once, and if you go back to rework something, Claude stays there with you.
+- **Big changes get a full read-through.** When the solution grows (or shrinks), a user comes or goes, or the problem changes, Claude re-reads the whole frame for anything that no longer fits, and asks the confidence question again.
+- **Suggested rewrites on the board.** When Claude suggests rewording something you've kept, it shows up beside the original in a dashed box, not just in the chat. You keep it, change it, or keep the original.
+- **"Is there a newer version?"** Once per session, quietly. If there is, Claude tells you once, with a (hopefully) fun summary of what's new and where to get it.
 
 ### What's new in 0.10.0
 *From Jeff and Chris's test run, 2026-12-01.*

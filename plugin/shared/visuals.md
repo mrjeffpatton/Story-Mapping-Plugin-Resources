@@ -101,6 +101,8 @@ When they chose one, at the start or later. See *share-to-whiteboard*. Keep the 
 
 Suggestions they haven't kept yet live in `<name>.draft.md` beside the map file, in the same format. Everything in it that isn't in the map file is drawn with a **dashed outline**, or a gray outline on a Whiteboard, and the color key explains it. There are no tags and no "draft" labels.
 
+**Suggested rewrites of kept content** (core principles §2g) go in the same file under the same heading. The board keeps the kept text and shows the suggested version beside it in a dashed box labeled **Suggested rewrite** (canvas boxes, the hypothesis, release fields). Never replace kept content with a suggestion until they keep it.
+
 Ask in the conversation whether to keep them (core principles §1). When they keep something, write it to the map file, remove it from the draft file, log it in **## Claude's Suggestions** if it came from Claude, and redraw it with a plain outline right away. On a Whiteboard, editing a dashed card counts as keeping the edited version, after a one-line playback. Kept content is never replaced by a suggestion. When a step is done, the draft file should be empty, so delete it.
 
 ## Layouts (what every route shows)
