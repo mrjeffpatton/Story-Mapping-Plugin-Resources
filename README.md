@@ -28,7 +28,7 @@ Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 1. Replace `plugin/` with the new version, and bump `version` in `plugin/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
 2. Update the version on the landing page (`index.html`).
 3. Zip the contents of `plugin/` and replace `download/story-mapping-claude-plugin.zip` with it.
-4. Update `latest.json`: the new `version`, today's `date`, and `whats_new`. The plugin reads this file to tell people a newer version is out. Write `whats_new` as a short summary (two or three sentences) that's friendly and funny to read, in Jeff's voice, e.g. *"Lots of little changes to the evidence board because Jeff is annoyingly particular."*
+4. Update `latest.json`: the new `version`, today's `date`, and `whats_new`. The plugin reads this file to tell people a newer version is out. Write `whats_new` as a short summary that's friendly and funny to read, in two or three short paragraphs separated by blank lines (`\n\n`), never one big block, in Jeff's voice, e.g. *"Lots of little changes to the evidence board because Jeff is annoyingly particular."*
 
 The download link never changes, so the page always hands out the current version.
 

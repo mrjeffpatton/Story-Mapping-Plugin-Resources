@@ -431,7 +431,7 @@ So Jeff can see how long people spend in each step and where they satisfice, kee
 Once per session, quietly, at the standard start (§0), check whether a newer version of the plugin is out:
 
 1. Run `scripts/check_update.py`. It reads the installed version from the plugin and the latest from `latest.json` in Jeff's resources repo on GitHub. It prints nothing when they're up to date or GitHub can't be reached. If the shell can't reach GitHub, fetch `https://raw.githubusercontent.com/mrjeffpatton/Story-Mapping-Plugin-Resources/main/latest.json` with the web fetch tool instead and compare its `version` yourself.
-2. **If there's a newer version**, say so in a short, friendly line, then quote its `whats_new` (it's written to be fun to read): *"Quick note: you're on 0.10.0, and 0.11.0 is out. Here's what's new: … Download it from the landing page and replace yours: <download link>."* In Claude Code, give the `claude_code` command instead of the download.
+2. **If there's a newer version**, say so in a short, friendly line, then quote its `whats_new` (it's written to be fun to read), keeping its paragraph breaks: *"Quick note: you're on 0.10.0, and 0.11.0 is out. Here's what's new: … Download it from the landing page and replace yours: <download link>."* In Claude Code, give the `claude_code` command instead of the download.
 3. **Don't nag.** Mention each new version once. Record it under **## Experience** as `- **Update offered:** <version>` and stay quiet about that version in later sessions.
 4. If the check can't reach GitHub, say nothing and carry on.
 
