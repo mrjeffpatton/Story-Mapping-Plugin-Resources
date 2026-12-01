@@ -1,0 +1,7 @@
+{
+  "version": "0.10.0",
+  "date": "2026-12-01",
+  "whats_new": "You can now drag cards between releases right on the web page, and Claude notices without making a fuss about it. There's a word for when you're done enough: satisfice. Look it up, or don't, that's kind of the point. Plus a legend for all those F2s and D3s, because nobody should have to guess what a D is.",
+  "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
+  "claude_code": "/plugin marketplace update story-mapping"
+}
