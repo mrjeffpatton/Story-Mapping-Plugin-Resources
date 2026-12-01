@@ -6,7 +6,7 @@ https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/usage/
 
 - The note arrives in the link's `#n=` fragment, so it never reaches any server until the person presses **Send it to Jeff**.
 - People can untick any line, say what's working and what's in the way, and leave an email only if they want to be contacted.
-- `apps-script.gs` receives the note and appends a row to the Google Sheet "Story Mapping Plugin — Usage Notes" (in the *Story Mapping and AI* folder). It caps text lengths, ignores bots that fill a hidden field, and stops anything in a cell from running as a formula.
+- `apps-script.gs` receives the note and adds a row (matching columns by header name) to the Google Sheet "Story Mapping Plugin — Usage Notes" (in the *Story Mapping and AI* folder). It caps text lengths, ignores bots that fill a hidden field, and stops anything in a cell from running as a formula.
 
 ## Connecting the sheet (once)
 
@@ -23,4 +23,4 @@ Until the script is updated, all of that still lands in the sheet's last column 
 1. Open the sheet, then **Extensions → Apps Script**, and replace the code with the new `apps-script.gs`. Save.
 2. **Deploy → Manage deployments**, pick the existing web app, click the pencil, set **Version: New version**, and **Deploy**. The URL stays the same, so the page doesn't change.
 
-The script adds the new columns after the existing ones (from column 35) and labels them on the first note it receives.
+The script puts each value in the column whose header matches, so you can move, insert, hide or delete columns freely. Just don't rename the headers. Any header it can't find (the new ones, the first time) is added as a new column at the right end.
