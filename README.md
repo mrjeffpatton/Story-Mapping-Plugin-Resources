@@ -29,6 +29,7 @@ Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 2. Update the version on the landing page (`index.html`).
 3. Zip the contents of `plugin/` and replace `download/story-mapping-claude-plugin.zip` with it.
 4. Update `latest.json`: the new `version`, today's `date`, and `whats_new`. The plugin reads this file to tell people a newer version is out. Write `whats_new` as a short summary that's friendly and funny to read, in two or three short paragraphs separated by blank lines (`\n\n`), never one big block, in Jeff's voice, e.g. *"Lots of little changes to the evidence board because Jeff is annoyingly particular."*
+5. Update the `Plugin version:` line at the top of `usage/apps-script.gs` (and its copy, `plugin/shared/web/usage-apps-script.gs`), so the script pasted into the usage sheet shows which release it came with. Do this even when the script itself didn't change.
 
 The download link never changes, so the page always hands out the current version.
 
