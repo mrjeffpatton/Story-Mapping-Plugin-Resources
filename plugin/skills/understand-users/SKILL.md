@@ -13,7 +13,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
 
 **Requires: Big Story.** We need to know what's being proposed and whose problem it solves before we can tell which users matter.
 
-*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 
 ## Open
 
@@ -31,6 +31,8 @@ Each type gets a **type card**: a short bold title and a short description, kept
 
 ## 2. Profile the types that matter
 
+**A profile replaces its type card.** It's the same user, in more detail. Say so plainly the first time: "A profile is a type with more detail, so it takes the type card's place. If we make a persona later, it takes the profile's place."
+
 For each important type, ask one question at a time (core principles §2c), filling the profile card's three sections:
 - **About** — relevant general information: background, expertise, technology skills.
 - **Behavior** — what they do routinely where this solution matters; how often; with whom; where; other tools; workarounds.
@@ -45,6 +47,10 @@ Challenge every behavior and desire claim: "How do you know? Have you watched th
 ## 3. Offer to personify (optional)
 
 Offer a persona for the primary type: an example person built from the profile gives the team a shared design target. Built on beliefs rather than research, it's a **proto-persona** (persona hypothesis) — say so on the card. It uses the same canvas as a profile, with the label **Proto-persona** above it, and its name and user type across the top. Personas make most sense for large, diverse, changing user groups; with a handful of users they know by name, profiles are enough.
+
+**A persona replaces its profile.** It's an increase in fidelity, not an extra card: one card per kind of user. Tell them so when you offer it. They can step back down from a persona to a profile any time. Never suggest, show or record a profile and a persona of the same type. If a map file already has both, point it out and ask which to keep.
+
+**When users share an activity on the map,** they're the test of "differences that make a difference": if two kinds of user do the same things for the same reasons and need nothing different, they probably aren't different users. Ask before keeping both.
 
 If yes: let them pick the name and the representative details (offer labeled examples if they're stuck — have fun with names). Then ask which beliefs in it are riskiest and what could check them.
 

@@ -8,6 +8,8 @@ Source: Jeff's workshop handouts and *User Story Mapping* chapters 13–14.
 2. **Profiles.** Add what you understand today about each type.
 3. **Personas.** Create an example user (or customer, or "organizational persona" for a company) by choosing representative data from the profile.
 
+**Each step replaces the one before it.** A profile is a type with more detail, and a persona is a profile with more detail: the same user, at higher fidelity. So a profile *replaces* its type card, and a persona *replaces* its profile. You can also step back down, from a persona to a profile. Each kind of user has one card on the board: never a profile and a persona of the same type side by side.
+
 Consider the design implications of everything in a profile or persona. **If a detail doesn't affect the design, leave it out.**
 
 ## Differences that make a difference
@@ -71,7 +73,7 @@ Jeff draws user models as hand-drawn cards. The visual view does the same:
 | **profile** | the type | 2×2 grid: Picture (upper left) · About (upper right) · Behavior (lower left) · Motivations (lower right) | house-style picture (or their picture) |
 | **persona** | Name — Type | same grid | house-style picture with a little more detail (or their picture) |
 
-Every card has a small label above it saying what kind it is — **User type**, **User profile**, or **Proto-persona** — so people can see at a glance what they have. A suggestion that hasn't been kept yet has a dashed outline. There's no tag, and never the word "draft". Types stay small: a title and a short description. The bigger profile canvas appears only once a type gets a profile or proto-persona.
+Every card has a small label above it saying what kind it is — **User type**, **User profile**, or **Proto-persona** — so people can see at a glance what they have. A suggestion that hasn't been kept yet has a dashed outline. There's no tag, and never the word "draft". Types stay small: a title and a short description. The bigger profile canvas appears only once a type gets a profile or proto-persona, and then it takes the type card's place.
 
 ## The droid cast (for systems and AI agents)
 
@@ -88,6 +90,8 @@ Never draw droids or characters from films or other franchises.
 
 ## In the story map file
 
+*Busy Parent became Dana, so Busy Parent has no separate profile card: one card per kind of user.*
+
 ```markdown
 ## Users
 
@@ -96,18 +100,19 @@ Never draw droids or characters from films or other franchises.
 - **Kind:** person
 - **Description:** confirms and adjusts bookings; handles exceptions
 
-### Busy Parent
+### Grandparent Helper
 - **Card:** profile
 - **Kind:** person
-- **Why different:** books for several children, on a phone, under time pressure
-- **About:** comfortable with phone apps; no medical background
-- **Behavior:** books 3–4 visits a year per child, usually early morning at home [F1]
-- **Motivations:** pains — long holds [A4]; obstacles — not sure if it's urgent; joys — a same-day slot
+- **Why different:** books on a parent's behalf, for a grandchild, while the parent is at work
+- **About:** retired; uses a phone mostly for calls and photos
+- **Behavior:** books a few visits a year, mid-morning [A8]
+- **Motivations:** pains — not knowing the child's details; joys — helping out
 
 ### Dana — Busy Parent
 - **Card:** persona
 - **Kind:** person
 - **Picture:** pictures/dana.jpg
+- **Why different:** books for several children, on a phone, under time pressure
 - **About:** 38, two kids, works shifts — proto-persona (hypothesis: shift work [A5])
 - **Behavior:** …
 - **Motivations:** …

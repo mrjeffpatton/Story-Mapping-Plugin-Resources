@@ -19,7 +19,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
 
 **Requires: Backbone.** A narrative works from a backbone. Comics and screens are richer with an expanded map. If details are thin, say so, offer to go ahead anyway, and offer to come back and enrich it later.
 
-*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 
 ## Open
 
@@ -56,7 +56,8 @@ Ask only what's missing, one at a time:
 - **Mirror the map.** Panels follow the map left to right, each labeled with the activity or step it shows. Pair each panel with a line from the narrative when there is one; that makes it a storyboard.
 - **Manga house style, in color** (`../../shared/art-style.md`): bright flat color, thick outlines, big reactions. The person in the comic looks like their persona card. Never stick figures or grayscale people in a comic.
 - **Make it on a Design canvas** when the Design type is available: one artboard per panel, in story order, so they can keep it, adjust it and share it. Otherwise make `<name>.comic.html` next to the map file.
-- **On a Claude Whiteboard,** Claude can't draw people. Put a link card to the comic in the **Envision the experience** section, with a line saying what it shows. Include the panels in the HTML evidence board too.
+- **On a Claude Whiteboard,** Claude can't draw people. Put a link card to the comic in the **Envision the experience** section, with a line saying what it shows.
+- **On the web page, show the comic itself, not just a link.** It's flashy and fun, and it should impress people. Save the panels beside the map file as `<name>.comic.html`: one `<section class="panel" data-title="3 · Choose the child and reason">` per panel, 520×420, inline SVG and CSS only, no scripts. `render_map.py` puts every panel on the HTML board (click one to see it full size). Update this file whenever the comic changes. `shared/examples/clinic-booking.comic.html` is an example.
 - Before you draw a whole comic, draw **one panel two or three ways** (A, B, C) when the look is new to them, and ask: "Is this the right direction? Which do you like best?" Wait for the answer.
 
 ## 3. UI screen designs

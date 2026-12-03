@@ -52,18 +52,10 @@ Resulting in [fewer front-desk calls and fewer visits lost to urgent care]
 
 ## Users
 
-### Busy Parent
-- **Card:** profile
-- **Figure:** hair: bob; props: phone; expression: grin
-- **Kind:** person
-- **Why different:** books for someone else, usually in a hurry before work
-- **About:** parents of children under 12 at our three clinics
-- **Behavior:** book 3–4 visits a year per child, mostly 7–9am [F1]
-- **Motivations:** pains — long holds [F2]; rewards — a slot that fits around work [S1]
-
 ### Dana — Busy Parent
 - **Card:** persona
 - **Kind:** person
+- **Why different:** books for someone else, usually in a hurry before work
 - **About:** 38, two kids, works early shifts at a distribution center — proto-persona (hypothesis)
 - **Behavior:** books 3–4 visits a year per child, usually 7–8am at home [F1]; coordinates pickups with her partner by text
 - **Motivations:** pains — long holds [F2]; obstacles — not sure if it's serious enough to come in [A4]; joys — a same-day slot before her shift
@@ -120,7 +112,7 @@ User: Busy Parent
 Begins: Dana decides her son should see a doctor · Ends: she arrives knowing what to expect
 Goal level: functional
 
-### Activity: Book a visit — Dana
+### Activity: Book a visit — Dana, Grandparent Helper
 #### Step: Choose the child and reason
 - Pick the child from saved profiles [R1] [good] [built 2026-11-26 12:10]
 - Pick from common reasons [R1] [good] [built 2026-11-26 12:10]
@@ -206,6 +198,7 @@ Goal level: functional
 | D2 | What happens when two parents book the same slot? | a hole in the booking story | Story Map: Pick a time | expand-the-map | still to have |
 | D3 | Do parents need to cancel online in R1? | could change R1's scope | Release R1: Description | slice-release-strategy | still to have |
 | D4 | What should R2 cost? | R2 can't be sized yet | Release R2: Budget | slice-release-strategy | skipped — later |
+| D5 | What's different about how a grandparent books a visit? | Dana and the Grandparent Helper share Book a visit, but the story only covers Dana. If nothing's different, they may not be different users | Story Map: Book a visit | build-the-backbone | still to have |
 
 ## Decisions
 

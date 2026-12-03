@@ -74,6 +74,13 @@ function fields() {
       return has ? (Number((n.satisficed || {})[s]) || 0) : '';
     }]);
   });
+  // added in plugin v0.12.0: the tour
+  F.push(
+    ['Tour last stop', function (p, n) { return n.tour ? num(n.tour.last_stop) : ''; }],
+    ['Tour rating', function (p, n) { return n.tour ? num(n.tour.rating) : ''; }],
+    ['Tour tried', function (p, n) { return n.tour ? clip((n.tour.tried || []).join(', '), 40) : ''; }],
+    ['Tour next', function (p, n) { return n.tour ? clip(n.tour.next, 40) : ''; }]
+  );
   return F;
 }
 

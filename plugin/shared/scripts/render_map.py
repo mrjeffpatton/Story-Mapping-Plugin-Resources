@@ -889,7 +889,7 @@ def render_user_card(u, base_dir):
                 f'<p>{narrow_list(val) if val else "<span class=empty>—</span>"}</p></div>')
 
     about = u["about"]
-    if u["why"] and u["card"] == "profile":
+    if u["why"] and u["card"] in ("profile", "persona"):
         about = (about + " · " if about else "") + "*different because:* " + u["why"]
     others = "".join(f"<li>{('<strong>' + E(l) + ':</strong> ') if l else ''}{inline_md(v)}</li>" for l, v in u["other"])
     legacy = f'<p class="upersona">{inline_md(u["legacy_persona"])}</p>' if u["legacy_persona"] else ""
@@ -913,7 +913,15 @@ def find_user(who, users):
     return None
 
 
+def split_who(who):
+    """An activity can be done by several kinds of user: "Dana, Grandparent Helper" (also & or +)."""
+    return [n.strip() for n in re.split(r"\s*(?:,|&|\+)\s*", who or "") if n.strip()]
+
+
 def who_card(who, users, base_dir):
+    names = split_who(who)
+    if len(names) > 1:
+        return '<div class="whos">' + "".join(who_card(n, users, base_dir) for n in names) + '</div>'
     u = find_user(who, users)
     if u:
         pic = picture_html(u, base_dir, 40)
@@ -1230,6 +1238,7 @@ border:4px solid #3b3b3b;background:#3b3b3b;gap:3px;max-width:1150px}
 .hyppart{padding:.3rem .6rem;line-height:1.4}.cval ul{margin:.2rem 0 .2rem 1.1rem;padding:0}.cval div{margin:.1rem 0}
 .phlater{font-size:.8rem;color:#6b6b6b;margin:.4rem 0 0}
 .hl{padding:.08rem .35rem;border-radius:4px}.hl-r{background:var(--hr)}.hl-b{background:var(--hb)}.hl-g{background:var(--hg)}
+.hyppart.hl-r{background:#fde3e3;border-left:5px solid #d64545}.hyppart.hl-b{background:#dcebf8;border-left:5px solid #2f7fc9}.hyppart.hl-g{background:#e6f4dc;border-left:5px solid #3c9a46}
 /* user cards */
 .users{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start}
 .uwrap{display:flex;flex-direction:column;gap:.3rem}
@@ -1258,7 +1267,7 @@ border-bottom:3px solid #111;padding-bottom:.35rem}
 .cellslot{min-height:1px}
 .who{width:58px;height:82px;background:#fff;border:2px solid #444;border-radius:6px;box-shadow:2px 2px 0 #ccc;
 display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3px 2px;overflow:hidden}
-.whopic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
+.whos{display:flex;gap:6px;align-items:flex-start}.whopic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
 .whopic img{width:44px!important;height:44px!important}.whoname{font-size:.58rem;line-height:1.05;text-align:center;font-weight:600}
 /* cards: a very light background for the words, a heavy colored edge on the left, text at the top, status at the bottom */
 .card{width:var(--cw);min-height:var(--ch);border-radius:4px;padding:.45rem .55rem .4rem .7rem;
@@ -1629,19 +1638,20 @@ def whiteboard_elements(doc):
     hd = bool(h and h.get("draft"))
     if h and h.get("parts"):
         pr = h["parts"]
-        lines = [("People & needs", f"{pr['user']} {h['verb']} {pr['problem']}:", "#fdf0f0"),
-                 ("Solution", f"If we build {pr['solution']}", "#eef4fb"),
-                 ("Outcome", f"They will {pr['outcome']}", "#f1f9ec"),
-                 ("Impact", f"Resulting in {pr['impact']}", "#f1f9ec")]
+        # the same tints and edge colours as the canvas's color key (Problem, Solution, Value)
+        lines = [("People & needs", f"{pr['user']} {h['verb']} {pr['problem']}:", ("#fde3e3", "#d64545")),
+                 ("Solution", f"If we build {pr['solution']}", ("#dcebf8", "#2f7fc9")),
+                 ("Outcome", f"They will {pr['outcome']}", ("#e6f4dc", "#3c9a46")),
+                 ("Impact", f"Resulting in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
         add({"type": "text", "x": HX, "y": Y0 - 8, "text": "**Hypothesis**", "size": "large"})
         add({"type": "text", "x": HX, "y": Y0 + 44, "text": "We believe", "size": "body"})
         hy, LW = Y0 + 80, 120
         for label, text, col in lines:
             lh = max(48, tight_height(text, HW - LW, 16))
             add({"type": "text", "x": HX, "y": hy + 10, "text": f"**{label}**", "size": "small", "wrap": LW - 12, "color": "#6b6b6b"})
-            el = shape(HX + LW, hy, HW - LW, lh, text, col, "rect", "body", hd)
+            el = shape(HX + LW, hy, HW - LW, lh, text, col[0], "rect", "body", hd)
             if not hd:
-                els[el]["stroke"] = col
+                els[el]["stroke"] = col[1]
             hy += lh   # no space between the parts
         hyp_bottom = hy
         if h.get("rewrite") and h["rewrite"].get("text"):
@@ -1807,10 +1817,15 @@ def whiteboard_elements(doc):
                 continue
             x = LX + col * (W + G)
             if a["who"] and a["who"] != prev:
-                u = find_user(a["who"], users_all) or {"title": a["who"], "kind": "person", "description": "", "card": "type"}
-                el = shape(x, top, W, UH, f"**{a['who']}**", USER_CARD_BG, "rect", "small", False, pic_room=64, fixed=True)
-                els[el]["stroke"] = "#474f4f"
-                picture(x + W - 62, top + 10, 54, UH - 20, u, els[el]["groups"][0])
+                names = split_who(a["who"]) or [a["who"]]
+                span = len(a["steps"])
+                cw = max(150, (span * W + (span - 1) * G - (len(names) - 1) * G) / len(names)) if len(names) > 1 else W
+                for i, nm in enumerate(names):   # several users on one activity sit side by side
+                    u = find_user(nm, users_all) or {"title": nm, "kind": "person", "description": "", "card": "type"}
+                    ux = x + i * (cw + G)
+                    el = shape(ux, top, cw, UH, f"**{nm}**", USER_CARD_BG, "rect", "small", False, pic_room=64, fixed=True)
+                    els[el]["stroke"] = "#474f4f"
+                    picture(ux + cw - 62, top + 10, 54, UH - 20, u, els[el]["groups"][0])
             prev = a["who"] or prev
             el = shape(x, ay, W, Hc, f"**{a['title']}**", PALETTE["activity"][0], "rect", "small", a.get("draft"), fixed=True)
             if not a.get("draft"):
@@ -2433,23 +2448,74 @@ def whiteboard_risks_measures(p, add, shape, pending_text, y_cursor):
 PIECES = ("all", "frame", "canvas", "hypothesis", "users", "journey", "map", "releases", "dev", "built", "risks", "measures",
           "discussions", "confidence", "narrative", "progress", "envision")
 
-READ_ALOUD_JS = """<script>
+# Read-aloud: picks the most natural voice the browser has (neural/premium first, novelty voices last),
+# reads sentence by sentence with short pauses, highlights the sentence being read, and remembers the voice.
+READ_ALOUD_JS = r"""<script>
 (function(){
-  var btn=document.getElementById('ra-play'),stop=document.getElementById('ra-stop'),rate=document.getElementById('ra-rate'),
-      voiceSel=document.getElementById('ra-voice'),txt=document.getElementById('ra-text');
-  if(!('speechSynthesis' in window)){document.getElementById('ra-bar').innerHTML='<em>Read-aloud isn\\'t supported in this browser.</em>';return;}
-  function voices(){var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang);});
-    voiceSel.innerHTML='';vs.forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent=v.name;voiceSel.appendChild(o);});
-    var pref=vs.findIndex(function(v){return /Samantha|Daniel|Google US English|Natural|Aria|Jenny/i.test(v.name);});if(pref>=0)voiceSel.value=pref;return vs;}
-  var vs=voices();speechSynthesis.onvoiceschanged=function(){vs=voices();};
+  var bar=document.getElementById('ra-bar'),btn=document.getElementById('ra-play'),stop=document.getElementById('ra-stop'),
+      rate=document.getElementById('ra-rate'),voiceSel=document.getElementById('ra-voice'),txt=document.getElementById('ra-text');
+  if(!bar||!txt)return;
+  if(!('speechSynthesis' in window)){bar.innerHTML='<em>Read-aloud isn\'t supported in this browser.</em>';return;}
+  var synth=window.speechSynthesis;
+  /* Rank voices: neural / premium voices first, novelty and robotic voices last. */
+  var NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Flo|Eddy|Reed|Sandy|eSpeak|Compact/i;
+  var lang=(navigator.language||'en-US').toLowerCase();
+  function score(v){var n=v.name,s=0;
+    if(/Natural|Neural/i.test(n))s+=100;
+    if(/Premium/i.test(n))s+=90;
+    if(/Enhanced/i.test(n))s+=80;
+    if(/Siri/i.test(n))s+=70;
+    if(/^Google/i.test(n))s+=45;
+    if(/Ava|Zoe|Evan|Nathan|Samantha|Aria|Jenny|Guy|Andrew|Emma|Brian|Sonia|Libby|Ryan|Natasha|William|Serena|Daniel/i.test(n))s+=20;
+    if(v.localService===false)s+=10;
+    if(v.lang.toLowerCase()===lang)s+=15;else if(/^en-(us|gb)/i.test(v.lang))s+=8;
+    if(NOVELTY.test(n))s-=200;
+    return s;}
+  var vs=[];
+  function load(){
+    vs=synth.getVoices().filter(function(v){return /^en/i.test(v.lang);}).sort(function(a,b){return score(b)-score(a);});
+    voiceSel.innerHTML='';
+    vs.forEach(function(v,i){var o=document.createElement('option');o.value=i;
+      o.textContent=v.name.replace(/^Microsoft\s+/,'').replace(/\s*-\s*English.*$/,'')+(score(v)>=70?'  ★':'');voiceSel.appendChild(o);});
+    var saved=null;try{saved=localStorage.getItem('ra-voice');}catch(e){}
+    var i=saved?vs.findIndex(function(v){return v.name===saved;}):-1;voiceSel.value=i>=0?i:0;
+    var tip=document.getElementById('ra-tip');
+    if(vs.length&&score(vs[0])<70&&!tip){tip=document.createElement('p');tip.id='ra-tip';tip.className='ratip';
+      tip.textContent='Tip: for a more natural voice, open this page in Microsoft Edge (its "Natural" voices), or on a Mac add an Enhanced or Premium voice in System Settings › Accessibility › Spoken Content.';
+      bar.parentNode.insertBefore(tip,bar.nextSibling);}
+  }
+  load();synth.onvoiceschanged=load;
+  voiceSel.onchange=function(){try{localStorage.setItem('ra-voice',vs[voiceSel.value].name);}catch(e){}};
+  /* Split into sentences, wrapped in spans so the one being read can be highlighted. */
+  var sents=[];
+  Array.prototype.forEach.call(txt.querySelectorAll('p'),function(p,pi){
+    var parts=p.textContent.match(/[^.!?…]+(?:[.!?…]+["'”’)]*|$)\s*/g)||[p.textContent];
+    p.innerHTML='';
+    parts.forEach(function(t,si){if(!t.trim())return;var s=document.createElement('span');s.className='rasent';s.textContent=t;p.appendChild(s);
+      sents.push({el:s,text:t.trim(),pause:si===parts.length-1?650:220});});
+  });
+  function speakable(t){return t.replace(/&/g,' and ').replace(/\s[—–]\s|—/g,', ').replace(/\bR(\d)\b/g,'release $1').replace(/\s+/g,' ');}
+  var idx=0,playing=false,paused=false,timer=null;
+  function mark(i){sents.forEach(function(s,j){s.el.classList.toggle('on',j===i);});}
+  function done(){playing=false;paused=false;idx=0;mark(-1);btn.textContent='▶ Read it to me';}
+  function next(){
+    if(!playing||paused)return;
+    if(idx>=sents.length){done();return;}
+    var s=sents[idx];mark(idx);
+    var u=new SpeechSynthesisUtterance(speakable(s.text));
+    u.rate=parseFloat(rate.value)*0.95;u.pitch=1;var v=vs[voiceSel.value];if(v){u.voice=v;u.lang=v.lang;}
+    u.onend=function(){if(!playing||paused)return;idx++;timer=setTimeout(next,s.pause);};
+    u.onerror=function(){if(!playing||paused)return;idx++;timer=setTimeout(next,s.pause);};
+    synth.speak(u);
+  }
   btn.onclick=function(){
-    if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();btn.textContent='▶ Resume';return;}
-    if(speechSynthesis.paused){speechSynthesis.resume();btn.textContent='❚❚ Pause';return;}
-    var parts=txt.innerText.split(/\\n\\s*\\n/);
-    parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p);u.rate=parseFloat(rate.value);var v=vs[voiceSel.value];if(v)u.voice=v;
-      if(i===parts.length-1)u.onend=function(){btn.textContent='▶ Read it to me';};speechSynthesis.speak(u);});
-    btn.textContent='❚❚ Pause';};
-  stop.onclick=function(){speechSynthesis.cancel();btn.textContent='▶ Read it to me';};
+    if(playing&&!paused){paused=true;clearTimeout(timer);synth.cancel();btn.textContent='▶ Resume';return;}
+    if(playing&&paused){paused=false;btn.textContent='❚❚ Pause';next();return;}
+    synth.cancel();playing=true;paused=false;idx=0;btn.textContent='❚❚ Pause';next();};
+  stop.onclick=function(){clearTimeout(timer);playing=false;synth.cancel();done();};
+  var st=document.createElement('style');
+  st.textContent='.rasent{transition:background .2s;border-radius:3px}.rasent.on{background:#fff1a8;box-shadow:0 0 0 2px #fff1a8}.ratip{font-size:.8rem;color:#666;margin:.3rem 0 .5rem}';
+  document.head.appendChild(st);
 })();
 </script>"""
 
@@ -2691,6 +2757,47 @@ def render_progress(p, title):
             f'<div class="pm-anylabel">Any time — revisit as often as you like</div>{"".join(anys)}</div></div></section>')
 
 
+COMIC_PANELS = []   # set by render_html from <name>.comic.html beside the map file
+
+
+def load_comic_panels(base_dir, source_name):
+    """Panels saved beside the map file as <name>.comic.html: one <section class="panel" data-title="…"> each,
+    520×420, inline SVG/CSS only. Scripts and event handlers are dropped."""
+    stem = re.sub(r"\.storymap\.md$|\.md$", "", source_name)
+    f = Path(base_dir) / f"{stem}.comic.html"
+    if not f.exists():
+        return []
+    t = re.sub(r"<!--.*?-->", "", f.read_text(encoding="utf-8"), flags=re.S)
+    out = []
+    for m in re.finditer(r'<section[^>]*class="[^"]*\bpanel\b[^"]*"[^>]*>(.*?)</section>', t, re.S | re.I):
+        tm = re.search(r'data-title="([^"]*)"', m.group(0)[:300])
+        inner = re.sub(r"<script\b.*?</script>", "", m.group(1), flags=re.S | re.I)
+        inner = re.sub(r"\son[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*')", "", inner, flags=re.I)
+        out.append({"title": html.unescape(tm.group(1)) if tm else "", "html": inner})
+    return out
+
+
+COMIC_CSS = """<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet"><style>
+.comic{display:flex;flex-wrap:wrap;gap:18px 16px;margin:.6rem 0 1rem}.comic .cp{margin:0;width:312px;cursor:zoom-in}
+.comic .cpi{width:312px;height:252px;overflow:hidden;box-shadow:4px 4px 0 #111;transition:transform .15s}.comic .cpi>div{width:520px;height:420px;transform:scale(.6);transform-origin:0 0}
+.comic .cp:hover .cpi{transform:rotate(-1deg) scale(1.02)}.comic figcaption{font:700 13px/1.3 Inter,system-ui,sans-serif;margin-top:8px;color:#333}
+.comic .cp.big{width:520px;cursor:zoom-out}.comic .cp.big .cpi{width:520px;height:420px}.comic .cp.big .cpi>div{transform:none}
+.comicnote{font-size:.85rem;color:#555;margin:.2rem 0 .4rem}</style>"""
+COMIC_JS = ('<script>document.querySelectorAll(".comic .cp").forEach(function(c){function t(){c.classList.toggle("big")}'
+            'c.addEventListener("click",t);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}})})</script>')
+
+
+def render_comic(links):
+    """The design comic's panels, right on the page (not just a link). Click a panel to see it full size."""
+    figs = "".join(f'<figure class="cp" tabindex="0" aria-label="{E(c["title"])}"><div class="cpi"><div>{c["html"]}</div></div>'
+                   f'<figcaption>{E(c["title"])}</figcaption></figure>' for c in COMIC_PANELS)
+    link = " ".join(inline_md_links(re.sub(r"\s*\[needs refresh\]", "", x, flags=re.I)) for x in links)
+    stale = any(re.search(r"\[needs refresh\]", x, re.I) for x in links)
+    return (COMIC_CSS + f'<p class="comicnote">{len(COMIC_PANELS)} panels, following the map left to right. Click a panel to see it full size.'
+            + (f" {link}" if link else "") + (' <span class="stale">Needs a refresh</span>' if stale else "")
+            + f'</p><div class="comic">{figs}</div>' + COMIC_JS)
+
+
 def render_envision(p):
     """Envision the experience: narrative, design comic, UI screens (envision-the-experience)."""
     parts = []
@@ -2711,8 +2818,12 @@ def render_envision(p):
                 return f"<li>{inline_md_links(x)}" + (' <span class="stale">Needs a refresh</span>' if stale else "") + "</li>"
             return h + "<ul class='blist'>" + "".join(li(x) for x in items) + "</ul>"
         return h + f"<p class='envnote'>{E(empty)}</p>"
-    parts.append(block("Design comic", "adds people, sometimes rough screens", comics,
-                       "Not made yet. Ask for a design comic (manga house style) any time."))
+    if COMIC_PANELS:
+        parts.append("<div class='envh'><h3>Design comic</h3><span class='envhow'>adds people, sometimes rough screens</span></div>"
+                     + render_comic(comics))
+    else:
+        parts.append(block("Design comic", "adds people, sometimes rough screens", comics,
+                           "Not made yet. Ask for a design comic (manga house style) any time."))
     parts.append(block("UI screen designs", "tightened, realistic screens", screens,
                        "Not made yet. For something clickable, try prototype-a-release, or Lovable if you connect it."))
     if other:
@@ -2868,8 +2979,9 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
 
 
 def render_html(doc, source_name, base_dir, piece="all"):
-    global DISCUSSIONS
+    global DISCUSSIONS, COMIC_PANELS
     p = doc["parsed"]
+    COMIC_PANELS = load_comic_panels(base_dir, source_name)
     DISCUSSIONS = p["discussions"]
     meta = doc["meta"]
     title = doc["title"]

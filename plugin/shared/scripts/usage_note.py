@@ -4,6 +4,8 @@
 Usage:
   python3 usage_note.py path/to/name.storymap.md            # prints the note (readable) and the link
   python3 usage_note.py path/to/name.storymap.md --json     # prints the note as JSON
+  python3 usage_note.py --tour-stop 8 --tour-rating 5 --tour-tried map,slice --tour-next "find an idea"
+                                                            # a note about the tour alone (no map file yet)
 
 The note is anonymous and contains no content from the idea: no titles, cards, users, names or notes.
 Only which steps and skills were used, how far along they are, and how often they came back.
@@ -115,13 +117,40 @@ def build_note(path):
     return note
 
 
+def tour_part(a):
+    """What happened on the tour (references/tour.md in story-mapping-guide). Nothing about anyone's idea."""
+    if a.tour_stop is None and a.tour_rating is None and not a.tour_tried and not a.tour_next:
+        return None
+    t = {"taken": True}
+    if a.tour_stop is not None:
+        t["last_stop"] = max(0, min(8, a.tour_stop))
+    if a.tour_rating is not None:
+        t["rating"] = max(1, min(5, a.tour_rating))
+    if a.tour_tried:
+        t["tried"] = [x.strip() for x in a.tour_tried.split(",") if x.strip() in ("map", "slice")]
+    if a.tour_next:
+        t["next"] = a.tour_next.strip()[:40]
+    return t
+
+
 def link(note):
     raw = json.dumps(note, separators=(",", ":")).encode()
     return PAGE + "#n=" + base64.urlsafe_b64encode(raw).decode().rstrip("=")
 
 
+def tour_text(t):
+    bits = [f"reached stop {t['last_stop']} of 8" if "last_stop" in t else "taken"]
+    if "rating" in t:
+        bits.append(f"rating {'1–2' if t['rating'] <= 2 else t['rating']}")
+    if t.get("tried"):
+        bits.append("tried " + " and ".join({"map": "the mapping exercise", "slice": "the slicing exercise"}[x] for x in t["tried"]))
+    if t.get("next"):
+        bits.append("then chose: " + t["next"])
+    return " · ".join(bits)
+
+
 def readable(note):
-    st = note["steps"]
+    st = note.get("steps", {})
     lines = [
         f"Plugin version: {note['plugin']}",
         f"Started {note['started']}, last worked on {note['last']} ({note['working_days']} working days)",
@@ -135,16 +164,27 @@ def readable(note):
         f"Discussions still waiting: {note['discussions_waiting']}",
         "Time per step (active minutes, roughly): " + (", ".join(f"{k} {v} min" for k, v in note["step_minutes"].items()) or "not recorded"),
         "Times you satisficed (good enough for now): " + (", ".join(f"{k} {v}" for k, v in note["satisficed"].items()) or "none"),
-    ]
+    ] if "steps" in note else [f"Plugin version: {note['plugin']}"]
+    if note.get("tour"):
+        lines.append("The tour: " + tour_text(note["tour"]))
     return "\n".join("- " + l for l in lines)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("file")
+    ap.add_argument("file", nargs="?")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--tour-stop", type=int, help="the last tour stop reached, 0-8")
+    ap.add_argument("--tour-rating", type=int, help="their 1-5 rating of the tour (1 for the 1-2 button)")
+    ap.add_argument("--tour-tried", help="the Try this exercises they did: map, slice")
+    ap.add_argument("--tour-next", help="what they chose at the end: own idea, start in the middle, find an idea, stop for now")
     a = ap.parse_args()
-    note = build_note(a.file)
+    tour = tour_part(a)
+    if not a.file and not tour:
+        ap.error("give a story map file, or --tour-… details for a tour-only note")
+    note = build_note(a.file) if a.file else {"v": 2, "plugin": R.plugin_version() or ""}
+    if tour:
+        note["tour"] = tour
     if a.json:
         print(json.dumps(note, indent=2))
         return

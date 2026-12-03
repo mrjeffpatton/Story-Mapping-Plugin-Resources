@@ -8,7 +8,8 @@ Use it to explore and understand your idea by telling its story, find and fix ho
 
 ## How it works with you
 
-- **It starts by asking:** "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?" If you want the tour, it explains with Jeff's own pictures, each one placed where it's relevant.
+- **It starts by asking where you'd like to start:** learn a bit about stories and story mapping (with Jeff's own pictures), take a tour of what the plugin does, dive in with your own idea, or start in the middle at any step. No idea yet? It helps you find one.
+- **The tour** walks a finished sample board, Clinic Booking, in eight short stops, including the design comic, with two quick hands-on exercises. It ends by asking how it went and what you'd like to do next.
 - **It introduces your evidence board.** Everything you discuss and decide goes on one board, like the one in every detective movie, and it changes as you learn. You choose how to see it: a Claude Whiteboard, a web page, or Miro, FigJam, Mural, or another tool you've connected. You can ask to see rough examples first.
 - **It describes the basic flow:** frame the idea, dig deeper into users, then map how users will experience it. It can ask you questions, or start from what you already have: a document, notes, or a small existing web app.
 - **It asks one question at a time.** It says "I have 5 questions for you. Here's the first." Simple answers get buttons, at most four, and you can always type your own.
@@ -88,11 +89,25 @@ shared/images/                    — Jeff's pictures for explaining story mappi
 shared/story-mapping-concepts.md  — Jeff's vocabulary and lessons
 shared/storymap-file-format.md    — the story map file
 shared/templates/storymap-template.md
-shared/examples/clinic-booking.storymap.md
+shared/examples/clinic-booking.storymap.md   — the sample the tour uses
+shared/examples/clinic-booking.comic.html    — its design comic's panels, shown on the web page
+skills/story-mapping-guide/references/tour.md — the opening, the tour, the idea finder, starting in the middle
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.11.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.12.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.12.0
+*People were bouncing because they didn't have an idea yet. Now they don't need one to get started.*
+- **A new opening with four ways in:** learn a bit about stories and story mapping, take a tour, dive in with your own idea, or start in the middle with any skill.
+- **The tour.** The Clinic Booking sample on a web page, payoff first, then eight short stops with Back, Next and Jump to the end. Two two-minute exercises: tell a story as a mini-map (example first, then getting ready for bed or packing for a vacation), and slice Dana's smallest release. It ends with a 1–5 rating, your questions, and what next: your own idea, start in the middle, find an idea, or a head break.
+- **The idea finder:** an annoyance, a feature your team argues about, or a product that drives you crazy. That's enough to start.
+- **Start in the middle.** Pick any skill. Share a file, a picture of a whiteboard or sticky notes, or paste something, and Claude lifts what it can to get you there, asking only about the gaps. (Slicing a release strategy with no map is still near impossible. Claude will tell you so, with a joke.)
+- **The design comic on the web page,** panel by panel, not just a link. Click a panel to see it big.
+- **Read it to me sounds more natural:** the best voice your browser has, sentence by sentence with pauses, highlighted as it's read.
+- **One card per kind of user.** A profile replaces its type, and a persona replaces its profile. No more profile and persona of the same user side by side.
+- **Several users on one activity.** Their cards sit side by side above it, and Claude checks the story covers each of them. If they don't need anything different, are they really different users?
+- **The hypothesis matches the color key** on the canvas: red, blue and green, with the same strong edges.
 
 ### What's new in 0.11.0
 *Claude has stopped asking "what's next?" every thirty seconds like a kid in the back seat. Thanks, Brad.*

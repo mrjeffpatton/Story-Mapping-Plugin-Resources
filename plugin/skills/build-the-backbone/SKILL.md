@@ -13,7 +13,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
 
 **Requires: Big Story and Users.** We need to know the idea and whose story we're telling before we can tell it.
 
-*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 
 ## Open
 
@@ -54,6 +54,8 @@ Play back the steps as a row and confirm.
 ## 3. Add activities and who
 
 Ask them to look for groups of steps that work toward a bigger goal. Name each group with an **activity** (also a verb phrase) placed at the left of its steps. Note which user type, persona, or system does each activity — use the name as it appears in **## Users** so the map shows their card (a small playing card above the activity, with their picture or droid). Offer an example grouping only if they're stuck, labeled as a suggestion.
+
+**Several users, one activity.** When more than one kind of user does the same activity, put all their cards above it, side by side (`### Activity: Book a visit — Dana, Grandparent Helper`). There could be more than two. Then check the story for each of them: does it have what each one needs? If it only tells one user's version, say so: "Dana and the Grandparent Helper both book visits, but the steps only cover Dana. What's different about how a grandparent books?" Record it as a discussion if they want to come back to it. If they can't name a difference, if they don't need different things, ask whether they're really different users. That's what "differences that make a difference" means.
 
 ## 4. Show the map and confirm
 

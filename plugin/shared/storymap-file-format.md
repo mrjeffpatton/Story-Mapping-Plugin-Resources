@@ -113,7 +113,7 @@ The hypothesis is always these five lines, with the filled-in parts in square br
 
 ## Users
 
-One `###` per user type. The **Card** field decides how it's drawn:
+One `###` per user type. The **Card** field decides how it's drawn. A type, its profile and its persona are the same user in rising detail, so each user type has **one** card: a profile replaces its type card, and a persona replaces its profile (and can step back down to a profile). Never keep a profile and a persona of the same type.
 
 ```markdown
 ### Front Desk Staff
@@ -121,18 +121,19 @@ One `###` per user type. The **Card** field decides how it's drawn:
 - **Kind:** person
 - **Description:** confirms and adjusts bookings; handles exceptions
 
-### Busy Parent
+### Patient Coordinator
 - **Card:** profile
 - **Kind:** person
-- **Why different:** books for several children, on a phone, under time pressure
-- **About:** comfortable with phone apps; no medical background
-- **Behavior:** books 3–4 visits a year per child, early morning at home [F1]
-- **Motivations:** pains — long holds [F2]; obstacles — not sure if it's urgent; joys — a same-day slot
+- **Why different:** books for patients who can't book themselves, several a day
+- **About:** works at a care home; no medical background
+- **Behavior:** books 5–10 visits a week, mid-morning [F3]
+- **Motivations:** pains — juggling calls; joys — every resident seen this week
 
 ### Dana — Busy Parent
 - **Card:** persona
 - **Kind:** person
 - **Picture:** pictures/dana.jpg
+- **Why different:** books for her kids, on a phone, under time pressure
 - **About:** 38, two kids, works early shifts — proto-persona (hypothesis)
 - **Behavior:** …
 - **Motivations:** …
@@ -166,7 +167,7 @@ Both use the same shape:
 Begins: Dana decides her son should see a doctor · Ends: she arrives knowing what to expect
 Goal level: functional
 
-### Activity: Book a visit — Busy Parent
+### Activity: Book a visit — Dana, Grandparent Helper
 #### Step: Choose the child and reason
 - Pick the child from saved profiles [R1] [good]
 - Describe symptoms in own words [R2] [better]
@@ -174,6 +175,8 @@ Goal level: functional
 #### Step: Pick a time
 - See next available slots [R1] [M1]
 ```
+
+- **Who does an activity:** after the dash, the user's name as it appears in **## Users**. When several kinds of user do the same activity, list them all, separated by commas (`— Dana, Grandparent Helper`). The map shows their cards side by side above the activity.
 
 The name after `—` on an activity is **who** does it: a user type, persona name, or system as named in **## Users**.
 

@@ -107,11 +107,15 @@ Once it's written down, we'll ask how confident you are. A little honesty here s
 
 **Give the most important one a name and a face.** Put on your novelist or screenwriter hat. A proto-persona is a made-up but believable person who helps us tell the story. It's built from what we know and believe, not from research yet.
 
+**Each step replaces the one before.** A profile is a type with more detail. A persona is a profile with more detail. So the profile takes the type's place, and the persona takes the profile's place. One card per kind of user, never a profile and a persona of the same type. (You can step back down from a persona to a profile.)
+
 > **Pass the relevancy test. If noting it wouldn't change what you build, leave it out.**
 
 <details><summary>Find the differences that make a difference</summary>
 
 Split users only when the difference changes what they do or need: how often, how expert, what they're trying to get done, what worries them. Systems and AI agents can be users too. They get a droid.
+
+The map is a good test. When two kinds of user do the same activity, their cards sit side by side above it. Then ask: what's different about how each of them does it? If nothing is, if they don't need different things, they probably aren't different users.
 </details>
 
 ## Today's journey
@@ -129,7 +133,7 @@ If they have no workaround at all, ask whether the problem is really that big.
 
 *Sources: "The New User Story Backlog Is a Map"; "5 Story Mapping Mistakes" (#1 and #2).*
 
-**Tell the story, beginning to end.** First agree where the story starts and where it ends. Then tell it as short verb phrases, in the order you'd tell it. Group the steps under activities, and note who does each one.
+**Tell the story, beginning to end.** First agree where the story starts and where it ends. Then tell it as short verb phrases, in the order you'd tell it. Group the steps under activities, and note who does each one. When several kinds of user do the same activity, put all their cards above it, side by side.
 *Picture: `images/shape-of-a-map.png` (point at the top rows)*
 
 > **If every card is a noun, it's a feature list, not a story.**

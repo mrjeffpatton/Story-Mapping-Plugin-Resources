@@ -9,7 +9,7 @@ Every skill begins with these steps, in this order. Paths are relative to the pl
 1. **Read the rules.** This file, then `visuals.md`. Never draw a canvas, card, map, release, risk, or measure by hand; keep the one evidence board up to date.
 2. **Find the map file** as `storymap-file-format.md` describes. If there isn't one, the skill that creates first content makes it from `templates/storymap-template.md`, after asking what to call it and where to keep it.
 3. **Coming back?** First pick up anything they changed on the web page (§8b), then show the progress map (§11c) and say in a sentence where they are. If the map file has a **## Where We Stopped** note (§11b), say where they left off and offer to continue from there before anything else.
-4. **First session?** If there's no map file or they're new to the plugin, open with the exact line in §5 (*First contact*), word for word and before anything else, then follow the rest of §5: the evidence board, how they'd like to see it, the basic flow, and how to begin.
+4. **First session?** If there's no map file or they're new to the plugin, open with the exact line in §5 (*First contact*), word for word and before anything else, with its four buttons: learn, take the tour, dive in, or start in the middle. Then follow the path they pick (§5). If they picked a skill to start with, check its prerequisites (step 6) and build the missing steps quickly from what they share.
 5. **Check Source Material.** If they've shared documents, re-read the relevant parts and play back what you can infer before asking anything ("Based on the document you shared, this is what I understand about … Is this right?").
 6. **Check prerequisites** against *The path* table at the end of this file. When one is missing, say which, explain in a sentence why this step depends on it, and offer to do it now.
 7. **Start the step** the way §2 describes.
@@ -199,11 +199,19 @@ Jeff's articles put a picture every paragraph or two. People need them to keep t
 
 ## 5. First contact — the opening
 
-Whatever skill starts the session, if there's no map file yet (or they're new to the plugin), **open with exactly this** — don't launch into explaining story mapping:
+Whatever skill starts the session, if there's no map file yet (or they're new to the plugin), **open with exactly this**, before anything else:
 
-> "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+> "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?"
 
-If they want an explanation, use *story-mapping-guide*'s "Teach just enough" — with Jeff's pictures threaded through it (§4b) — then come back. Then, in this order, one step per turn:
+Buttons:
+- **Learn a bit about stories and story mapping** — *story-mapping-guide*'s "Teach just enough", with Jeff's pictures threaded through it (§4b), ending with the other three choices
+- **Take a tour of what this plugin does** — the tour on the Clinic Booking sample
+- **Dive in with my own idea** — steps 1 to 4 below
+- **Start in the middle with a skill** — any skill, with its earlier steps built quickly from what they share
+
+The tour, starting in the middle, and the idea finder are written out in `../skills/story-mapping-guide/references/tour.md`. Follow it closely: the words, the jokes and the button order are Jeff's. People were bouncing because they had no idea to start on; the tour shows what the plugin does without one, and the idea finder helps them find one.
+
+**Dive in,** in this order, one step per turn:
 
 **1. Introduce the evidence board.** In this order, as one inline visual (§4b):
 - Lead with exactly: *"We'll be using an evidence board. Just like you've seen lots of times in detective movies."*
@@ -231,6 +239,7 @@ Then ask the board question again. Record their choice under **## Experience** (
 **4. Offer two ways to begin.** *"I can ask you questions to gather what we need for the evidence board, or I can start from whatever you already have."* Buttons:
 - **Ask me questions** — one at a time, wizard-style (§2c)
 - **Start from what I have** — a document, notes, a brief, research; or an existing web app, as long as it isn't too big (look at it, play back what you see, and confirm — see *Start from what they already have*)
+- **Actually, I don't have an idea yet** — the idea finder (`../skills/story-mapping-guide/references/tour.md`)
 
 Then ask whether it's **one person or a group** (§6) if that isn't clear yet, and start *frame-the-story*. Keep it light.
 

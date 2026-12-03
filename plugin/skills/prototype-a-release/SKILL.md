@@ -13,7 +13,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
 
 **Requires: an expanded map** (the details, options, and recovery steps a prototype needs). Better aimed at a release: without a release strategy, recommend **slice-release-strategy** once; if they'd rather go ahead, agree which users and cards it covers. If **envision-the-experience** produced screens, start from them.
 
-*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 
 ## Open
 

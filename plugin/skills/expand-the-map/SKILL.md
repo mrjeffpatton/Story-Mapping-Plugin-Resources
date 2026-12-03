@@ -13,7 +13,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
 
 **Requires: Backbone** — activities and steps in **## Story Map**.
 
-*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 
 ## Open
 
@@ -28,6 +28,7 @@ Work one step at a time (or one activity at a time if steps are small). For each
 3. **What goes wrong.** What could go wrong at this step — for the person, for the system (slow, offline, bad data), for the business? What would people do to recover? What would the system say or do to help? Map the recovery steps.
 4. **Other users.** Does anyone else show up here?
 5. **Speak in examples.** Obvious, typical, complicated, terrible-day, and happy-day examples help find what's missing.
+6. **Every user on a shared activity.** When several user cards sit above one activity, check the details for each of them. Warn them if the details only cover one user's needs, and ask what's different for the others. If nothing is, ask whether they're really different users ("differences that make a difference").
 
 **Offer suggestions — don't wait to be asked.** For each step, first ask what they already have in mind. Then add your own suggestions to the evidence board: details, **good / better / best** options, and **recover** steps for when things go wrong. Each one shows in its color, with a dashed outline until it's kept. No labels, and never the word "draft". Ask: "Here's what I'd add under this step. What's missing, and what's wrong?" Keep the number per step sensible (map shock). Make keeping fast, with buttons: **Keep them all for now** · **Let's go through them** · **Throw them away**. "Keep all the recover cards" or "drop the best ones for now" also work. Only kept cards are recorded, and your suggestions are logged in **Claude's Suggestions**, with an `[S#]` tag on the card.
 

@@ -1,6 +1,6 @@
 ---
 name: story-mapping-guide
-description: Explains what story mapping is, why teams map, and how this plugin works, then reads the person's story map file to show where they are and suggest the next step. Use when someone asks "what is story mapping", "why should we map", "how do I start a story map", "where am I with my map", "what should I do next", "pick up where we left off", "save my place", "make a PDF of the map", "help me with story mapping", or is new to Jeff Patton's approach.
+description: Explains what story mapping is, why teams map, and how this plugin works, then reads the person's story map file to show where they are and suggest the next step. Use when someone asks "what is story mapping", "why should we map", "how do I start a story map", "where am I with my map", "what should I do next", "pick up where we left off", "save my place", "make a PDF of the map", "help me with story mapping", "give me a tour", "what does this plugin do", "I don't have an idea", or is new to Jeff Patton's approach.
 ---
 
 # Story Mapping Guide
@@ -9,19 +9,26 @@ Teach story mapping the way Jeff Patton would, and act as the guide to the whole
 
 ## Before you start
 
-Do the **standard start** in `../../shared/core-principles.md` (§0; paths are relative to this skill's base directory). Also read `../../shared/story-mapping-concepts.md` and `../../shared/explanations.md` (this skill draws on both).
+Do the **standard start** in `../../shared/core-principles.md` (§0; paths are relative to this skill's base directory). Also read `../../shared/story-mapping-concepts.md` and `../../shared/explanations.md` (this skill draws on both), and `references/tour.md` (the opening's four choices, the tour, the idea finder, and starting in the middle).
 
 **Requires:** nothing.
 
-*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+*If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 
 ## 1. Open
 
 If there's no map file yet, or they're new to the plugin, open with exactly this — nothing before it:
 
-> "Do you understand stories and story mapping? If not, I'm happy to explain them to you. Otherwise, we can just get started. What would you like to do?"
+> "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?"
 
-If they want an explanation, go to step 3, then come back to step 2. Otherwise go straight to step 2. (With an existing map file, skip the opening and go to step 4.)
+Buttons: **Learn a bit about stories and story mapping** · **Take a tour of what this plugin does** · **Dive in with my own idea** · **Start in the middle with a skill**.
+
+- **Learn** → step 3, then offer the other three choices.
+- **Tour** → *The tour* in `references/tour.md`.
+- **Dive in** → step 2.
+- **Start in the middle** → *Starting in the middle* in `references/tour.md`.
+
+(With an existing map file, skip the opening and go to step 4.)
 
 ## 2. The evidence board, the flow, and how to begin
 
@@ -29,7 +36,7 @@ Follow core principles §5 exactly, one step per turn, with buttons:
 1. **Introduce the evidence board** exactly as core principles §5 step 1 says: the detective-movie line first, then `../../shared/images/evidence-board.webp` at half size (inline and left-aligned, from `https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@main/inline-images/evidence-board.webp`), then the "sync our brains" description from `explanations.md`.
 2. **Ask how they'd like to see it:** Claude Whiteboard, a web page, Miro/FigJam/Mural, or "show me examples first". Examples are rough and blurry, with no map shock. Record the choice under **## Experience**.
 3. **Describe the basic flow:** frame the idea, dig deeper into users, then map how users will experience it.
-4. **Offer two ways to begin:** "Ask me questions" (one at a time) or "Start from what I have" (a document, notes, or a small existing web app).
+4. **Offer ways to begin:** "Ask me questions" (one at a time), "Start from what I have" (a document, notes, or a small existing web app), or "Actually, I don't have an idea yet" (the idea finder in `references/tour.md`).
 
 Then find out where they are (below).
 

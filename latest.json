@@ -1,7 +1,7 @@
 {
-  "version": "0.11.0",
-  "date": "2026-12-01",
-  "whats_new": "You can now drag cards between releases right on the web page, and Claude notices without making a fuss about it. There's also a legend for all those F2s and D3s, because nobody should have to guess what a D is.\n\nThere's a word for when you're done enough: satisfice. Look it up, or don't, that's kind of the point. And Claude has stopped asking \"what's next?\" every thirty seconds like a kid in the back seat.\n\nClaude's suggested rewrites now show up on the board instead of being muttered in the chat. And the plugin tells you when there's a newer version. Once. Politely. Then it lets it go.",
+  "version": "0.12.0",
+  "date": "2026-12-02",
+  "whats_new": "No idea yet? No problem. There's a tour now: a finished sample board, eight short stops, a design comic, and two little exercises where you get to map your own bedtime routine. Riveting stuff, I promise.\n\nYou can also start in the middle. Hand Claude a document or a photo of your sticky notes and it'll lift what it can. Ask it to slice a release strategy with no map, though, and it will politely tell you that's near impossible. Then it'll make a pizza joke.\n\nPlus: personas replace profiles instead of moving in next door, several users can share an activity, the read-aloud voice sounds less like a GPS, and the hypothesis finally remembered its colors.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }
