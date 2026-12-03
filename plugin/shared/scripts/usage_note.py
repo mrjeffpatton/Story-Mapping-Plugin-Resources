@@ -48,6 +48,8 @@ def activity(raw):
         except ValueError:
             continue
         step = R._step_key(m.group(3))
+        if step == "Frame your idea":        # older files: framing was one step
+            step = "Frame the problem"
         if step:
             events.append((t, step, m.group(4).strip().lower()))
     events.sort(key=lambda e: e[0])

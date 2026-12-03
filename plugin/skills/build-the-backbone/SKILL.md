@@ -11,7 +11,7 @@ Step 3 on the story mapping path. Help the person tell the story of how people w
 
 Do the **standard start** in `../../shared/core-principles.md` (§0; paths are relative to this skill's base directory). Also read the "shape of a map," "goal level," and "common mistakes" parts of `../../shared/story-mapping-concepts.md`.
 
-**Requires: Big Story and Users.** We need to know the idea and whose story we're telling before we can tell it.
+**Requires: a framed solution and Users.** We need to know the solution and whose story we're telling before we can tell it. If there's only a problem so far, say so lightly: *"We can't map a story we haven't imagined yet. Let's find the solution first."* Then offer **explore-possible-solutions**, or framing the solution side if they already have one in mind.
 
 *If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 

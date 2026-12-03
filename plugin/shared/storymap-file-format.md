@@ -34,7 +34,7 @@ Claude's suggestions that haven't been kept yet go in `<name>.draft.md` beside t
 # <Title> — Story Map
 ## Progress             (the progress map — core principles §11c)
 ## Source Material      (documents and notes they've shared)
-## Big Story            (### Opportunity/Epic Canvas, ### Hypothesis)
+## Big Story            (### Opportunity/Epic Canvas, ### Hypothesis or ### Problem Hypothesis, ### Solutions We've Considered)
 ## Users                (### one per user type / profile / persona)
 ## Other Context
 ## Today's Journey
@@ -108,6 +108,39 @@ Resulting in [fewer front-desk calls and fewer visits lost to urgent care]
 ```
 
 Canvas boxes follow the house style for filling in boxes (core principles §8): a short **bold title or phrase** first, then the description; several things become a real list (indented `  - ` lines under the field); an assumption reference covering the whole list goes on its own indented line below it.
+
+### Starting with a problem
+
+People can start with just a problem. Then only the **problem side** of the canvas is filled in (Users & Customers, Problems, Solutions Today, Business Challenges), and the board shows the solution side as one calm "Solutions come later" placeholder. Instead of the hypothesis, write the **problem hypothesis**, three bracketed parts:
+
+```markdown
+### Problem Hypothesis
+We believe
+[parents of young children at our clinics] can't [get a visit booked quickly by phone],
+and if we solve it, it will result in [fewer visits lost to urgent care and fewer front-desk calls]
+```
+
+When they choose a solution, fill in the solution side of the canvas and **replace** the problem hypothesis with the full five-line `### Hypothesis`: the same people, problem and impact, with the solution and outcome lines added in the middle.
+
+### Solutions We've Considered
+
+Possible solutions are small cards (explore-possible-solutions). Only the one they go forward with gets the full solution side of the canvas.
+
+```markdown
+### Solutions We've Considered
+| Solution | Description | From | Size | Status | Who |
+|---|---|---|---|---|---|
+| Call-back with a slot | Leave your number; we call back with today's best open slot | on hold, re-dialing | Medium | chosen | you |
+| Book online | Phone booking with next-available slots | on hold | Medium | [own board](clinic-booking--book-online.storymap.md) | you |
+| Sick-visit block | Hold back an hour each day for same-day sick visits | no slots | Small | parked | Claude |
+```
+
+- **From:** the pain or step from today's journey it answers (optional).
+- **Size:** Small, Medium or Large, in their language (Petit, Moyen, Grand).
+- **Status:** `candidate`, `chosen` (exactly one), `parked`, or a link to the map file where it has its own board.
+- **Who:** `you` or `Claude`. Claude's cards show with a dashed outline until they're kept.
+
+**A second solution gets its own map file,** named `<name>--<solution>.storymap.md`: a copy carrying everything about the problem (the problem side of the canvas, the problem hypothesis, users, today's journey, facts, assumptions, discussions, and this table), with the new solution marked `chosen`, the solution side empty, and a `## Where We Stopped` note saying "New solution to explore: <name>. Start by framing the solution." Each file links to the other in its Status column.
 
 The hypothesis is always these five lines, with the filled-in parts in square brackets. Whatever words they use between the user and the problem ("has", "have", "are", "keep running into") are kept exactly as written. The visual view colors them to match the canvas: user and problem light red, solution blue, outcome and impact green. Leave unknown canvas boxes out and add a discussion for each (`Where: Canvas: <box title>`); the view shows the box with its discussion label.
 
@@ -323,15 +356,17 @@ A `### Confidence check — <date> — <level>` block records the five questions
 
 ## Progress
 
-The progress map (core principles §11c). One row per step, in this order, plus a `Now:` line. Status is `not yet` (not started), `started` (also written `open` or `satisficed`: begun, more to do), or `done` (mostly done). A step they satisficed is `started`, never `done`.
+The progress map (core principles §11c): a hub (framing, split into problem and solution; Explore possible solutions above it; users and today's journey below it), then the line from Map the solution to Release and learn. One row per step, plus a `Now:` line. Older files with a single `Frame your idea` row still work: it counts for both halves. Status is `not yet` (not started), `started` (also written `open` or `satisficed`: begun, more to do), or `done` (mostly done). A step they satisficed is `started`, never `done`.
 
 ```markdown
 ## Progress
 | Step | Status | Note |
 |---|---|---|
 | Get some context | done | idea notes shared |
-| Frame your idea | done | budget talk skipped |
+| Frame the problem | done | |
+| Frame the solution | done | budget talk skipped |
 | Dig deeper on users | satisficed | Triage Assistant: decide later |
+| Explore possible solutions | done | kept the original idea |
 | Map the solution | done | |
 | Expand the map | done | |
 | Create your release strategy | open | R2 cost not discussed |
@@ -365,9 +400,9 @@ One line per event, with a real time from the system clock (core principles §11
 
 ```markdown
 ## Activity Log
-- 2026-12-01 10:31 · Frame your idea · start
-- 2026-12-01 10:36 · Frame your idea · exchange
-- 2026-12-01 10:52 · Frame your idea · satisficed
+- 2026-12-01 10:31 · Frame the problem · start
+- 2026-12-01 10:36 · Frame the problem · exchange
+- 2026-12-01 10:52 · Frame the problem · satisficed
 - 2026-12-01 10:53 · Dig deeper on users · start
 - 2026-12-01 11:40 · Dig deeper on users · end of session
 - 2026-12-02 09:05 · Map the solution · board changes

@@ -79,4 +79,6 @@ Detail lines start with `pain:`, `joy:`, `question:`, `context:`, `workaround:`,
 Summarize the biggest pains and opportunities you heard (in their words), and the riskiest assumptions about today's world. Then suggest how this feeds the solution:
 - If not yet framed: **frame-the-story**, using these pains as the problem.
 - If framed but users are thin: **understand-users**.
+- If they started with a problem and there's no solution yet: **explore-possible-solutions**. The pains and workarounds you just mapped are where the best ideas come from.
+- If they came with a solution: offer once, kindly, to consider alternatives now that they've seen today's journey (core principles, *Question the assignment, kindly*).
 - If ready: **build-the-backbone** — the solution's map. Explain that the solution story may borrow some of today's steps, drop others, and add new ones, and that the pains here are what the solution should relieve.

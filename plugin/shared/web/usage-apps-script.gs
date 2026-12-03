@@ -1,6 +1,6 @@
 /**
  * Story Mapping Plugin — usage notes → Google Sheet.
- * Plugin version: 0.12.0 (update this line with every release)
+ * Plugin version: 0.13.0 (update this line with every release)
  *
  * Receives notes from https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/usage/
  * and adds one row per note to the "Story Mapping Plugin — Usage Notes" sheet.
@@ -17,7 +17,10 @@ const SHEET_ID = '1vFoUAdi7vqxvqf32m_OzoWqyLywD6IvqUlTXdk7fjYQ';
 const STEPS = ["Get some context", "Frame your idea", "Dig deeper on users", "Map the solution", "Expand the map",
   "Create your release strategy", "Development strategy & build", "Release and learn",
   "Map your users' journey today", "Envision your solution", "Identify metrics",
-  "Test confidence & find your next best test"];
+  "Test confidence & find your next best test",
+  // added in plugin v0.13.0: framing split into problem and solution, and exploring possible solutions.
+  // "Frame your idea" stays for notes from older versions.
+  "Frame the problem", "Frame the solution", "Explore possible solutions"];
 const MAX_TEXT = 4000;
 
 function clip(v, n) {

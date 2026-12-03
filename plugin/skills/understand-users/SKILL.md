@@ -11,7 +11,7 @@ Step 2 on the story mapping path. Help them build simple, honest user models: wh
 
 Do the **standard start** in `../../shared/core-principles.md` (§0; paths are relative to this skill's base directory). Also read `references/user-models.md`.
 
-**Requires: Big Story.** We need to know what's being proposed and whose problem it solves before we can tell which users matter.
+**Requires: the problem side of the Big Story** (the problem side of the canvas or a problem hypothesis; a full framing works too). We need to know whose problem we're solving before we can tell which users matter. Everyone digs deeper into users, whether they started with a problem or a solution.
 
 *If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 
@@ -79,4 +79,4 @@ Write each user they've kept to **## Users** using the card formats in the file-
 
 ## End
 
-Summarize, list key assumptions about users, and ask if they're ready to **build-the-backbone** — a high-level map of the story. If how users cope today is uncertain and today's journey isn't already a waiting discussion, suggest **map-todays-journey** — without pushing; if they skip it, record it as a skipped discussion.
+Summarize, list key assumptions about users, and suggest what's next. **Started with a problem (no solution yet):** today's journey (**map-todays-journey**), then **explore-possible-solutions**. **Came with a solution:** offer once, kindly, to consider alternatives (core principles, *Question the assignment, kindly*); otherwise **build-the-backbone** — a high-level map of the story. If how users cope today is uncertain and today's journey isn't already a waiting discussion, suggest **map-todays-journey** — without pushing; if they skip it, record it as a skipped discussion.

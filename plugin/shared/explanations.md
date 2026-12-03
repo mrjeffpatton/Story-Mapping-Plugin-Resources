@@ -94,6 +94,30 @@ Do a fast first pass of 15 to 30 minutes. Fill in what you know, skip what you d
 
 Once it's written down, we'll ask how confident you are. A little honesty here saves a lot of building later.
 
+**Starting with just a problem? Then it's a problem hypothesis.** We believe [these people] [have this problem], and if we solve it, it will result in [this business impact]. That's a real problem hypothesis. When you choose a solution, it grows: the solution and outcome lines go in the middle.
+
+## Starting with a problem
+
+*Sources: Jeff's "Opportunity Canvas" article (One problem, many solutions), crediting Teresa Torres's opportunity solution tree.*
+
+**You don't need a solution to start.** Often you're handed a solution packed with assumptions and told to build it. Ideally you'd start with the problem and fill in just the problem side of the canvas: Problems, Users & Customers, Solutions Today, Business Challenges.
+
+> **Everything on the problem side is something you can verify. Everything from the solution rightward is an assumption.**
+
+Then dig deeper into the people who have the problem, and how they cope today. That's where the best ideas for solving it come from.
+
+## Exploring possible solutions
+
+*Sources: Jeff; IDEO's rules of brainstorming; Bill Buxton, Sketching User Experiences; Google Ventures' Crazy 8s; design studio (Jim Ungar and Jeff White); Teresa Torres on compare and contrast decisions. Details in the skill's `references/ideation.md`.*
+
+**One problem, many solutions.** Before you commit to building something, get lots of possible solutions out, then choose.
+
+> **Your first idea is never your best. It's often your 8th, or my 10th, or your 8th combined with my 10th.**
+
+**Quantity first, judgment later.** Build on each other's ideas ("yes, and"). Wild ideas welcome. Quick, rough sketches help: they're cheap and disposable, so nobody falls in love with one.
+
+**Then compare.** Don't ask "is this idea good?" Ask "which of these looks most promising?" Each idea is a small card with a name, a sentence and a size (small, medium or large). Only the one you go forward with gets the full solution side of the canvas. The others stay on the board, in case a test says you guessed wrong.
+
 ## Users: types, profiles, and proto-personas
 
 *Sources: "Pragmatic Personas" (StickyMinds); User Story Mapping (ch. 7).*

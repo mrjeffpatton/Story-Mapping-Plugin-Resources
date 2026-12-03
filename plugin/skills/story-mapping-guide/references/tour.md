@@ -54,7 +54,7 @@ Use these words, lightly adapted. The humor lines are part of the script.
 
 **Payoff first.** *Here's where you'll end up.* Show the whole board. "On the right is a finished evidence board for a sample idea, Clinic Booking… Scroll around it. It's a lot, and that's fine. Nobody builds this in one sitting, and you don't need to read it now." Pull quote: **Every piece of this board came from a conversation.** "Want to see how we got here? Eight short stops." Buttons: **Show me how we got here** · **Jump to the end**.
 
-1. **Frame** — *First, we frame the idea.* Who's it for, what's their problem, how do they cope today, why does the business care: the opportunity canvas. Then the hypothesis, read from the board. Pull quote: **If you can't say who it's for and what changes for them, you're not ready to build it.**
+1. **Frame** — *First, we frame the idea.* Who's it for, what's their problem, how do they cope today, why does the business care: the opportunity canvas. Then the hypothesis, read from the board. Add one line: "You don't even need a solution yet. You can start with just a problem, and we'll explore possible solutions together." Point to **Solutions we've considered** under the canvas: the team looked at three before choosing. Pull quote: **If you can't say who it's for and what changes for them, you're not ready to build it.**
 2. **Users** — *Then we get to know the people.* "Not 'the user.' That famous person who's simultaneously a first-time visitor, a power user, and the CFO." Real people: busy parents, front desk staff, a grandparent helping out, the clinic's scheduling system. Each kind of user starts as a small **type** card; a type can become a **profile**, and a profile a **persona**. Each one replaces the one before it: the Busy Parent type grew into Dana. Pull quote: **If noting it wouldn't change what you build, leave it out.**
 3. **Map** — *Now we tell the story, left to right.* Dana decides her son should see a doctor; she books a visit, gets reminded, gets to the clinic, checks in. Steps are short verb phrases, grouped into activities: the backbone. The cards above the activities show who does them; when several kinds of user do the same thing, their cards sit side by side. Dana and the Grandparent Helper both book visits, so: what's different about how a grandparent books? If nothing is, they probably aren't different users. That's "differences that make a difference." Pull quote: **A story map is a conversation, not a document.** Has **Try this**: *The mapping exercise*.
 4. **Details** — *Then we fill in the details.* Details, good-better-best options, and what goes wrong (a slot taken while you're looking). This is where holes in your thinking show up. "We could break every card down right now. We could also pack for a trip by unfolding everything we own. But I wouldn't recommend that. Unfold them later, when you're ready." Pull quote: **A map isn't a flowchart. It's the typical story, told well.**
@@ -115,13 +115,15 @@ When they answer: "That's enough to start." Then go to the evidence board and ba
 
 Ask in two questions, because only four buttons fit.
 
-"Which part of the work do you want to start with?" **Understand the idea** · **Map the solution** · **Plan and ship releases** · **Risks and metrics**. (They can also just name a skill.)
+"Which part of the work do you want to start with?" **Understand the idea** · **Map the solution** · **Plan and ship releases** · **Solutions, risks and metrics**. (They can also just name a skill.)
 
 Then "Which one?":
 - Understand the idea: *frame-the-story* · *understand-users* · *map-todays-journey* · *orientation-map*
 - Map the solution: *build-the-backbone* · *expand-the-map* · *envision-the-experience* · *prototype-a-release*
 - Plan and ship releases: *slice-release-strategy* · *plan-development-strategy* · *send-to-delivery* · *release-and-learn*
-- Risks and metrics: *test-risky-assumptions* · *identify-metrics*
+- Solutions, risks and metrics: *explore-possible-solutions* · *test-risky-assumptions* · *identify-metrics*
+
+**If it needs only a problem** (understand-users, explore-possible-solutions, test-risky-assumptions, identify-metrics), a problem in a sentence or two is enough to start: frame the problem side quickly first.
 
 **If the skill needs nothing** (frame-the-story, map-todays-journey, orientation-map): "Good news: you don't need anything to start. Let's go."
 

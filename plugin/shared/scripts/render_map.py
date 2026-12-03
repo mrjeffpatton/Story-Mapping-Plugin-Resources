@@ -220,10 +220,51 @@ def parse_hypothesis(body):
     text = " ".join(lines)
     brackets = re.findall(r"\[([^\[\]]+)\]", text)
     if len(brackets) >= 5:
-        return {"parts": {"user": brackets[0], "problem": brackets[1], "solution": brackets[2],
+        return {"kind": "full", "parts": {"user": brackets[0], "problem": brackets[1], "solution": brackets[2],
                           "outcome": brackets[3], "impact": brackets[4]},
                 "verb": _hyp_verb(text), "text": text}
+    if len(brackets) >= 3 and re.search(r"if we solve", text, re.I):
+        # the problem hypothesis: We believe [these people] [have this problem], and if we solve it,
+        # it will result in [this business impact]
+        return {"kind": "problem", "parts": {"user": brackets[0], "problem": brackets[1], "impact": brackets[2]},
+                "verb": _hyp_verb(text), "text": text}
     return {"parts": None, "text": text}
+
+
+SOLUTION_SIDE = ("solution", "budget", "value", "adoption", "metrics")
+
+
+def problem_only(canvas):
+    """True when only the problem side of the canvas is filled in (problem first, no solution chosen yet)."""
+    b = (canvas or {}).get("boxes", {})
+    return bool(b) and not any(b.get(k) for k in SOLUTION_SIDE)
+
+
+def parse_solutions(body):
+    """### Solutions We've Considered: | Solution | Description | From | Size | Status | Who |"""
+    t = parse_table(body)
+    if not t:
+        return []
+    h = [x.lower() for x in t["header"]]
+    def col(row, *names):
+        for n in names:
+            for i, x in enumerate(h):
+                if x.startswith(n) and i < len(row):
+                    return row[i].strip()
+        return ""
+    out = []
+    for r in t["rows"]:
+        name = col(r, "solution", "name", "idea")
+        if not name:
+            continue
+        st = col(r, "status").lower()
+        out.append({"name": name, "desc": col(r, "description", "what"), "from": col(r, "from", "pain"),
+                    "size": col(r, "size", "budget"), "who": col(r, "who", "source").lower(),
+                    "status": "chosen" if st.startswith(("chosen", "going")) else
+                              "board" if ("board" in st or ".storymap" in st) else
+                              "parked" if st.startswith("park") else "candidate",
+                    "raw_status": col(r, "status")})
+    return out
 
 
 def parse_users(body):
@@ -342,13 +383,15 @@ def parse_file(path):
                 doc["raw"][title.strip()] = body
     s = doc["raw"]
     p = {}
-    p["canvas"], p["hypothesis"], p["big_other"] = None, None, []
+    p["canvas"], p["hypothesis"], p["big_other"], p["solutions"] = None, None, [], []
     for title, body in split_sections(s.get("Big Story", ""), 3):
         key = (title or "").lower()
         if "canvas" in key:
             p["canvas"] = parse_canvas(body)
-        elif key.startswith("hypothesis"):
+        elif key.startswith("hypothesis") or key.startswith("problem hypothesis"):
             p["hypothesis"] = parse_hypothesis(body)
+        elif "solutions we" in key or key.startswith("solutions considered") or key.startswith("possible solutions"):
+            p["solutions"] = parse_solutions(body)
         elif body.strip():
             p["big_other"].append({"title": title or "", "lines": parse_bullets(body)})
     p["users"] = parse_users(s.get("Users", ""))
@@ -829,6 +872,12 @@ def render_canvas(canvas):
     extra = ""
     if canvas["loose"]:
         extra = "<ul>" + "".join(f"<li>{inline_md(x)}</li>" for x in canvas["loose"]) + "</ul>"
+    if problem_only(canvas):
+        # problem first: the solution side waits, as one calm placeholder (not a row of empty boxes)
+        cells = [c for c in cells if not re.search(r'grid-area:(solution|budget|value|adoption|metrics|impact)"', c)]
+        cells.append('<div class="cbox solwait" style="grid-column:3/6;grid-row:1/4"><h4>Solutions come later</h4>'
+                     '<div class="cval"><p>We\'ll come back to this side after we understand the people and how they cope today. '
+                     'Then we\'ll explore possible solutions together, and only the one you go forward with gets its own canvas.</p></div></div>')
     return f'<div class="canvas">{"".join(cells)}</div>{extra}'
 
 
@@ -844,6 +893,12 @@ def render_hypothesis(h):
     if not h.get("parts"):
         return f'<div class="hyp"><p>{inline_md(h["text"])}</p></div>'
     p = h["parts"]
+    if h.get("kind") == "problem":
+        rows = [("People &amp; problem", "r", f'{E(p["user"])} {E(h["verb"])} {E(p["problem"])}.'),
+                ("Impact", "g", f'And if we solve it, it will result in {E(p["impact"])}')]
+        return ('<div class="hyp"><div class="hypwe">We believe</div><div class="hyprows">'
+                + "".join(f'<div class="hyplab">{lab}</div><div class="hyppart hl-{c}">{txt}</div>' for lab, c, txt in rows)
+                + '</div></div>')
     rows = [("People &amp; needs", "r", f'{E(p["user"])} {E(h["verb"])} {E(p["problem"])}:'),
             ("Solution", "b", f'If we build {E(p["solution"])}'),
             ("Outcome", "g", f'They will {E(p["outcome"])}'),
@@ -855,6 +910,37 @@ def render_hypothesis(h):
 
 USER_CARD_BG = "#fafafa"   # user cards: almost white
 USER_KIND_LABELS = {"type": "User type", "profile": "User profile", "persona": "Proto-persona"}
+
+
+def render_solutions(sols):
+    """Solutions we've considered: small stacked cards (name, a sentence, the pain it came from, a size).
+    The chosen one is highlighted; Claude's suggestions have a dashed outline; parked ones are dimmed."""
+    if not sols:
+        return ""
+    cards = []
+    for x in sols:
+        cls = {"chosen": " chosen", "parked": " parked", "board": " parked"}.get(x["status"], "")
+        if "claude" in x["who"]:
+            cls += " claude"
+        who = "Claude's" if "claude" in x["who"] else ("yours" if x["who"] else "")
+        foot = []
+        if x["status"] == "board":
+            foot.append(f'<span>{inline_md(x["raw_status"])}</span>')
+        elif x["status"] == "parked":
+            foot.append("<span>parked</span>")
+        elif x["from"]:
+            foot.append(f'<span>from: {E(x["from"])}</span>')
+        else:
+            foot.append("<span></span>")
+        if x["size"]:
+            foot.append(f'<span class="solsize">{E(x["size"])}</span>')
+        cards.append(f'<div class="solcard{cls}">' + ('<span class="solgo">Going forward</span>' if x["status"] == "chosen" else "")
+                     + (f'<span class="solwho">{who}</span>' if who and x["status"] != "chosen" else "")
+                     + f'<h4>{E(x["name"])}</h4>' + (f'<p>{inline_md(x["desc"])}</p>' if x["desc"] else "<p></p>")
+                     + f'<div class="solfoot">{"".join(foot)}</div></div>')
+    n = len(sols)
+    return (f'<div class="sols"><h3>Solutions we\'ve considered</h3><p class="solcount">{n} so far. '
+            'Your first idea is never your best.</p><div class="solstack">' + "".join(cards) + '</div></div>')
 
 
 def narrow_list(val):
@@ -1396,53 +1482,102 @@ SECTION_HEAD = 96   # room for a section's board-text heading
 
 
 def whiteboard_progress(p, add, x0, y0, width):
-    """The progress map on the Whiteboard: eight steps, the any-time line, the loop back, a key. Returns the bottom y."""
+    """The progress map on the Whiteboard: the hub (split framing dot, Explore above, users and today's journey
+    below as a triangle), then a line of evenly spaced steps, envision and the any-time pair. Returns the bottom y.
+    The Whiteboard can't draw half circles, so the split dot is two touching dots: problem (red), solution (blue)."""
+    import math
     pr = p["progress"]
-    fill = {"done": "#2f8a4a", "open": "#cfe9d4"}
-    add({"type": "text", "x": x0, "y": y0, "text": "**Where we are**", "size": "title"})
-    top = y0 + 130
-    step = width / 8
-    D = 34
-    add({"type": "stroke", "x": x0 + step / 2, "y": top + D / 2, "points": [0, 0, step * 7, 0], "color": "#9cc9a7", "width": 4})
-    ids = {}
-    for i, k in enumerate(TIMELINE):
-        st, note = pr["steps"][k]
-        cx = x0 + step * i + step / 2
-        ids[k] = add({"type": "shape", "kind": "ellipse", "x": cx - D / 2, "y": top, "w": D, "h": D,
-                      "color": fill.get(st, "#ffffff"), "stroke": "#2f8a4a", "text": ""})
-        add({"type": "text", "x": cx - step / 2 + 6, "y": top + D + 10, "text": f"**{i + 1}. {k}**" + (f"\n{note}" if note else ""),
-             "size": "small", "wrap": step - 12, "textAlign": "center"})
+    st = pr["steps"]
+    sc = width / 1170
+    X = lambda v: x0 + v * sc
+    Yc = lambda v: y0 + 40 + v * sc
+    def fill(k, pal):
+        s0 = st[k][0]
+        return PM[pal][0] if s0 == "done" else PM[pal][1] if s0 == "open" else "#ffffff"
+    Dd = 34
+    def dot(cx, cy, k, pal, d=Dd):
+        return add({"type": "shape", "kind": "ellipse", "x": X(cx) - d / 2, "y": Yc(cy) - d / 2, "w": d, "h": d,
+                    "color": fill(k, pal), "stroke": PM[pal][2], "text": ""})
+    def label(cx, cy, k, w=150):
+        note = st[k][1]
+        add({"type": "text", "x": X(cx) - w / 2, "y": Yc(cy) + Dd / 2 + 8,
+             "text": f"**{STEP_LABELS.get(k, k)}**" + (f"\n{_plain(note)}" if note else ""), "size": "small", "wrap": w, "textAlign": "center"})
         if pr["now"] == k:
-            add({"type": "text", "x": cx + D / 2 + 6, "y": top + 6, "text": "**◀ now**", "size": "small", "color": "#2f8a4a"})
-    # loop: release and learn → back to the release strategy
-    add({"type": "arrow", "from": ids[TIMELINE[7]], "to": ids[TIMELINE[5]], "fromSide": "top", "toSide": "top", "color": "#2f8a4a"})
-    add({"type": "text", "x": x0 + step * 5.6, "y": top - 78, "text": "**After each release: learn, then re-plan the releases**",
-         "size": "small", "color": "#2f8a4a", "wrap": step * 2.4})
-    # the any-time line, with a dotted drop right after framing
-    atop = top + 150
-    dx = x0 + step * 2
-    add({"type": "stroke", "x": dx, "y": top + D / 2, "points": [0, 0, 0, atop - top], "color": "#2f8a4a", "width": 2})
-    add({"type": "stroke", "x": dx, "y": atop + D / 2, "points": [0, 0, width * 0.77 - step * 2 + step * 0.6, 0], "color": "#9cc9a7", "width": 4})
-    add({"type": "text", "x": dx + 8, "y": atop + D + 8, "text": "**Any time — revisit as often as you like**", "size": "small",
-         "color": "#2f8a4a", "wrap": step * 0.85})
-    for k, at in zip(ANYTIME, ANYTIME_AT):
-        st, note = pr["steps"][k]
-        cx = x0 + width * at
-        add({"type": "shape", "kind": "ellipse", "x": cx - D / 2, "y": atop, "w": D, "h": D,
-             "color": fill.get(st, "#ffffff"), "stroke": "#2f8a4a", "text": ""})
-        add({"type": "text", "x": cx - step * 0.45, "y": atop + D + 10, "text": f"**{k}**" + (f"\n{note}" if note else ""),
-             "size": "small", "wrap": step * 0.9, "textAlign": "center"})
-    # key, lower left, under step 1
-    ky = atop
-    add({"type": "text", "x": x0, "y": ky, "text": "**Key**", "size": "small"})
-    for j, (lab, st) in enumerate(zip(KEY_LABELS, ("", "open", "done"))):
-        add({"type": "shape", "kind": "ellipse", "x": x0, "y": ky + 32 + j * 30, "w": 18, "h": 18, "color": fill.get(st, "#ffffff"),
-             "stroke": "#2f8a4a", "text": ""})
-        add({"type": "text", "x": x0 + 26, "y": ky + 30 + j * 30, "text": lab, "size": "small"})
+            add({"type": "text", "x": X(cx) + Dd / 2 + 6, "y": Yc(cy) - Dd / 2 - 4, "text": "**◀ now**", "size": "small"})
+    add({"type": "text", "x": x0, "y": y0 - 40, "text": "**Where we are**", "size": "title"})
+    D, C = 160, (300, 265)
+    ctx = C[0] - D
+    xs = [C[0] + D * i for i in range(1, 6)]
+    T = 190
+    ROW2 = C[1] + T * 3 ** 0.5 / 2
+    U, J = (C[0] - T / 2, ROW2), (C[0] + T / 2, ROW2)
+    add({"type": "text", "x": X(ctx - 30), "y": Yc(30), "text": "**Understand needs**", "size": "body", "color": "#8a5555"})
+    add({"type": "text", "x": X(xs[0] - 15), "y": Yc(30), "text": "**Choose solution · tell the story · slice · build · learn**",
+         "size": "body", "color": "#4f6f8f"})
+    add({"type": "stroke", "x": X(ctx), "y": Yc(C[1]), "points": [0, 0, (xs[4] - ctx) * sc, 0], "color": "#d8d4cc", "width": 4})
+    ids = {}
+    ids["ctx"] = dot(ctx, C[1], "Get some context", "g")
+    label(ctx, C[1], "Get some context")
+    # the split framing dot: two touching dots
+    ids["prob"] = add({"type": "shape", "kind": "ellipse", "x": X(C[0]) - 2 * Dd + 4, "y": Yc(C[1]) - Dd, "w": 2 * Dd - 4, "h": 2 * Dd,
+                       "color": fill("Frame the problem", "r"), "stroke": PM["r"][2], "text": ""})
+    ids["sol"] = add({"type": "shape", "kind": "ellipse", "x": X(C[0]), "y": Yc(C[1]) - Dd, "w": 2 * Dd - 4, "h": 2 * Dd,
+                      "color": fill("Frame the solution", "b"), "stroke": PM["b"][2], "text": ""})
+    add({"type": "text", "x": X(C[0]) - 90, "y": Yc(C[1]) + Dd + 6, "text": "**Frame your idea**\nproblem · solution",
+         "size": "small", "wrap": 180, "textAlign": "center"})
+    if pr["now"] in ("Frame the problem", "Frame the solution"):
+        add({"type": "text", "x": X(C[0]) + 2 * Dd + 4, "y": Yc(C[1]) - Dd, "text": "**◀ now**", "size": "small"})
+    # explore above, with arrows up from the problem half and back down into the solution half
+    ek = "Explore possible solutions"
+    ids["exp"] = dot(C[0], 120, ek, "b")
+    add({"type": "text", "x": X(C[0]) - 80, "y": Yc(120) - Dd / 2 - 52, "text": "**Explore possible solutions**", "size": "small", "wrap": 160, "textAlign": "center"})
+    if st[ek][1]:
+        add({"type": "text", "x": X(C[0]) + Dd / 2 + 8, "y": Yc(120) - 8, "text": _plain(st[ek][1]), "size": "small", "wrap": 140})
+    if pr["now"] == ek:
+        add({"type": "text", "x": X(C[0]) + Dd / 2 + 8, "y": Yc(120) - Dd / 2 - 24, "text": "**◀ now**", "size": "small"})
+    add({"type": "arrow", "from": ids["prob"], "to": ids["exp"], "fromSide": "top", "toSide": "left", "color": PM["b"][2]})
+    add({"type": "arrow", "from": ids["exp"], "to": ids["sol"], "fromSide": "right", "toSide": "top", "color": PM["b"][2]})
+    # the triangle below: users, today's journey, back up to framing
+    ids["users"] = dot(U[0], U[1], "Dig deeper on users", "r")
+    label(U[0], U[1], "Dig deeper on users")
+    ids["journey"] = dot(J[0], J[1], "Map your users' journey today", "r")
+    label(J[0], J[1], "Map your users' journey today")
+    add({"type": "arrow", "from": ids["prob"], "to": ids["users"], "fromSide": "bottom", "toSide": "top", "color": PM["r"][2]})
+    add({"type": "arrow", "from": ids["users"], "to": ids["journey"], "fromSide": "right", "toSide": "left", "color": PM["r"][2]})
+    add({"type": "arrow", "from": ids["journey"], "to": ids["sol"], "fromSide": "top", "toSide": "bottom", "color": PM["r"][2]})
+    # the line
+    for x, k in zip(xs, TIMELINE[3:]):
+        ids[k] = dot(x, C[1], k, "b")
+        label(x, C[1], k)
+    add({"type": "arrow", "from": ids[TIMELINE[7]], "to": ids[TIMELINE[5]], "fromSide": "top", "toSide": "top", "color": PM["b"][2]})
+    add({"type": "text", "x": X(xs[2]), "y": Yc(120), "text": "**After each release: learn, then re-plan**", "size": "small",
+         "color": "#4f6f8f", "wrap": (xs[4] - xs[2]) * sc})
+    ex = xs[0] + D / 2
+    ids["env"] = dot(ex, ROW2, "Envision your solution", "b")
+    label(ex, ROW2, "Envision your solution")
+    add({"type": "arrow", "from": ids[TIMELINE[3]], "to": ids["env"], "fromSide": "bottom", "toSide": "top", "color": PM["b"][2]})
+    # any time: both sides (two small touching dots each)
+    add({"type": "shape", "kind": "rect", "x": X(ex + D / 2 + 5), "y": Yc(ROW2 - 52), "w": (2 * D - 10) * sc, "h": 150 * sc,
+         "color": "#f1f0ec", "stroke": "#f1f0ec", "text": ""})
+    add({"type": "text", "x": X(ex + D / 2 + 15), "y": Yc(ROW2 - 46), "text": "**Any time, as often as you like**", "size": "small", "color": "#5f5a50"})
+    for x, k in ((ex + D, "Identify metrics"), (ex + 2 * D, "Test confidence & find your next best test")):
+        add({"type": "shape", "kind": "ellipse", "x": X(x) - 22, "y": Yc(ROW2) - 11, "w": 22, "h": 22, "color": fill(k, "r"), "stroke": PM["r"][2], "text": ""})
+        add({"type": "shape", "kind": "ellipse", "x": X(x), "y": Yc(ROW2) - 11, "w": 22, "h": 22, "color": fill(k, "b"), "stroke": PM["b"][2], "text": ""})
+        label(x, ROW2, k)
+    # key, under the hub
+    ky = Yc(ROW2) + 130
+    keys = [("Not started", "#ffffff", "#8b867c"), ("Started — more to do (or satisficed)", "#e4e1da", "#8b867c"),
+            ("Mostly done", "#8b867c", "#8b867c"), ("Problem side", PM["r"][0], PM["r"][2]),
+            ("Solution side", PM["b"][0], PM["b"][2]), ("The start", PM["g"][0], PM["g"][2])]
+    kx = x0
+    for lab, bg, bd in keys:
+        add({"type": "shape", "kind": "ellipse", "x": kx, "y": ky, "w": 18, "h": 18, "color": bg, "stroke": bd, "text": ""})
+        add({"type": "text", "x": kx + 24, "y": ky - 2, "text": lab, "size": "small"})
+        kx += 40 + 9 * len(lab)
     pdf = pdf_link(p)
     if pdf and pdf.startswith("http"):
-        add({"type": "link", "href": pdf, "title": "Download the summary (PDF)", "kind": "web", "x": x0 + 420, "y": y0 + 4})
-    return atop + 170
+        add({"type": "link", "href": pdf, "title": "Download the summary (PDF)", "kind": "web", "x": x0 + 420, "y": y0 - 36})
+    return ky + 60
 
 
 def whiteboard_envision(p, add, shape, y):
@@ -1624,7 +1759,16 @@ def whiteboard_elements(doc):
         else:
             RH = max(RH, need)
     canvas_w, canvas_h = 5 * CW, 2 * RH + BH
+    pon = problem_only(canvas)
+    if pon:   # problem first: the solution side waits, as one calm placeholder
+        wid = shape(X0 + 2 * CW, Y0, 3 * CW, 2 * RH + BH,
+                    "**Solutions come later**\nWe'll come back to this side after we understand the people and how they cope today. "
+                    "Then we'll explore possible solutions together, and only the one you go forward with gets its own canvas.",
+                    "#f1f0ec", "rect", "small", False, "left")
+        els[wid]["stroke"] = "#b8b2a6"
     for key, title, _k, zone in CANVAS_BOXES:
+        if pon and key in SOLUTION_SIDE + ("impact",):
+            continue
         c, r, cw, rh = geo[key]
         x, y = X0 + c * CW, Y0 + (r * RH if r < 2 else 2 * RH)
         h = (RH * rh) if r < 2 else BH
@@ -1639,11 +1783,15 @@ def whiteboard_elements(doc):
     if h and h.get("parts"):
         pr = h["parts"]
         # the same tints and edge colours as the canvas's color key (Problem, Solution, Value)
-        lines = [("People & needs", f"{pr['user']} {h['verb']} {pr['problem']}:", ("#fde3e3", "#d64545")),
-                 ("Solution", f"If we build {pr['solution']}", ("#dcebf8", "#2f7fc9")),
-                 ("Outcome", f"They will {pr['outcome']}", ("#e6f4dc", "#3c9a46")),
-                 ("Impact", f"Resulting in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
-        add({"type": "text", "x": HX, "y": Y0 - 8, "text": "**Hypothesis**", "size": "large"})
+        if h.get("kind") == "problem":
+            lines = [("People & problem", f"{pr['user']} {h['verb']} {pr['problem']}.", ("#fde3e3", "#d64545")),
+                     ("Impact", f"And if we solve it, it will result in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
+        else:
+            lines = [("People & needs", f"{pr['user']} {h['verb']} {pr['problem']}:", ("#fde3e3", "#d64545")),
+                     ("Solution", f"If we build {pr['solution']}", ("#dcebf8", "#2f7fc9")),
+                     ("Outcome", f"They will {pr['outcome']}", ("#e6f4dc", "#3c9a46")),
+                     ("Impact", f"Resulting in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
+        add({"type": "text", "x": HX, "y": Y0 - 8, "text": "**Problem hypothesis**" if h.get("kind") == "problem" else "**Hypothesis**", "size": "large"})
         add({"type": "text", "x": HX, "y": Y0 + 44, "text": "We believe", "size": "body"})
         hy, LW = Y0 + 80, 120
         for label, text, col in lines:
@@ -1676,6 +1824,18 @@ def whiteboard_elements(doc):
         shape(DX, Y0 + i * 70, 370, 58, f"**{d['id']}** {d['topic']}" + (" *(skipped — later)*" if skipped else ""),
               "#fffbe8" if skipped else "#fafafa", "rect", "small", False, "left")
     add({"type": "text", "x": DX, "y": Y0 + 70 * max(1, len(disc)) + 10, "text": "Say “let's have D# now” any time.", "size": "small"})
+    # solutions we've considered: small stacked cards below the discussions
+    sols = p.get("solutions") or []
+    if sols:
+        SY = Y0 + 120 + 70 * max(1, len(disc)) + 40
+        section_box(DX - 24, SY - 24, 460, 110 + 104 * len(sols), "Solutions we've considered", size="large")
+        for i, x in enumerate(sols):
+            tag = {"chosen": "**Going forward** · ", "parked": "parked · ", "board": "own board · "}.get(x["status"], "")
+            who = " · Claude's" if "claude" in x["who"] else ""
+            body = f"**{x['name']}**" + (f"\n{x['desc']}" if x["desc"] else "") + f"\n*{tag}{x['size'] or ''}{who}*"
+            cid = shape(DX, SY + 40 + i * 104, 400, 92, body, "#dcebf8" if x["status"] == "chosen" else "#f1f7fd",
+                        "rect", "small", "claude" in x["who"] and x["status"] == "candidate", "left")
+            els[cid]["stroke"] = "#3b6fb6"
 
     frame_bottom = max(Y0 + canvas_h, hyp_bottom)
     section_box(X0 - 24, Y0 - 24, HX + HW - X0 + 48, frame_bottom - Y0 + 48, "The big story", behind=True)
@@ -2320,7 +2480,11 @@ def whiteboard_risks_measures(p, add, shape, pending_text, y_cursor):
     y_cursor += 100
     # a thumbnail of the hypothesis we're testing, beside the latest five-question check
     h = p.get("hypothesis")
-    if h and h.get("parts"):
+    if h and h.get("parts") and h.get("kind") == "problem":
+        pr = h["parts"]
+        htxt = (f"*What we're testing*\nWe believe {pr['user']} {h['verb']} {pr['problem']}.\n"
+                f"And if we solve it, it will result in {pr['impact']}")
+    elif h and h.get("parts"):
         pr = h["parts"]
         htxt = (f"*What we're testing*\nWe believe {pr['user']} {h['verb']} {pr['problem']}:\nIf we build {pr['solution']}\n"
                 f"They will {pr['outcome']}\nResulting in {pr['impact']}")
@@ -2661,19 +2825,28 @@ def render_tag_legend(p):
 
 # ---------------------------------------------------------------- the progress map (core principles §11c)
 
-TIMELINE = ["Get some context", "Frame your idea", "Dig deeper on users", "Map the solution", "Expand the map",
+TIMELINE = ["Get some context", "Frame the problem", "Frame the solution", "Map the solution", "Expand the map",
             "Create your release strategy", "Development strategy & build", "Release and learn"]
-ANYTIME = ["Map your users' journey today", "Envision your solution", "Identify metrics",
-           "Test confidence & find your next best test"]
-ANYTIME_AT = (0.44, 0.55, 0.66, 0.77)   # positions along the timeline: after framing, before the build
+ANYTIME = ["Dig deeper on users", "Map your users' journey today", "Explore possible solutions", "Envision your solution",
+           "Identify metrics", "Test confidence & find your next best test"]
 STATUS_WORDS = {"done": "done", "mostly done": "done", "open": "open", "started": "open", "satisficed": "open",
                 "good enough for now": "open", "not yet": "not yet", "not started": "not yet", "": "not yet"}
 KEY_LABELS = ("Not started", "Started — more to do (or satisficed)", "Mostly done")
+STEP_LABELS = {"Envision your solution": "Envision the solution"}
+# The order people usually move through, for "where are we now?" when the file doesn't say.
+NOW_ORDER = ["Get some context", "Frame the problem", "Dig deeper on users", "Frame the solution", "Map the solution",
+             "Expand the map", "Create your release strategy", "Development strategy & build", "Release and learn"]
 
 
 def _step_key(name):
-    n = re.sub(r"[^a-z ]", "", (name or "").lower())
-    for i, t in enumerate(TIMELINE + ANYTIME):
+    n = re.sub(r"[^a-z ]", "", (name or "").lower()).strip()
+    if n.startswith("frame your idea") or n == "frame the idea":
+        return "Frame your idea"          # older files: both halves of framing
+    if n.startswith("envision"):
+        return "Envision your solution"
+    if n.startswith("explore") or "possible solutions" in n:
+        return "Explore possible solutions"
+    for t in TIMELINE + ANYTIME:
         tw = re.sub(r"[^a-z ]", "", t.lower())
         if n == tw or n.startswith(tw[:14]) or tw.startswith(n[:14] or "~"):
             return t
@@ -2688,19 +2861,33 @@ def parse_progress(body, p, raw):
         k = _step_key(r[0] if r else "")
         if k:
             st = STATUS_WORDS.get((r[1] if len(r) > 1 else "").strip().lower(), "open")
-            got[k] = (st, (r[2] if len(r) > 2 else "").strip())
+            note = (r[2] if len(r) > 2 else "").strip()
+            if k == "Frame your idea":
+                got.setdefault("Frame the problem", (st, note))
+                got.setdefault("Frame the solution", (st, ""))
+            else:
+                got[k] = (st, note)
     m = re.search(r"^\s*Now:\s*(.+)$", body or "", re.M)
     if m:
         now = _step_key(m.group(1))
+        if now == "Frame your idea":
+            now = "Frame the problem"
     def guess(step):
         mp = p.get("map") or {}
         acts = mp.get("activities") or []
         has_details = any(st["details"] for a in acts for st in a["steps"])
         built = [c for a in acts for st in a["steps"] for c in st["details"] if c.get("built")]
+        boxes = (p.get("canvas") or {}).get("boxes", {})
+        h = p.get("hypothesis") or {}
+        sols = p.get("solutions") or []
+        prob_boxes = any(boxes.get(k) for k in ("users", "problems", "today", "challenges"))
         g = {
             "Get some context": "done" if (raw.get("Source Material", "").strip() or p.get("canvas")) else "not yet",
-            "Frame your idea": "done" if (p.get("canvas") and p.get("hypothesis")) else ("open" if (p.get("canvas") or p.get("hypothesis")) else "not yet"),
+            "Frame the problem": "done" if (prob_boxes and h.get("text")) else ("open" if (prob_boxes or h.get("text")) else "not yet"),
+            "Frame the solution": "done" if (boxes.get("solution") and h.get("kind") == "full") else
+                                  ("open" if (boxes.get("solution") or any(x["status"] == "chosen" for x in sols)) else "not yet"),
             "Dig deeper on users": "done" if p.get("users") else "not yet",
+            "Explore possible solutions": "done" if any(x["status"] == "chosen" for x in sols) else ("open" if sols else "not yet"),
             "Map the solution": "done" if acts else "not yet",
             "Expand the map": "done" if has_details else "not yet",
             "Create your release strategy": "done" if p.get("releases") else "not yet",
@@ -2714,7 +2901,9 @@ def parse_progress(body, p, raw):
         return (g, "")
     steps = {k: got.get(k) or guess(k) for k in TIMELINE + ANYTIME}
     if not now:
-        now = next((k for k in TIMELINE if steps[k][0] != "done"), TIMELINE[-1])
+        now = next((k for k in NOW_ORDER if steps[k][0] != "done"), NOW_ORDER[-1])
+        if now == "Frame the solution" and steps["Explore possible solutions"][0] == "open":
+            now = "Explore possible solutions"
     return {"steps": steps, "now": now, "recorded": bool(got)}
 
 
@@ -2728,33 +2917,136 @@ def pdf_link(p):
     return None
 
 
+# Progress map colours: the side of the canvas each step belongs to. Fill says how far along it is.
+PM = {"g": ("#2e8b47", "#d4ecd9", "#2e8b47"),               # the start
+      "r": ("#b77a7a", "#ead8d8", "#9c6464"),               # problem side
+      "b": ("#688aab", "#d3dde8", "#53779b")}               # solution side
+
+
+def _plain(t):
+    return re.sub(r"[*_`\[\]]", "", re.sub(r"\]\([^)]*\)", "]", t or ""))
+
+
+def _wrap(t, n):
+    out, cur = [], ""
+    for w in (t or "").split():
+        if len((cur + " " + w).strip()) > n and cur:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def progress_svg(pr):
+    """The progress map as one SVG: a hub where we understand needs and choose a solution (a split framing dot,
+    a circle up to Explore possible solutions, an equilateral triangle down to users and today's journey), then a
+    line of evenly spaced steps (Tufte: equal distance, so space doesn't suggest time that isn't there)."""
+    st = pr["steps"]
+    D, C, R = 160, (300, 265), 34
+    ctx, Y = C[0] - D, C[1]
+    xs = [C[0] + D * i for i in range(1, 6)]
+    T = 190
+    TH = T * 3 ** 0.5 / 2
+    ROW2 = Y + TH
+    U, J = (C[0] - T / 2, ROW2), (C[0] + T / 2, ROW2)
+    dash = 'stroke-dasharray="6 5"'
+    halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"'
+    o = [f'<svg class="pm-svg" viewBox="0 0 1170 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Progress map">',
+         '<defs>' + "".join(f'<marker id="pm{n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+                            f'<path d="M0 0 L10 5 L0 10 Z" fill="{c}"/></marker>' for n, c in (("r", PM["r"][2]), ("b", PM["b"][2]))) + '</defs>']
+    def fill(k, pal):
+        s0 = st[k][0]
+        return PM[pal][0] if s0 == "done" else PM[pal][1] if s0 == "open" else "#ffffff"
+    def labels(x, y, label, note, dy=38, n=16):
+        out, ls = [], _wrap(label, n)
+        for i, l in enumerate(ls):
+            out.append(f'<text x="{x:.1f}" y="{y + dy + i * 18:.1f}" text-anchor="middle" class="pm-l">{E(l)}</text>')
+        for i, l in enumerate(_wrap(_plain(note), 22)[:3]):
+            out.append(f'<text x="{x:.1f}" y="{y + dy + 2 + len(ls) * 18 + i * 16:.1f}" text-anchor="middle" class="pm-n">{E(l)}</text>')
+        return "".join(out)
+    def nowmark(x, y, k, side=False):
+        if pr["now"] != k:
+            return ""
+        if side:
+            return f'<text x="{x + 66}" y="{y - 36}" class="pm-now">◀ now</text>'
+        return f'<text x="{x}" y="{y - 24}" text-anchor="middle" class="pm-now">now ▼</text>'
+    def node(x, y, k, pal, dashed=False):
+        d = ' stroke-dasharray="4 3"' if dashed and st[k][0] == "not yet" else ""
+        return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="15" fill="{fill(k, pal)}" stroke="{PM[pal][2]}" stroke-width="2.5"{d}/>'
+                + labels(x, y, STEP_LABELS.get(k, k), st[k][1]) + nowmark(x, y, k))
+    def split(x, y, r, kl, kr, sw=2.5):
+        return (f'<path d="M{x} {y - r} A{r} {r} 0 0 0 {x} {y + r} Z" fill="{fill(kl, "r")}" stroke="{PM["r"][2]}" stroke-width="{sw}"/>'
+                f'<path d="M{x} {y - r} A{r} {r} 0 0 1 {x} {y + r} Z" fill="{fill(kr, "b")}" stroke="{PM["b"][2]}" stroke-width="{sw}"/>')
+    o.append(f'<text x="{ctx - 30}" y="44" class="pm-h" fill="#8a5555">Understand needs</text>')
+    o.append(f'<text x="{xs[0] - 15}" y="44" class="pm-h" fill="#4f6f8f">Choose solution · tell the story · slice · build · learn</text>')
+    o.append(f'<line x1="{ctx}" y1="{Y}" x2="{xs[4]}" y2="{Y}" stroke="#d8d4cc" stroke-width="4"/>')
+    o.append(f'<path d="M{xs[4]} {Y - 16} V150 H{xs[2]} V{Y - 26}" fill="none" stroke="{PM["b"][2]}" stroke-width="2" {dash} marker-end="url(#pmb)"/>')
+    o.append(f'<text x="{(xs[2] + xs[4]) / 2}" y="142" text-anchor="middle" class="pm-loopl">After each release: learn, then re-plan</text>')
+    # the bridge: a circle through Explore possible solutions
+    import math
+    cx, cy, r = C[0], 176, 56
+    pt = lambda d: (cx + r * math.cos(math.radians(d)), cy + r * math.sin(math.radians(d)))
+    for a, b in ((pt(112), pt(247)), (pt(293), pt(68))):
+        o.append(f'<path d="M{a[0]:.1f} {a[1]:.1f} A{r} {r} 0 0 1 {b[0]:.1f} {b[1]:.1f}" stroke="{PM["b"][2]}" stroke-width="2" fill="none" {dash} marker-end="url(#pmb)"/>')
+    # the triangle: framing → users → today's journey → back to framing
+    def toward(p0, q, d):
+        dx, dy = q[0] - p0[0], q[1] - p0[1]
+        l = math.hypot(dx, dy)
+        return (p0[0] + dx / l * d, p0[1] + dy / l * d)
+    o.append(f'<line x1="{C[0]}" y1="{C[1]}" x2="{U[0]:.1f}" y2="{U[1]:.1f}" stroke="#dcc2c2" stroke-width="4"/>')
+    u1, j1 = toward(U, J, 17), toward(J, U, 19)
+    o.append(f'<path d="M{u1[0]:.1f} {u1[1]:.1f} L{j1[0]:.1f} {j1[1]:.1f}" stroke="{PM["r"][2]}" stroke-width="2" fill="none" {dash} marker-end="url(#pmr)"/>')
+    j2, c2 = toward(J, C, 17), toward(C, J, R + 4)
+    o.append(f'<path d="M{j2[0]:.1f} {j2[1]:.1f} L{c2[0]:.1f} {c2[1]:.1f}" stroke="{PM["r"][2]}" stroke-width="2" fill="none" {dash} marker-end="url(#pmr)"/>')
+    # the framing dot, split: problem half, solution half
+    o.append(split(C[0], C[1], R, "Frame the problem", "Frame the solution"))
+    o.append(f'<text x="{C[0]}" y="{C[1] + R + 24}" text-anchor="middle" class="pm-l pm-big" {halo}>Frame your idea</text>')
+    o.append(f'<text x="{C[0] - 6}" y="{C[1] + R + 42}" text-anchor="end" class="pm-n" fill="#8a5555" {halo}>problem</text>'
+             f'<text x="{C[0] + 6}" y="{C[1] + R + 42}" class="pm-n" fill="#4f6f8f" {halo}>solution</text>')
+    if pr["now"] in ("Frame the problem", "Frame the solution"):
+        o.append(f'<text x="{C[0] + R + 8}" y="{C[1] - R}" class="pm-now">◀ now</text>')
+    # nodes
+    o.append(node(ctx, Y, "Get some context", "g"))
+    o.append(node(U[0], U[1], "Dig deeper on users", "r"))
+    o.append(node(J[0], J[1], "Map your users' journey today", "r", dashed=True))
+    ek = "Explore possible solutions"
+    o.append(f'<circle cx="{C[0]}" cy="120" r="15" fill="{fill(ek, "b")}" stroke="{PM["b"][2]}" stroke-width="2.5"/>')
+    o.append(f'<text x="{C[0]}" y="76" text-anchor="middle" class="pm-l">Explore possible</text>'
+             f'<text x="{C[0]}" y="94" text-anchor="middle" class="pm-l">solutions</text>')
+    for i, l in enumerate(_wrap(_plain(st[ek][1]), 15)[:3]):
+        o.append(f'<text x="{C[0]}" y="{174 + i * 14}" text-anchor="middle" class="pm-n">{E(l)}</text>')
+    o.append(nowmark(C[0], 120, ek, side=True))
+    for x, k in zip(xs, TIMELINE[3:]):
+        o.append(node(x, Y, k, "b"))
+    ex = xs[0] + D / 2
+    o.append(f'<path d="M{ex} {Y} V{ROW2 - 17:.1f}" fill="none" stroke="{PM["b"][2]}" stroke-width="2" {dash} marker-end="url(#pmb)"/>')
+    o.append(node(ex, ROW2, "Envision your solution", "b"))
+    # any time: both sides, so split dots
+    o.append(f'<rect x="{ex + D / 2 + 5}" y="{ROW2 - 52:.1f}" width="{2 * D - 10}" height="150" rx="12" fill="#f1f0ec"/>')
+    o.append(f'<text x="{ex + D}" y="{ROW2 - 30:.1f}" text-anchor="middle" class="pm-any">Any time, as often as you like</text>')
+    for x, k in ((ex + D, "Identify metrics"), (ex + 2 * D, "Test confidence & find your next best test")):
+        o.append(split(x, ROW2, 15, k, k) + labels(x, ROW2, k, st[k][1]) + nowmark(x, ROW2, k))
+    o.append("</svg>")
+    return "".join(o)
+
+
 def render_progress(p, title):
     pr = p["progress"]
-    dot = lambda st: {"done": " pm-done", "open": " pm-open"}.get(st, "")
-    cells = []
-    for i, k in enumerate(TIMELINE):
-        st, note = pr["steps"][k]
-        now = '<span class="pm-now">◀ now</span>' if pr["now"] == k else ""
-        cells.append(f'<div class="pm-step">{now}<i class="pm-dot{dot(st)}"></i><b>{i + 1}. {E(k)}</b>'
-                     f'{("<small>" + inline_md(note) + "</small>") if note else ""}</div>')
-    anys = []
-    for k, at in zip(ANYTIME, ANYTIME_AT):
-        st, note = pr["steps"][k]
-        anys.append(f'<div class="pm-astep" style="left:{at * 100:.0f}%"><i class="pm-dot{dot(st)}"></i><b>{E(k)}</b>'
-                    f'{("<small>" + inline_md(note) + "</small>") if note else ""}</div>')
     pdf = pdf_link(p)
     dl = f'<a class="pdfbtn" href="{E(pdf)}" download>⬇ Download the summary (PDF)</a>' if pdf else ""
-    loop = ('<div class="pm-loop" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none">'
-            '<path d="M93.75 36 L93.75 6 L68.75 6 L68.75 34" fill="none" stroke="#2f8a4a" stroke-width="2.5" stroke-dasharray="6 5" '
-            'vector-effect="non-scaling-stroke"/></svg><span class="pm-arrowhead"></span>'
-            '<span class="pm-looplabel">After each release: learn, then re-plan the releases</span></div>')
-    key = (f'<div class="pm-key"><b>Key</b><span><i class="pm-dot"></i>{KEY_LABELS[0]}</span>'
-           f'<span><i class="pm-dot pm-open"></i>{E(KEY_LABELS[1])}</span><span><i class="pm-dot pm-done"></i>{KEY_LABELS[2]}</span></div>')
+    sw = lambda bg, bd: f'<i class="pm-k" style="background:{bg};border-color:{bd}"></i>'
+    key = ('<div class="pm-key2">'
+           f'<span>{sw("#fff", "#8b867c")}{KEY_LABELS[0]}</span><span>{sw("#e4e1da", "#8b867c")}{E(KEY_LABELS[1])}</span>'
+           f'<span>{sw("#8b867c", "#8b867c")}{KEY_LABELS[2]}</span>'
+           f'<span>{sw(PM["r"][0], PM["r"][2])}Problem side</span><span>{sw(PM["b"][0], PM["b"][2])}Solution side</span>'
+           f'<span>{sw(PM["g"][0], PM["g"][2])}The start</span>'
+           f'<span><i class="pm-k pm-kl" style="background:{PM["r"][0]};border-color:{PM["r"][2]}"></i><i class="pm-k pm-kr" style="background:{PM["b"][0]};border-color:{PM["b"][2]}"></i>Both sides</span></div>')
     return (f'<section id="progress"><div class="pm-wrap"><div class="pm-head"><h2>Where we are</h2>'
             f'<span class="pm-sub">{E(title)} — progress so far</span>{dl}</div>'
-            f'<div class="pm-timeline">{loop}{"".join(cells)}</div>'
-            f'<div class="pm-anyline"><i class="pm-conn" aria-hidden="true"></i>{key}'
-            f'<div class="pm-anylabel">Any time — revisit as often as you like</div>{"".join(anys)}</div></div></section>')
+            f'<div class="pm-box">{progress_svg(pr)}</div>{key}</div></section>')
 
 
 COMIC_PANELS = []   # set by render_html from <name>.comic.html beside the map file
@@ -2843,6 +3135,29 @@ def inline_md_links(t):
 
 
 PROGRESS_CSS = """
+/* 2026-12-03: the progress map as a hub, then a line */
+.pm-box{overflow-x:auto;margin:8px 0 4px}.pm-svg{display:block;width:100%;min-width:900px;height:auto;max-width:1170px}
+.pm-svg text{font-family:Inter,system-ui,-apple-system,sans-serif}.pm-svg .pm-l{font-size:14px;font-weight:700;fill:#1f1e1b}
+.pm-svg .pm-big{font-size:15px;font-weight:800}.pm-svg .pm-n{font-size:12px;fill:#6b6b6b}
+.pm-svg .pm-h{font-size:14.5px;font-weight:800}.pm-svg .pm-now{font-size:12.5px;font-weight:700;fill:#1f1e1b}
+.pm-svg .pm-loopl{font-size:12.5px;font-weight:700;fill:#4f6f8f}.pm-svg .pm-any{font-size:12.5px;font-weight:700;fill:#5f5a50}
+.pm-key2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:#6b6b6b;margin:4px 0 0}
+.pm-key2 span{display:inline-flex;align-items:center;gap:6px}
+.pm-k{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid;box-sizing:border-box}
+.pm-kl{width:8px;border-radius:8px 0 0 8px;border-right:none}.pm-kr{width:8px;border-radius:0 8px 8px 0;border-left:none;margin-left:-6px}
+/* 2026-12-03: problem first — the waiting solution side, and solutions we've considered */
+.cbox.solwait{background:repeating-linear-gradient(135deg,#f1f0ec 0 10px,#e9e7e1 10px 20px);border:2px dashed #b8b2a6!important;color:#5f5a50}
+.sols{margin:1.4rem 0 .4rem}.sols h3{margin:0 0 .2rem}.solcount{color:#6b6b6b;font-size:.85rem;margin:0 0 .6rem}
+.solstack{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;max-width:1150px}
+.solcard{position:relative;background:#f1f7fd;border-left:6px solid #3b6fb6;padding:10px 12px;font-size:.88rem;min-height:118px;display:flex;flex-direction:column;text-align:left}
+.solcard h4{margin:0 0 4px;font-size:.95rem}.solcard p{margin:0 0 8px;flex:1}
+.solwho{display:block;font-size:.7rem;color:#6b6b6b;margin-bottom:2px}
+.solfoot{display:flex;justify-content:space-between;gap:6px;align-items:flex-end;font-size:.74rem;color:#6b6b6b}
+.solsize{font-weight:800;border:1.5px solid #3b6fb6;color:#3b6fb6;border-radius:10px;padding:1px 8px;white-space:nowrap}
+.solcard.claude{border:2px dashed #8fb0d6;border-left:6px solid #3b6fb6;background:#f7fafd}
+.solcard.chosen{background:#dcebf8;box-shadow:0 0 0 3px #3b6fb6;margin-top:6px}
+.solgo{position:absolute;top:-10px;left:10px;background:#3b6fb6;color:#fff;font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:8px}
+.solcard.parked{opacity:.72}
 /* 2026-11-29: playing-card user cards, way-finder headings, real lists, lighter stop sign, envision, progress map */
 .uprofile{width:384px}.uprofile .ugrid{grid-template-rows:minmax(190px,auto) minmax(220px,auto)}
 .uprofile .upic{justify-content:flex-start;align-items:flex-start}.uprofile .upic svg{width:110px;height:auto}
@@ -3007,19 +3322,23 @@ def render_html(doc, source_name, base_dir, piece="all"):
             if p["canvas"] or not is_orient:
                 ckey = ('<div class="ckey"><b>Color key</b>'
                         '<span class="kchip" style="--bg:#fde3e3;--edge:#d64545">Problem</span>'
-                        '<span class="kchip" style="--bg:#dcebf8;--edge:#2f7fc9">Solution</span>'
-                        '<span class="kchip" style="--bg:#e6f4dc;--edge:#3c9a46">Value</span>'
+                        + ("" if problem_only(canvas) else
+                           '<span class="kchip" style="--bg:#dcebf8;--edge:#2f7fc9">Solution</span>'
+                           '<span class="kchip" style="--bg:#e6f4dc;--edge:#3c9a46">Value</span>')
                         + (f'<span class="kchip ksug">{E(STATUS_LABELS["suggestion"])}</span>' if canvas.get("draft_boxes") else "")
                         + "</div>")
                 row.append("<div class='fcanvas'><h3>Opportunity/Epic Canvas</h3>" + render_canvas(canvas) + ckey + "</div>")
         if want("frame", "hypothesis"):
             if p["hypothesis"] and p["hypothesis"].get("text"):
-                row.append("<div class='fhyp'><h3>Hypothesis</h3>" + render_hypothesis(p["hypothesis"]) + "</div>")
+                htitle = "Problem hypothesis" if p["hypothesis"].get("kind") == "problem" else "Hypothesis"
+                row.append(f"<div class='fhyp'><h3>{htitle}</h3>" + render_hypothesis(p["hypothesis"]) + "</div>")
             elif not is_orient:
                 row.append("<div class='fhyp'><h3>Hypothesis</h3>" + placeholder("Hypothesis", SECTION_PROMPTS["Hypothesis"]) + "</div>")
         # Frame layout: hypothesis to the right of the canvas; user models follow directly below.
         if row:
             big.append("<div class='framerow'>" + "".join(row) + "</div>")
+        if want("frame") and p.get("solutions"):
+            big.append(render_solutions(p["solutions"]))
         for b in p["big_other"]:
             if piece == "all":
                 big.append(f"<div class='panel'>{('<h3>' + E(b['title']) + '</h3>') if b['title'] else ''}<ul>"

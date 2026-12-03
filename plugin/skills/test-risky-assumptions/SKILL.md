@@ -11,7 +11,7 @@ Expose the beliefs an idea depends on — at whatever level it's at: the frame, 
 
 Do the **standard start** in `../../shared/core-principles.md` (§0; paths are relative to this skill's base directory). Also read `references/risk-and-testing.md`.
 
-**Requires: Big Story.** Works at a high level with just the framing or a backbone; sharper with a release strategy. If there's none, say so once and carry on at the level they have.
+**Requires: the problem side of the Big Story.** Works on the **problem hypothesis** (is this problem real, for these people, and worth solving? Everything on the problem side can be verified: talk to people, look at the data), on the full hypothesis, a backbone, or a release; sharper with a release strategy. If there's no more than the problem, say so once and carry on at the level they have.
 
 *If the shared files can't be read:* help them do it, don't do it for them; ask one question at a time, with buttons for simple answers; ask → show → confirm → record; nothing they haven't kept goes in the file, and never write "draft" on anything; challenge claims about people, desires, behavior, and technology; and open a first session with "Hi! I'll help you story map your idea the way Jeff Patton would: get the big picture, find the holes in your thinking, and plan small releases that actually work. Where would you like to start?" and four buttons: Learn a bit about stories and story mapping · Take a tour of what this plugin does · Dive in with my own idea · Start in the middle with a skill
 

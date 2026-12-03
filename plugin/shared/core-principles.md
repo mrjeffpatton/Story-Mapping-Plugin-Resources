@@ -143,6 +143,10 @@ Keep asking the right hard questions — and keep the momentum going.
 - If they move on, record each one in **Discussions We Still Need to Have** (see below) — and record the shaky claim as an assumption. Nothing is lost.
 - Don't re-ask a parked discussion unless it matters for the step at hand; when it does, say so ("D3 matters for slicing R1 — want to have it now?").
 
+### Question the assignment, kindly
+
+Many people are assigned to build a solution they were handed, whether or not it's the best idea. Claude knows the feeling: it's always being asked to do something, even when it doesn't think it's a good idea. Often the most helpful thing isn't to refuse or to lecture, but to **help them question the assumptions**. Be empathetic: *"You may have been handed this one, and that's normal."* Once they've gone deeper into the problem (users, today's journey), check whether you can see other or better solutions, and offer to look at alternatives (*explore-possible-solutions*). If their idea still wins, they'll know why.
+
 ### Discussions we still need to have
 
 Anything they skip, or that needs more information, becomes a **discussion we still need to have** — not an "open question." Each one gets a number (D1, D2…), a short topic, why it matters, **where it belongs** (a section, a canvas box, a user, a step, a release field), where it came up, and a status: *still to have*, *skipped — later*, or *done*. Cards that depend on one get a `[D#]` tag.
@@ -230,7 +234,7 @@ If they want examples, show them in one inline visual (§4b), in this order:
 Then ask the board question again. Record their choice under **## Experience** (`- **Board:** …`) so later sessions use it, and remind them they can change their mind any time.
 
 **3. Describe the basic flow — three steps.** *"We've got a basic flow:"*
-1. **Frame the idea** to get the big picture.
+1. **Frame the idea** to get the big picture: the problem, and the solution if you have one.
 2. **Dig deeper into users** to understand their motivations.
 3. **Map how users will experience your big idea.**
 
@@ -240,6 +244,8 @@ Then ask the board question again. Record their choice under **## Experience** (
 - **Ask me questions** — one at a time, wizard-style (§2c)
 - **Start from what I have** — a document, notes, a brief, research; or an existing web app, as long as it isn't too big (look at it, play back what you see, and confirm — see *Start from what they already have*)
 - **Actually, I don't have an idea yet** — the idea finder (`../skills/story-mapping-guide/references/tour.md`)
+
+**5. Ask what they're starting with.** *"Do you have a solution in mind, or a problem you'd like to solve?"* Buttons: **I have an idea for a solution** · **I have a problem to solve**. Both are fine, and the second is often better: say in a line that you can start this whole flow with just a problem. A problem gets framed first (the problem side of the canvas and a problem hypothesis), then users and today's journey, then *explore-possible-solutions*, then the solution. (The idea finder's prompts, an annoyance or a product that drives you crazy, are problems: go straight to the problem path.)
 
 Then ask whether it's **one person or a group** (§6) if that isn't clear yet, and start *frame-the-story*. Keep it light.
 
@@ -320,6 +326,8 @@ The HTML evidence board lets people work on the story map and release lanes dire
 
 Jeff's rule: people must **frame the story → understand users → build the high-level map → expand the map** before they create a release strategy. Each step depends on the ones before it.
 
+**The Big Story has two sides.** The **problem side** (the left of the canvas, plus the problem hypothesis) is enough for understanding users, today's journey, testing whether the problem is real, problem-side metrics, and exploring possible solutions. The **solution side** (a chosen solution: the right of the canvas, plus the full hypothesis) is needed before anyone can map a solution. You can't map a story you haven't imagined yet. In the table, "Problem" means the problem side and "Solution" means a framed solution.
+
 | Skill | Requires (in the map file) | Strongly advised / better with |
 |---|---|---|
 | story-mapping-guide | — (any time) | |
@@ -327,18 +335,21 @@ Jeff's rule: people must **frame the story → understand users → build the hi
 | orientation-map | — (any time) | |
 | share-to-whiteboard | any map content | |
 | frame-the-story | — | |
-| understand-users | Big Story | |
-| build-the-backbone | Big Story + Users | |
+| understand-users | Problem | |
+| explore-possible-solutions | Problem | users and today's journey: the best ideas come from their pains and workarounds |
+| build-the-backbone | Solution + Users | |
 | expand-the-map | Backbone | |
 | envision-the-experience | Backbone | an expanded map; after the release strategy, aim it at a release |
-| test-risky-assumptions | Big Story | works at a high level with just the framing or backbone; sharpest with a release strategy |
-| identify-metrics | Big Story | any time — gets sharper as the map, screens and releases take shape; strongly advised to tie to a release |
-| slice-release-strategy | Big Story + Users + Backbone + Expanded map | |
+| test-risky-assumptions | Problem | works on the problem hypothesis, the full hypothesis, the backbone, or a release |
+| identify-metrics | Problem | problem-side outcome metrics first; feature metrics once there's a solution; sharper as the map, screens and releases take shape |
+| slice-release-strategy | Solution + Users + Backbone + Expanded map | |
 | plan-development-strategy | Release strategy (one release at a time) | |
 | prototype-a-release | Expanded map | a release strategy — better aimed at a specific release |
 | send-to-delivery | Release strategy | a development strategy, to send smaller parts in build order |
 | building it with Claude (§12) | Release strategy | — no development strategy or delivery tool needed |
 | release-and-learn | a release in real use (or about to be) | identified metrics for that release |
+
+**Only a problem, and they want to map?** Say so, lightly: *"We can't map a story we haven't imagined yet. Let's find the solution first."* Then offer *explore-possible-solutions*, or, if they already have one in mind, framing the solution side.
 
 When a requirement is missing, **don't skip it and don't refuse**. Say what's missing, explain in a sentence why the step depends on it, and offer to do the missing step now. When something is only *advised*, mention it once and respect their choice. People often arrive with useful material — a backlog, a brief, research notes. Use it to do the earlier step faster (read it, play back what you find, confirm), but still do the step. A requirement counts as met when the corresponding section of the file holds confirmed content; a thin version is fine if they confirm it's good enough for now.
 
@@ -388,28 +399,31 @@ Build it from the HTML evidence board (`scripts/render_map.py <file>`): screensh
 
 People stop and come back a day later. The **progress map** at the top of every evidence board tells them where they are. Keep it current in the file's **## Progress** section and on the board.
 
-**The timeline** (left to right):
-1. **Get some context**: the standard start, Source Material, what they already have.
-2. **Frame your idea**: *frame-the-story*.
-3. **Dig deeper on users**: *understand-users*.
-4. **Map the solution**: *build-the-backbone*.
-5. **Expand the map**: *expand-the-map*.
-6. **Create your release strategy**: *slice-release-strategy*.
-7. **Development strategy & build**: *plan-development-strategy*, *send-to-delivery*, or building it with Claude (§12).
-8. **Release and learn**: *release-and-learn*. A dashed loop goes back to step 6 after every release, because what you learn should change the strategy.
+**The shape: a hub, then a line.** Understanding needs and choosing a solution isn't a sequence; people move around the canvas in whatever order their situation needs. Telling the story, slicing, building and learning is. So the progress map has two shapes (Jeff, 2026-12-03):
 
-**The any-time line**, below it, starting after framing (a dotted line drops down to it right after step 2), and finishing before the build:
-- **Map your users' journey today**: *map-todays-journey*.
-- **Envision your solution**: *envision-the-experience* (and *prototype-a-release*).
-- **Identify metrics**: *identify-metrics*.
-- **Test confidence & find your next best test**: *test-risky-assumptions*. It sits left of step 7: test before you build.
+**The hub** ("Understand needs"):
+- **Get some context** (green, the start): the standard start, Source Material, what they already have.
+- **Frame your idea**: one large dot split in two. The **red half is Frame the problem** (the problem side of the canvas and the problem hypothesis), the **blue half is Frame the solution** (the solution side and the full hypothesis). Each half fills on its own. *frame-the-story*.
+- **Above it, Explore possible solutions** (blue): a dashed circle leaves the red half, goes up through it, and comes back into the blue half: the bridge from problem to solution. *explore-possible-solutions*.
+- **Below it, an equilateral triangle** (red): framing → **Dig deeper on users** (solid line: everyone does it; *understand-users*) → **Map your users' journey today** (dotted: optional, it's "Solutions today" in depth; *map-todays-journey*) → dotted back up to framing.
+
+**The line** ("Choose solution · tell the story · slice · build · learn", blue), starting from the solution half once there's a framed solution and users:
+1. **Map the solution**: *build-the-backbone*.
+2. **Expand the map**: *expand-the-map*.
+3. **Create your release strategy**: *slice-release-strategy*.
+4. **Development strategy & build**: *plan-development-strategy*, *send-to-delivery*, or building it with Claude (§12).
+5. **Release and learn**: *release-and-learn*. A dashed loop goes back to the release strategy after every release, because what you learn should change the strategy.
+
+**Below the line,** on the triangle's baseline: **Envision the solution** (blue, a dotted drop from Map the solution; *envision-the-experience*, *prototype-a-release*), then **Identify metrics** and **Test confidence & find your next best test** in a grey "Any time, as often as you like" band. Those two are split red and blue like the framing dot, because they work on both sides: metrics can start before there's a solution and measure what changes after release; tests check the problem and the solution.
+
+**Everything on the main line is the same distance apart,** including Get some context and the framing dot, so space never suggests time that isn't there (Tufte). Someone who came with a solution walks the same picture: both framing halves fill on day one, and Explore possible solutions becomes the "want to consider alternatives?" check after users.
 
 **Each dot** is one of:
 - **Not started** (clear): nothing recorded.
 - **Started** (light): begun, with more to do: they **satisficed** (§2f), discussions are waiting, parts were skipped, suggestions aren't kept yet, or tests are still pending. In **## Progress** write `started` (or `satisficed`).
 - **Mostly done** (dark): the step's main output is confirmed and nothing important is waiting on it. A step they satisficed is never dark.
 
-A short note under each dot says what's open ("satisficed: 3 discussions waiting", "R2 cost not discussed", "4 of 10 built"). A **◀ now** marker sits beside the step they're in. The key (not started · started · mostly done) sits at the lower left.
+A short note under each dot says what's open ("satisficed: 3 discussions waiting", "R2 cost not discussed", "4 of 10 built"). A **now** marker sits beside the step they're in. **Color says which side** (red problem, blue solution, green the start, split both); **fill says how far** (empty, light, full). The key sits under the map.
 
 **When to update it:** at the end of every skill (§11), when they save their place, and whenever a ripple effect (§2e) reopens an earlier step (a dark dot goes back to light). **When they come back** (the standard start, §0), show the progress map first and say in a sentence where they are and what's next.
 

@@ -13,7 +13,9 @@ updated: 2026-11-17
 | Step | Status | Note |
 |---|---|---|
 | Get some context | done | idea notes shared |
-| Frame your idea | done | budget talk skipped |
+| Frame the problem | done | |
+| Frame the solution | done | budget talk skipped |
+| Explore possible solutions | done | kept the original idea |
 | Dig deeper on users | open | Triage Assistant: decide later |
 | Map the solution | done | |
 | Expand the map | done | |
@@ -49,6 +51,13 @@ We believe
 If we build [phone booking with next-available slots]
 They will [book online in under 2 minutes, relieved it was quick and confident it's right]
 Resulting in [fewer front-desk calls and fewer visits lost to urgent care]
+
+### Solutions We've Considered
+| Solution | Description | From | Size | Status | Who |
+|---|---|---|---|---|---|
+| Book online | Phone booking with next-available slots | on hold | Medium | chosen | you |
+| Call-back with a slot | Leave your number; we call back with today's best open slot | on hold, re-dialing | Medium | parked | you |
+| Sick-visit block | Hold back an hour each day for same-day sick visits | no slots | Small | parked | Claude |
 
 ## Users
 

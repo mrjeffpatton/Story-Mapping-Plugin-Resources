@@ -92,6 +92,7 @@ Discussions waiting: 3 (1 skipped) · Assumptions: 5 (4 untested)
 
 Then recommend the next skill on the path and say why in a sentence. Mention the any-time options when they fit:
 - **map-todays-journey** — understand how users cope today, before designing the solution. Especially useful before the backbone.
+- **explore-possible-solutions** — one problem, many solutions: the bridge from the problem to the solution. Next for anyone who started with a problem; a kind "want to consider alternatives?" for anyone who came with a solution.
 - **orientation-map** — a high-level view of a whole existing product, to explain it or see where a new feature fits.
 
 List the discussions still waiting (skipped ones marked), and remind them they can say "let's have D# now" any time.
@@ -106,7 +107,7 @@ If they've kept a lot of Claude's suggestions, add one line to the checklist: `C
 
 ## The path
 
-1. frame-the-story → 2. understand-users → 3. build-the-backbone → 4. expand-the-map → 5. slice-release-strategy → then either 6. plan-development-strategy (per release) → 7. send-to-delivery, when a team builds it, or build it with Claude one slice at a time (core principles §12) → 8. release-and-learn.
+1. frame-the-story (the problem, and the solution if they have one) → 2. understand-users (→ map-todays-journey, optional) → explore-possible-solutions and frame the solution, if they started with a problem → 3. build-the-backbone → 4. expand-the-map → 5. slice-release-strategy → then either 6. plan-development-strategy (per release) → 7. send-to-delivery, when a team builds it, or build it with Claude one slice at a time (core principles §12) → 8. release-and-learn.
 This is the progress map (core principles §11c): show it, with their dots filled in, whenever you explain the path.
 Along the way: test-risky-assumptions and identify-metrics (from the framing on, sharper with a release); prototype-a-release (needs an expanded map; best for a release).
 Once there's a backbone: envision-the-experience (aimed at a release once there is one).

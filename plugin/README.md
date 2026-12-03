@@ -37,28 +37,29 @@ Everything lives in one Markdown file on your computer, for example `my-idea.sto
 
 ## The path
 
-Some steps depend on others. You must frame the story, then understand users, then build the high-level map, then expand it before creating a release strategy.
+Some steps depend on others. You must frame the story, then understand users, then build the high-level map, then expand it before creating a release strategy. You can start with just a problem: frame the problem side, understand users and how they cope today, then explore possible solutions and frame the one you choose.
 
 | # | Skill | What it helps you do | Needs | Better with |
 |---|---|---|---|---|
 | — | **story-mapping-guide** | Learn what story mapping is and why we map; see where you are and what's next | — | |
-| 1 | **frame-the-story** | Frame the big story with an opportunity/epic canvas and a hypothesis statement | — | |
-| 2 | **understand-users** | User types, profiles, and proto-personas as cards, with pictures, and original droids for systems and agents | frame | |
-| 3 | **build-the-backbone** | Agree where the story begins and ends; tell it as activities and steps | frame, users | |
+| 1 | **frame-the-story** | Frame the big story with an opportunity/epic canvas and a hypothesis, or start with just the problem side and a problem hypothesis | — | |
+| 2 | **understand-users** | User types, profiles, and proto-personas as cards, with pictures, and original droids for systems and agents | problem | |
+| ⇄ | **explore-possible-solutions** | One problem, many solutions: ideation, brainstorming and quick sketches, then choose one to go forward with | problem | users, today's journey |
+| 3 | **build-the-backbone** | Agree where the story begins and ends; tell it as activities and steps | a framed solution, users | |
 | 4 | **expand-the-map** | Details, good-better-best options, and what goes wrong, without map shock | backbone | |
 | ★ | **envision-the-experience** | *Make it real:* a narrative, a design comic, and UI screens, in rising fidelity; aimed at a release once there is one | backbone | expanded map |
 | 5 | **slice-release-strategy** | The smallest successful releases, each with output → target outcome → metrics → impact | frame, users, backbone, expanded map | |
 | 6 | **plan-development-strategy** | For one release: walking skeleton, risks and dependencies first, opening/mid/end game | release strategy | |
 | 7 | **send-to-delivery** | Send a release, or its development strategy, to Jira, another tool, a spreadsheet, or a handoff file for an AI agent | release strategy | development strategy |
 | 8 | **release-and-learn** | Release to real users doing real work, learn from it, and loop back to the release strategy | a release | identified metrics |
-| ◆ | **test-risky-assumptions** | Expose the riskiest assumptions and find the next best test | frame | release strategy |
-| ◆ | **identify-metrics** | Decide what to measure: metric → direction → (maybe) target, the one metric that matters, proxies, and instrumented, observed or spot-checked capture | frame | release strategy |
+| ◆ | **test-risky-assumptions** | Expose the riskiest assumptions and find the next best test, on the problem or the solution | problem | release strategy |
+| ◆ | **identify-metrics** | Decide what to measure: metric → direction → (maybe) target, the one metric that matters, proxies, and instrumented, observed or spot-checked capture; outcome metrics can start before there's a solution | problem | release strategy |
 | ◆ | **prototype-a-release** | A clickable prototype | expanded map | release strategy |
 | ○ | **map-todays-journey** | Map how users cope today (a journey map) to understand them before designing | — | |
 | ○ | **orientation-map** | A high-level map of a whole product, to explain it and see where new features fit | — | |
 | ○ | **share-to-whiteboard** | Put the map on Miro, FigJam, or Mural, or generate the HTML view | any map | |
 
-★ make it real · ◆ along the way · ○ any time
+★ make it real · ⇄ the bridge from problem to solution · ◆ along the way · ○ any time
 
 Building it with Claude? Skip steps 6 and 7: Claude builds one slice at a time, straight from the map (see core principles §12).
 
@@ -80,7 +81,7 @@ Jeff Patton's *User Story Mapping* takes precedence over everything else. The pl
 
 ```
 .claude-plugin/plugin.json
-skills/<16 skills>/SKILL.md (+ references/)
+skills/<17 skills>/SKILL.md (+ references/)
 shared/core-principles.md         — rules every skill follows
 shared/visuals.md                 — the evidence board: how every visual is made, and the house style
 shared/explanations.md            — what each step makes and why (candidates for Jeff's review)
@@ -92,10 +93,20 @@ shared/templates/storymap-template.md
 shared/examples/clinic-booking.storymap.md   — the sample the tour uses
 shared/examples/clinic-booking.comic.html    — its design comic's panels, shown on the web page
 skills/story-mapping-guide/references/tour.md — the opening, the tour, the idea finder, starting in the middle
+skills/explore-possible-solutions/references/ideation.md — brainstorming, sketching, Crazy 8s, design studio, compare and contrast
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.12.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.13.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.13.0
+*Start with just a problem. Solutions can wait.*
+- **Two ways to frame.** "Do you have a solution in mind, or a problem you'd like to solve?" Problem first fills only the problem side of the canvas and writes a **problem hypothesis**: We believe [these people] [have this problem], and if we solve it, it will result in [this business impact]. When you choose a solution, it grows into the full hypothesis.
+- **A new skill, explore-possible-solutions.** One problem, many solutions: your first idea is never your best. Brainstorming, quick sketches, Crazy 8s, then compare and choose. Each idea is a small card under **Solutions we've considered**, with a Small / Medium / Large size. Only the one you go forward with gets the full solution canvas. A second solution gets its own map file and board, primed with everything about the problem.
+- **Kindly questioning the assignment.** Came with a solution? After you've dug into users and today's journey, Claude offers once to look at alternatives. If your idea still wins, you'll know why.
+- **Prerequisites split in two.** Users, today's journey, testing the problem and outcome metrics need only the problem. Mapping needs a chosen solution. ("We can't map a story we haven't imagined yet.")
+- **A new progress map: a hub, then a line.** A split framing dot (problem, solution), Explore possible solutions above it, users and today's journey below it as a triangle, then evenly spaced steps from Map the solution to Release and learn. Red for the problem side, blue for the solution side.
+- **Too many problems?** You're gonna need a bigger plugin. Claude helps you pick the one that's biting hardest.
 
 ### What's new in 0.12.0
 *People were bouncing because they didn't have an idea yet. Now they don't need one to get started.*
