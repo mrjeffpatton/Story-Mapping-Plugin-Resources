@@ -8,7 +8,7 @@ Every skill reads and writes one Markdown file: the **story map file**. It's the
 - At the start of any skill, find the file:
   1. If they name or attach a file, use it.
   2. Otherwise, look in the connected folder(s) for `*.storymap.md`. If there's exactly one, confirm it's the right one. If several, ask which.
-  3. If none exists, the skill creating the first content (usually *frame-the-story*, *map-todays-journey*, or *orientation-map*) creates it from `shared/templates/storymap-template.md`, after asking what to call it and where to keep it.
+  3. If none exists, the skill creating the first content (usually *frame-the-story*, *map-todays-journey*, or *orientation-map*) creates it from `shared/templates/storymap-template.md`, after titling the evidence board (suggest a title; never "what should we call this story map?") and asking where to keep it.
 - If you can't reach their computer (no connected folder), work in the workspace and send them the file at the end of each skill, telling them to keep it and bring it back next time.
 - **Always re-read the file before writing.** They may have edited it by hand. Respect their edits; never overwrite them. If something they wrote breaks the format, ask before "fixing" it.
 - Make targeted edits to the section you're working on. Don't rewrite the whole file.
@@ -120,6 +120,28 @@ We believe
 and if we solve it, it will result in [fewer visits lost to urgent care and fewer front-desk calls]
 ```
 
+### More than one hypothesis
+
+When two kinds of user have very different needs, split the hypothesis: one `###` each, with who it's for in the heading. The board shows them side by side under **HYPOTHESES**, each drawn the same way, with its name above it.
+
+```markdown
+### Hypothesis — Self-improvers
+We believe
+[product people learning what good looks like] have [no easy way to see where they stand]
+If we build [a free, anonymous self-assessment]
+They will [take it, try one or two recommendations, and come back]
+Resulting in [a growing audience and evidence of value]
+
+### Hypothesis — Coaches
+We believe
+[coaches and product leaders responsible for a group] have [no easy way to see where each person stands]
+If we build [an organization version with invites and group averages]
+They will [run a round, coach where the gaps are, and run another]
+Resulting in [paying organizations]
+```
+
+"Coaches' Hypothesis" works too. Bullets in front of the lines are fine. Keep the square brackets in the file: the board takes them off.
+
 When they choose a solution, fill in the solution side of the canvas and **replace** the problem hypothesis with the full five-line `### Hypothesis`: the same people, problem and impact, with the solution and outcome lines added in the middle.
 
 ### Solutions We've Considered
@@ -146,7 +168,7 @@ The hypothesis is always these five lines, with the filled-in parts in square br
 
 ## Users
 
-One `###` per user type. The **Card** field decides how it's drawn. A type, its profile and its persona are the same user in rising detail, so each user type has **one** card: a profile replaces its type card, and a persona replaces its profile (and can step back down to a profile). Never keep a profile and a persona of the same type.
+One `###` per user type, **most important first**: the order here is the order on every board. Claude's first guess puts proto-personas, then profiles, then types (within each, the ones that most need to succeed; systems and agents after people). When people reorder them (on the web page, or by telling Claude), rewrite the sections in their order. The **Card** field decides how it's drawn. A type, its profile and its persona are the same user in rising detail, so each user type has **one** card: a profile replaces its type card, and a persona replaces its profile (and can step back down to a profile). Never keep a profile and a persona of the same type.
 
 ```markdown
 ### Front Desk Staff
@@ -226,6 +248,9 @@ Tags on detail lines:
 | `[built 2026-11-26 12:10]` | built and working, with the date and time. Shown as "✓ Built Nov 26 · 12:10" at the bottom of the card |
 | `[added]` or `[added 2026-11-27]` | added after a build, from what people asked for once they used it |
 | `[S4]` | came from Claude's suggestion S4 (see **Claude's Suggestions**). Never shown on the board |
+| `[for: Invited Participant]` | who the card is for (or most relevant to), by the user's name in **## Users**; several: `[for: Coach, Product Leader]`. Drawn as a small name label with the user's figure. No `for` tag means everyone. A tag never changes the card's words |
+
+The order of the detail lines under a step is the order on the board, top to bottom. When people drag a card up or down a column on the web page, rewrite the lines in their order.
 
 In **Today's Journey**, detail lines start with `pain:`, `joy:`, `question:`, `context:`, `workaround:`, or `idea:` instead of release tags. An orientation map (`type: orientation`) uses `## Story Map` at `Goal level: summary`.
 

@@ -27,7 +27,7 @@ One or two sentences: you'll look honestly at what their idea is betting on, dec
 
 ## 1. The five questions
 
-**Start from the Confidence Log** in the map file. Read back how confidence has moved along the way: "After framing you were at 4 and would bet lunch; after expanding the map the team split 2–4. What changed?" Drops, low points, and wide spreads point at the riskiest assumptions.
+**Start from the Confidence Log** in the map file. Read back how confidence has moved along the way: "After framing you were at 4 and would bet lunch; after expanding the map the team split 2–4. What changed?" Drops, low points, and wide spreads point at the riskiest assumptions. Start with the concerns people named when they answered 3 or below (core principles §5b): they were recorded as risks and promised a return visit, so pick them up first, in their words.
 
 Re-read the hypothesis with them, and the release's target outcome if you're working on a release. Then ask Jeff's five questions **wizard-style, one at a time** (core principles §2c): *"I have 5 questions for you. Here's the first."* Each gets a **1–5 confidence rating**, with buttons **5 — completely** · **4** · **3** · **1–2 — not very**:
 

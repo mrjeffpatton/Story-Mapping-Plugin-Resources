@@ -25,7 +25,7 @@ In one or two sentences, say that you'll decide together what to measure, so the
 - a release: default R1 if releases exist.
 
 **Open the measures board** on the evidence board (`--only measures`, or the Metrics area on their Whiteboard). It has one column per activity, with any measures already agreed under it.
-- Suggest metrics from the frame's User Metrics and the release's target outcome. You should suggest; that's part of the job. Add them with a dashed outline and offer them the usual way (core principles §1).
+- Suggest metrics from the frame's User Metrics and the release's target outcome. You should suggest; that's part of the job. **Put them on the board in the same turn you suggest them** (the measures board and, if it's empty, the canvas's User Metrics box), with a dashed outline, so the board opens at them with the new ones glowing (core principles §2b). Then offer them the usual way (core principles §1). Never wait to be asked to update the board.
 - Empty columns show where nothing is measured yet, which is often the point worth discussing.
 
 ## 1. Start from the behavior change

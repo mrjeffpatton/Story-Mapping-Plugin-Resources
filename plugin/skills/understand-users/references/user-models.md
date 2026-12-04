@@ -6,7 +6,7 @@ Source: Jeff's workshop handouts and *User Story Mapping* chapters 13–14.
 
 1. **Types.** Segment the audience into types. For business software, types often follow job roles; for consumer software, the primary activities and goals people engage in.
 2. **Profiles.** Add what you understand today about each type.
-3. **Personas.** Create an example user (or customer, or "organizational persona" for a company) by choosing representative data from the profile.
+3. **Personas.** Create an example user (or customer, or "organizational persona" for a company) by choosing representative data from the profile. A profile is a pool of people; the persona is one good example from that pool. When asking the questions that build it, say that's why you're asking: to make this person more real and to pick the best example from the pool.
 
 **Each step replaces the one before it.** A profile is a type with more detail, and a persona is a profile with more detail: the same user, at higher fidelity. So a profile *replaces* its type card, and a persona *replaces* its profile. You can also step back down, from a persona to a profile. Each kind of user has one card on the board: never a profile and a persona of the same type side by side.
 

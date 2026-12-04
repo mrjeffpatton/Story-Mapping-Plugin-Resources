@@ -29,11 +29,13 @@ Separate types by **differences that make a difference** in how or why they'd us
 
 Each type gets a **type card**: a short bold title and a short description, kept small, with its picture inside the card (a stick figure in Jeff's pen style for a person, a droid for a system or agent). Show them as a small row of cards, each with the label **User type** above it.
 
+**Then offer to go deeper.** Once the types are confirmed (go through them as usual), don't stop there: ask which ones matter most and offer to take them further. Suggest which types are worth it: the ones that most need to succeed, or whose differences most change what gets built. Not every type needs it. Buttons: **Profile the key types** · **Make a proto-persona** · **Good enough for now**. The first time, say the difference in a line ("A profile is a type with more detail; a proto-persona is one example person from that profile"), or offer **Explain it first**.
+
 ## 2. Profile the types that matter
 
 **A profile replaces its type card.** It's the same user, in more detail. Say so plainly the first time: "A profile is a type with more detail, so it takes the type card's place. If we make a persona later, it takes the profile's place."
 
-For each important type, ask one question at a time (core principles §2c), filling the profile card's three sections:
+**Draft the profile for them.** Fill it in from what they've told you, their documents (Source Material) and a little research (core principles §1): who these people tend to be, what they do, what drives them. Put it on the board as a suggestion (dashed outline) in the same turn, say where each part came from ("from your brief", "from a quick look at…", "my guess"), then ask them to keep, change or throw it away. Then ask one question at a time (core principles §2c) about what's missing, filling the profile card's three sections:
 - **About** — relevant general information: background, expertise, technology skills.
 - **Behavior** — what they do routinely where this solution matters; how often; with whom; where; other tools; workarounds.
 - **Motivations** — pains to avoid, obstacles in the way, rewards and joys.
@@ -52,9 +54,11 @@ Offer a persona for the primary type: an example person built from the profile g
 
 **When users share an activity on the map,** they're the test of "differences that make a difference": if two kinds of user do the same things for the same reasons and need nothing different, they probably aren't different users. Ask before keeping both.
 
-If yes: let them pick the name and the representative details (offer labeled examples if they're stuck — have fun with names). Then ask which beliefs in it are riskiest and what could check them.
+If yes: draft it the same way as a profile (their material, a bit of research, shown as a suggestion), then ask questions that make this person more real: their name, age and situation, a typical day, what they'd do in the moment they need the solution. **Before the first question, say why you're asking:** *"I'm going to ask a few questions to make this person more real, and to help us pick the best example out of the larger pool of people in the profile."* A profile describes a pool of people; a proto-persona is one good example chosen from that pool. Let them pick the name and the representative details (offer labeled examples if they're stuck — have fun with names). Then ask which beliefs in it are riskiest and what could check them.
 
 ## 4. Pictures
+
+**Say it once, when cards with pictures first appear:** you drew the figures in the plugin's house style; they can add their own pictures if they'd like; and you can change the drawings for them, e.g. *"The guy on the phone should actually be at a laptop computer."* Make the change through the card's `Figure:` line so it sticks every time the board is redrawn.
 
 Cards have pictures:
 - **User types** get a stick figure and **user profiles** a head-and-shoulders figure, both in Jeff's own pen style (`../../shared/pen-style.md`). **Proto-personas** get a manga picture in the house art style (`../../shared/art-style.md`).
@@ -64,6 +68,8 @@ Cards have pictures:
 - **Systems and AI agents** get a robot from the plugin's own cast of original droids (see the reference) — pick the one whose personality fits the system's job and say why in a playful line. Don't draw droids or characters from films or other franchises.
 
 ## Show and confirm
+
+**Most important first.** Put the users in order of your best guess at importance: proto-personas, then profiles, then types (people you've taken deeper are usually the important ones); within each, the ones that most need to succeed; systems and agents after people. Say so once: *"I've put them in order of how important I think they are. Reorder them however you like: tell me, or drag them on the board."* Once they've reordered, keep their order.
 
 **Confirm by looking.** Put each user card on the evidence board, below the epic canvas, which stays where it is. Use the real card in Jeff's style (type, profile, or persona; see `../../shared/visuals.md`). Every card has a small label above it saying what kind it is (User type, User profile, Proto-persona), so people can tell them apart at a glance. Your suggestions they haven't kept yet have a dashed outline. Never use tags, and never the word "draft".
 
@@ -75,7 +81,7 @@ If the board is a Claude Whiteboard or Design canvas, add: "You can change anyth
 
 ## Record
 
-Write each user they've kept to **## Users** using the card formats in the file-format guide (`Card: type | profile | persona`, `Kind: person | system | agent`, `Picture`, `Droid`, About, Behavior, Motivations). Add facts/assumptions, decisions, discussions, and a Change Log line.
+Write each user they've kept to **## Users**, in the board's order (most important first), using the card formats in the file-format guide (`Card: type | profile | persona`, `Kind: person | system | agent`, `Picture`, `Droid`, About, Behavior, Motivations). Add facts/assumptions, decisions, discussions, and a Change Log line.
 
 ## End
 

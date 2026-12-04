@@ -132,6 +132,7 @@ def parse_table(body):
 
 
 STATUS_TAG_RE = re.compile(r"^(built|added|S\d+)\b\s*(.*)$", re.I)
+FOR_TAG_RE = re.compile(r"^for\s*:\s*(.+)$", re.I)
 
 
 def parse_card(text):
@@ -144,8 +145,12 @@ def parse_card(text):
         kind, clean = m.group(1).lower(), m.group(2).strip()
     built = added = None
     suggestion = ""
-    shown = []
+    shown, for_users = [], []
     for t in tags:
+        fm = FOR_TAG_RE.match(t)
+        if fm:   # [for: Invited Participant] or [for: Coach, Product Leader]: who the card is for, drawn as a name label
+            for_users += [x.strip() for x in re.split(r"\s*(?:,|&|\+)\s*", fm.group(1)) if x.strip()]
+            continue
         sm = STATUS_TAG_RE.match(t)
         if not sm:
             shown.append(t)
@@ -160,7 +165,7 @@ def parse_card(text):
     releases = [t.upper() for t in shown if RELEASE_RE.match(t)]
     level = next((t.lower() for t in shown if t.lower() in ("good", "better", "best", "recover")), "")
     return {"text": clean, "tags": shown, "releases": releases, "kind": kind, "level": level,
-            "built": built, "added": added, "suggestion": suggestion}
+            "built": built, "added": added, "suggestion": suggestion, "for": for_users}
 
 
 def parse_map(body):
@@ -229,6 +234,14 @@ def parse_hypothesis(body):
         return {"kind": "problem", "parts": {"user": brackets[0], "problem": brackets[1], "impact": brackets[2]},
                 "verb": _hyp_verb(text), "text": text}
     return {"parts": None, "text": text}
+
+
+def hyp_label(title):
+    """Who a hypothesis is for, from its heading: "Coaches' Hypothesis" -> "Coaches"; "Hypothesis — Self-improvers"
+    -> "Self-improvers"; plain "Hypothesis" -> ""."""
+    t = re.sub(r"\b(problem\s+)?hypothes[ie]s\b", "", title or "", flags=re.I)
+    t = re.sub(r"\b(for|the)\s*$", "", t.strip(" —–-:·()").strip(), flags=re.I).strip(" —–-:·()")
+    return re.sub(r"[’']s?$", "", t).strip()
 
 
 SOLUTION_SIDE = ("solution", "budget", "value", "adoption", "metrics")
@@ -384,12 +397,17 @@ def parse_file(path):
     s = doc["raw"]
     p = {}
     p["canvas"], p["hypothesis"], p["big_other"], p["solutions"] = None, None, [], []
+    p["hypotheses"] = []
     for title, body in split_sections(s.get("Big Story", ""), 3):
         key = (title or "").lower()
         if "canvas" in key:
             p["canvas"] = parse_canvas(body)
-        elif key.startswith("hypothesis") or key.startswith("problem hypothesis"):
-            p["hypothesis"] = parse_hypothesis(body)
+        elif "hypothes" in key:
+            # one or more: "Hypothesis", "Hypothesis — Coaches", "Coaches' Hypothesis", "Problem hypothesis"
+            h = dict(parse_hypothesis(body), label=hyp_label(title))
+            p["hypotheses"].append(h)
+            if p["hypothesis"] is None:
+                p["hypothesis"] = h
         elif "solutions we" in key or key.startswith("solutions considered") or key.startswith("possible solutions"):
             p["solutions"] = parse_solutions(body)
         elif body.strip():
@@ -443,10 +461,23 @@ def merge_draft(doc, draft):
             elif v and _differs(p["canvas"]["boxes"].get(k, ""), v):
                 # a suggested rewrite of kept content: shown beside the kept text, never in place of it
                 p["canvas"]["rewrites"][k] = v
-    if d.get("hypothesis") and not (p.get("hypothesis") and p["hypothesis"].get("text")):
-        p["hypothesis"] = dict(d["hypothesis"], draft=True)
-    elif d.get("hypothesis") and d["hypothesis"].get("text") and _differs(p["hypothesis"]["text"], d["hypothesis"]["text"]):
-        p["hypothesis"] = dict(p["hypothesis"], rewrite=d["hypothesis"])
+    # hypotheses: matched by their label (who they're for); a new one is a suggestion, a changed one a suggested rewrite
+    ph = p.setdefault("hypotheses", [])
+    for dh in d.get("hypotheses") or ([d["hypothesis"]] if d.get("hypothesis") else []):
+        if not dh.get("text"):
+            continue
+        i = next((i for i, h in enumerate(ph) if h.get("label", "").lower() == dh.get("label", "").lower()), None)
+        if i is None and not dh.get("label") and len(ph) == 1:
+            i = 0
+        if i is None or not ph[i].get("text"):
+            if i is None:
+                ph.append(dict(dh, draft=True))
+            else:
+                ph[i] = dict(dh, draft=True)
+        elif _differs(ph[i]["text"], dh["text"]):
+            ph[i] = dict(ph[i], rewrite=dh)
+    if ph:
+        p["hypothesis"] = ph[0]
     names = {u["title"].lower() for u in p["users"]}
     for u in d["users"]:
         if u["title"].lower() not in names:
@@ -881,6 +912,17 @@ def render_canvas(canvas):
     return f'<div class="canvas">{"".join(cells)}</div>{extra}'
 
 
+def short_users(h):
+    """A short name for who a hypothesis is for, when its heading doesn't say: the first few words of its people."""
+    u = ((h.get("parts") or {}).get("user") or "").split()
+    return " ".join(u[:4]) + ("…" if len(u) > 4 else "")
+
+
+def clean_end(t):
+    """No stray trailing colon (or comma) left over from the template."""
+    return re.sub(r"[\s:;,]+$", "", t or "")
+
+
 def render_hypothesis(h):
     if not h:
         return ""
@@ -899,7 +941,7 @@ def render_hypothesis(h):
         return ('<div class="hyp"><div class="hypwe">We believe</div><div class="hyprows">'
                 + "".join(f'<div class="hyplab">{lab}</div><div class="hyppart hl-{c}">{txt}</div>' for lab, c, txt in rows)
                 + '</div></div>')
-    rows = [("People &amp; needs", "r", f'{E(p["user"])} {E(h["verb"])} {E(p["problem"])}:'),
+    rows = [("People &amp; needs", "r", f'{E(p["user"])} {E(h["verb"])} {E(clean_end(p["problem"]))}'),
             ("Solution", "b", f'If we build {E(p["solution"])}'),
             ("Outcome", "g", f'They will {E(p["outcome"])}'),
             ("Impact", "g", f'Resulting in {E(p["impact"])}')]
@@ -962,7 +1004,7 @@ def render_user_card(u, base_dir):
                 f'<span class="urole">{E(kind_label)}</span></div>'
                 f'<div class="utype-body">{f"<div class=upic>{pic}</div>" if pic else ""}'
                 f'<p>{inline_md(u["description"])}</p></div></div>')
-        return f'<div class="uwrap">{label}{body}</div>'
+        return f'<div class="uwrap" data-user="{E(u["title"])}">{label}{body}</div>'
     if u["card"] == "persona":
         name, utype = (u["name"] or u["title"]), (u["type"] if u["name"] else kind_label)
     else:
@@ -976,14 +1018,14 @@ def render_user_card(u, base_dir):
 
     about = u["about"]
     if u["why"] and u["card"] in ("profile", "persona"):
-        about = (about + " · " if about else "") + "*different because:* " + u["why"]
+        about = (about + "\n" if about else "") + "*different because:* " + u["why"]   # its own line, never " · "
     others = "".join(f"<li>{('<strong>' + E(l) + ':</strong> ') if l else ''}{inline_md(v)}</li>" for l, v in u["other"])
     legacy = f'<p class="upersona">{inline_md(u["legacy_persona"])}</p>' if u["legacy_persona"] else ""
     body = (f'<div class="ucard uprofile{dc}"><div class="uhead">{head}</div><div class="ugrid">'
             f'<div class="uq upic">{picture_html(u, base_dir, 130)}</div>'
             f'{quad("About", about)}{quad("Behavior", u["behavior"])}{quad("Motivations", u["motivations"])}'
             f'</div>{legacy}{("<ul class=uother>" + others + "</ul>") if others else ""}</div>')
-    return f'<div class="uwrap">{label}{body}</div>'
+    return f'<div class="uwrap" data-user="{E(u["title"])}">{label}{body}</div>'
 
 
 def find_user(who, users):
@@ -1002,6 +1044,22 @@ def find_user(who, users):
 def split_who(who):
     """An activity can be done by several kinds of user: "Dana, Grandparent Helper" (also & or +)."""
     return [n.strip() for n in re.split(r"\s*(?:,|&|\+)\s*", who or "") if n.strip()]
+
+
+GENERIC_FIGURE = ('<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="3.2" r="2.2" fill="none" '
+                  'stroke="#333" stroke-width="1.3"/><path d="M7 5.6v4.2M3.6 7.4h6.8M7 9.8l-2.6 3.4M7 9.8l2.6 3.4" fill="none" '
+                  'stroke="#333" stroke-width="1.3" stroke-linecap="round"/></svg>')
+
+
+def user_tags(names, users, base_dir):
+    """Who a card is for: small outlined name labels with the user's figure. Tags never change the card's words.
+    No tag means everyone. Neutral on purpose: color already means card kind on the map."""
+    out = []
+    for n in names or []:
+        u = find_user(n, users)
+        fig = picture_html(u, base_dir, 16) if u else GENERIC_FIGURE
+        out.append(f'<span class="utag" title="For {E(n)}">{fig}<span>{E(n)}</span></span>')
+    return "".join(out)
 
 
 def who_card(who, users, base_dir):
@@ -1186,7 +1244,8 @@ def render_map_grid(m, releases, users, measures, base_dir, journey=False):
             label = PALETTE[k][2] if k != "detail" else ""
             nb = " notyet" if building and not c.get("built") else ""
             # the verb phrase first; the kind (Good, Better…) goes small at the bottom with tags and status
-            foot = (f"<span class=ctype>{E(label)}</span>" if label else "") + badges(tags) + card_status(c, building)
+            foot = (user_tags(c.get("for"), users, base_dir) + (f"<span class=ctype>{E(label)}</span>" if label else "")
+                    + badges(tags) + card_status(c, building))
             inner.append(f'<div class="card detail k-{k}{nb}{draft_cls(c)}" data-card="{E(c["text"])}">'
                          f'<div class="ctext">{inline_md(c["text"])}</div>'
                          f'{("<div class=cfoot>" + foot + "</div>") if foot else ""}</div>')
@@ -1312,6 +1371,8 @@ h3{font-size:1rem;margin:.6rem 0 .5rem}
 .framerow{display:flex;gap:1.4rem;align-items:flex-start;flex-wrap:wrap}
 .fcanvas{flex:1 1 760px;min-width:0;max-width:1150px}.fhyp{flex:0 1 400px;min-width:300px}
 .fhyp .hyp{font-size:1.05rem;line-height:1.85}
+.fhyps{flex:1 1 820px}.hypset{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}.hypone{flex:1 1 380px;min-width:300px;max-width:520px}
+.hypfor{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5c564b;margin:0 0 .3rem}
 .canvas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(130px,auto) minmax(130px,auto) minmax(120px,auto);
 grid-template-areas:"users problems solution value metrics" "users today solution adoption metrics" "challenges challenges budget impact impact";
 border:4px solid #3b3b3b;background:#3b3b3b;gap:3px;max-width:1150px}
@@ -1369,7 +1430,10 @@ display:flex;flex-direction:column;justify-content:flex-start}
 .k-context,.k-workaround,.k-idea{--bg:#f1f0ec;--edge:#8a877f}
 .k-good .ctype{color:#8a6d00}
 .card.notyet{opacity:.78;border-style:dashed;border-left-style:solid}
-.cstat{font-size:.66rem;font-weight:700;white-space:nowrap}.st-built{color:#2e7d32}.st-notyet{color:#6b6f76;font-weight:600}.st-added{color:#00897b}
+.cstat{font-size:.66rem;font-weight:700;white-space:nowrap}
+.utag{display:inline-flex;align-items:center;gap:3px;border:1px solid #9a968d;border-radius:9px;background:#fff;color:#2c2c2a;
+font-size:.64rem;font-weight:600;line-height:1.1;padding:1px 6px 1px 3px;max-width:100%}.utag svg,.utag img{width:14px!important;height:14px!important;flex:0 0 14px}
+.utag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st-built{color:#2e7d32}.st-notyet{color:#6b6f76;font-weight:600}.st-added{color:#00897b}
 .badges{margin-top:auto;padding-top:.3rem}
 /* the color key */
 .ckey{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;font-size:.75rem;margin:.4rem 0 .6rem;color:#3a3d42}
@@ -1776,42 +1840,53 @@ def whiteboard_elements(doc):
         eid = shape(x, y, CW * cw, h, texts[key], zone_fill[zone], "rect", "small", isd, "left")
         els[eid]["stroke"] = DRAFT_STROKE if isd else zone_edge[zone]
 
-    # hypothesis: five lines, colored like the canvas, to the right of the canvas
+    # hypothesis: five lines, colored like the canvas, to the right of the canvas.
+    # Several (one per kind of user with very different needs): side by side, each drawn the same way, named above.
     HX, HW = X0 + canvas_w + 64, 440
-    h = p["hypothesis"]
-    hd = bool(h and h.get("draft"))
-    if h and h.get("parts"):
-        pr = h["parts"]
-        # the same tints and edge colours as the canvas's color key (Problem, Solution, Value)
-        if h.get("kind") == "problem":
-            lines = [("People & problem", f"{pr['user']} {h['verb']} {pr['problem']}.", ("#fde3e3", "#d64545")),
-                     ("Impact", f"And if we solve it, it will result in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
+    hyps = [x for x in (p.get("hypotheses") or ([p["hypothesis"]] if p["hypothesis"] else [])) if x.get("text")] or [p["hypothesis"]]
+    multi = len(hyps) > 1
+    hyp_bottom = Y0
+    for hi, h in enumerate(hyps):
+        hx = HX + hi * (HW + 40)
+        hd = bool(h and h.get("draft"))
+        if h and h.get("parts"):
+            pr = h["parts"]
+            # the same tints and edge colours as the canvas's color key (Problem, Solution, Value)
+            if h.get("kind") == "problem":
+                lines = [("People & problem", f"{pr['user']} {h['verb']} {pr['problem']}.", ("#fde3e3", "#d64545")),
+                         ("Impact", f"And if we solve it, it will result in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
+            else:
+                lines = [("People & needs", f"{pr['user']} {h['verb']} {clean_end(pr['problem'])}", ("#fde3e3", "#d64545")),
+                         ("Solution", f"If we build {pr['solution']}", ("#dcebf8", "#2f7fc9")),
+                         ("Outcome", f"They will {pr['outcome']}", ("#e6f4dc", "#3c9a46")),
+                         ("Impact", f"Resulting in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
+            if hi == 0:
+                add({"type": "text", "x": HX, "y": Y0 - 8, "size": "large",
+                     "text": "**HYPOTHESES**" if multi else ("**Problem hypothesis**" if h.get("kind") == "problem" else "**Hypothesis**")})
+            if multi:
+                add({"type": "text", "x": hx, "y": Y0 + 30, "text": (h.get("label") or short_users(h)).upper(), "size": "small",
+                     "color": "#5c564b", "wrap": HW})
+            add({"type": "text", "x": hx, "y": Y0 + 44 + (24 if multi else 0), "text": "We believe", "size": "body"})
+            hy, LW = Y0 + 80 + (24 if multi else 0), 120
+            for label, text, col in lines:
+                lh = max(48, tight_height(text, HW - LW, 16))
+                add({"type": "text", "x": hx, "y": hy + 10, "text": f"**{label}**", "size": "small", "wrap": LW - 12, "color": "#6b6b6b"})
+                el = shape(hx + LW, hy, HW - LW, lh, text, col[0], "rect", "body", hd)
+                if not hd:
+                    els[el]["stroke"] = col[1]
+                hy += lh   # no space between the parts
+            if h.get("rewrite") and h["rewrite"].get("text"):
+                rt = "*Suggested rewrite — keep it, change it, or throw it away:*\n" + h["rewrite"]["text"]
+                rh = max(90, fit_height(rt, HW, 14))
+                shape(hx, hy + 20, HW, rh, rt, "#ffffff", "rect", "small", True, "left")
+                hy += 20 + rh
+            hyp_bottom = max(hyp_bottom, hy)
         else:
-            lines = [("People & needs", f"{pr['user']} {h['verb']} {pr['problem']}:", ("#fde3e3", "#d64545")),
-                     ("Solution", f"If we build {pr['solution']}", ("#dcebf8", "#2f7fc9")),
-                     ("Outcome", f"They will {pr['outcome']}", ("#e6f4dc", "#3c9a46")),
-                     ("Impact", f"Resulting in {pr['impact']}", ("#e6f4dc", "#3c9a46"))]
-        add({"type": "text", "x": HX, "y": Y0 - 8, "text": "**Problem hypothesis**" if h.get("kind") == "problem" else "**Hypothesis**", "size": "large"})
-        add({"type": "text", "x": HX, "y": Y0 + 44, "text": "We believe", "size": "body"})
-        hy, LW = Y0 + 80, 120
-        for label, text, col in lines:
-            lh = max(48, tight_height(text, HW - LW, 16))
-            add({"type": "text", "x": HX, "y": hy + 10, "text": f"**{label}**", "size": "small", "wrap": LW - 12, "color": "#6b6b6b"})
-            el = shape(HX + LW, hy, HW - LW, lh, text, col[0], "rect", "body", hd)
-            if not hd:
-                els[el]["stroke"] = col[1]
-            hy += lh   # no space between the parts
-        hyp_bottom = hy
-        if h.get("rewrite") and h["rewrite"].get("text"):
-            rt = "*Suggested rewrite — keep it, change it, or throw it away:*\n" + h["rewrite"]["text"]
-            rh = max(90, fit_height(rt, HW, 14))
-            shape(HX, hyp_bottom + 20, HW, rh, rt, "#ffffff", "rect", "small", True, "left")
-            hyp_bottom += 20 + rh
-    else:
-        body = "**Hypothesis**\n" + (h["text"] if h and h.get("text") else pending_text("Hypothesis"))
-        hh = max(140, fit_height(body, HW, 16))
-        shape(HX, Y0, HW, hh, body, "#fafafa", "rect", "body", hd, "left")
-        hyp_bottom = Y0 + hh
+            body = "**Hypothesis**\n" + (h["text"] if h and h.get("text") else pending_text("Hypothesis"))
+            hh = max(140, fit_height(body, HW, 16))
+            shape(hx, Y0, HW, hh, body, "#fafafa", "rect", "body", hd, "left")
+            hyp_bottom = max(hyp_bottom, Y0 + hh)
+    HW = len(hyps) * HW + (len(hyps) - 1) * 40   # the whole hypothesis column, for what sits to its right
 
     # --- discussions, to the right of the hypothesis
     DX = HX + HW + 80
@@ -1844,7 +1919,7 @@ def whiteboard_elements(doc):
     UY = frame_bottom + 120 + SECTION_HEAD
     users = p["users"]
     TW = 300           # user type card width
-    PW, PH = 460, 0    # profile / proto-persona canvas width: narrow and tall, like a playing card
+    PW, PH = 600, 0    # profile / proto-persona canvas width: tall like a playing card, wide enough for the words
     cards = []
     for u in users:
         if u["card"] == "type":
@@ -2032,7 +2107,8 @@ def whiteboard_elements(doc):
                         stat.append("+ Added after build")
                     # the verb phrase comes first; the kind and status go small at the bottom
                     body = c["text"] + (f"\n{tags}" if tags else "")
-                    foot = "  ·  ".join(([lab.upper()] if k != "detail" else []) + stat)
+                    foot = "  ·  ".join(["For " + ", ".join(c.get("for") or [])] * bool(c.get("for"))
+                                        + ([lab.upper()] if k != "detail" else []) + stat)
                     el = shape(LX + i * (W + G), ly + j * (Hc + GY), W, Hc, body, bg, "rect", "small", c.get("draft"), footer=foot or None, fixed=True)
                     if not c.get("draft"):
                         els[el]["stroke"] = STATUS_COLORS["notyet"] if (building and not c.get("built")) else edge
@@ -2716,8 +2792,13 @@ def render_discussions(ds):
             "<p class='legend'>Say “let's have D# now” any time.</p>")
 
 
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", (t or "").lower()).strip("-")
+
+
 def section(title, body_html, key=None, sid=None):
-    return f"<section{(' id=' + chr(34) + sid + chr(34)) if sid else ''}><h2>{E(title)}</h2>{body_html}</section>"
+    sid = sid or slug(title)   # every section can be scrolled to (--focus, the tour, links)
+    return f"<section id=\"{sid}\"><h2>{E(title)}</h2>{body_html}</section>"
 
 
 PANEL_EDGES = {"assumptions": "#d1a400", "decisions": "#2f7fc9", "discussions": "#7e57c2", "risks": "#d64545",
@@ -2736,7 +2817,8 @@ def panel(title, body_html, kind="plain", twistie=False, summary="", open_=False
 
 
 def panel_section(title, body_html, kind="plain", twistie=False, summary="", open_=False, sid=None):
-    return f"<section{(' id=' + chr(34) + sid + chr(34)) if sid else ''}>{panel(title, body_html, kind, twistie, summary, open_)}</section>"
+    sid = sid or slug(title)
+    return f"<section id=\"{sid}\">{panel(title, body_html, kind, twistie, summary, open_)}</section>"
 
 
 def render_build_history(items):
@@ -3159,7 +3241,7 @@ PROGRESS_CSS = """
 .solgo{position:absolute;top:-10px;left:10px;background:#3b6fb6;color:#fff;font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:8px}
 .solcard.parked{opacity:.72}
 /* 2026-11-29: playing-card user cards, way-finder headings, real lists, lighter stop sign, envision, progress map */
-.uprofile{width:384px}.uprofile .ugrid{grid-template-rows:minmax(190px,auto) minmax(220px,auto)}
+.uprofile{width:500px}.uprofile .ugrid{grid-template-rows:minmax(190px,auto) minmax(220px,auto)}
 .uprofile .upic{justify-content:flex-start;align-items:flex-start}.uprofile .upic svg{width:110px;height:auto}
 .uprofile .uq p{font-size:.78rem}.utype{width:200px;min-height:280px}.utype .utype-body{flex-direction:column;align-items:flex-start}
 svg.jfig{width:auto;max-width:100%}
@@ -3204,7 +3286,9 @@ EDIT_CSS = """
 .editable .ctext[contenteditable=true]{outline:2px solid #2f7fc9;background:#fff;cursor:text}
 .addcard{display:block;width:100%;margin:4px 0 0;border:1px dashed #b9b6ad;background:transparent;color:#8a877f;border-radius:4px;font:inherit;font-size:.8rem;cursor:pointer;padding:2px}
 .addcard:hover{border-color:#2f7fc9;color:#2f7fc9}
-.card.changed{box-shadow:0 0 0 2px #2f7fc9}
+.card.changed,.ucard.changed{box-shadow:0 0 0 2px #2f7fc9}
+.dropline{height:3px;background:#2f7fc9;border-radius:2px;margin:-2px 0;flex:0 0 3px}
+.ureorder .uwrap{cursor:grab}.uwrap.dragging{opacity:.4}.udropline{width:4px;align-self:stretch;background:#2f7fc9;border-radius:2px}
 #cbar{position:fixed;right:16px;bottom:16px;z-index:100;background:#fff;border:1px solid #d8d4c8;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12);
   padding:10px 12px;font-size:.85rem;max-width:340px;display:flex;flex-direction:column;gap:6px}
 #cbar button{background:#2f7fc9;color:#fff;border:0;border-radius:6px;padding:7px 10px;font-weight:600;cursor:pointer;font-size:.85rem}
@@ -3235,9 +3319,10 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
 <div class="cstat" id="chint">Copies your changes. Paste them into your chat with Claude.</div></div>
 <script>
 (function(){
-  var c0=document.querySelector('.grid .cell[data-step]'); if(!c0)return; var grid=c0.closest('.grid');
-  var root=grid.closest('section'); root.classList.add('editable');
-  var KEY='storymap-changes:'+document.title, changes=[], db=null;
+  var c0=document.querySelector('.grid .cell[data-step]'), uset=document.querySelector('.users');
+  if(!c0&&!uset)return;
+  var root=c0?c0.closest('section'):document.createElement('div'); root.classList.add('editable');
+  var KEY='storymap-changes:'+document.title.replace(' — Evidence board',' — Story Map'), changes=[], db=null;
   try{changes=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){changes=[];}
   var bar=document.getElementById('cbar'),cnt=document.getElementById('ccount'),stat=document.getElementById('cstat');
   function relName(r){return r?r:'not yet in a release';}
@@ -3245,6 +3330,8 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
     if(c.type==='move')return 'Moved "'+c.card+'" (step: '+c.step+') from '+relName(c.from)+' to '+relName(c.to)+(c.toStep&&c.toStep!==c.step?' (now under step: '+c.toStep+')':'');
     if(c.type==='edit')return 'Changed '+c.what+' "'+c.from+'" to "'+c.to+'"'+(c.step?' (step: '+c.step+')':'');
     if(c.type==='add')return 'Added card "'+c.text+'" under step: '+c.step+' in '+relName(c.rel);
+    if(c.type==='order')return 'Moved "'+c.card+'" '+(c.before?'above "'+c.before+'"':'to the bottom')+' (step: '+c.step+', in '+relName(c.rel)+')';
+    if(c.type==='users')return 'Reordered the users: '+c.order.join(', ');
     return JSON.stringify(c);}
   function text(){return 'Changes I made on the story map web page ('+document.title+'):\n'+changes.map(function(c){return '- '+describe(c);}).join('\n');}
   function refresh(){bar.hidden=!changes.length;cnt.textContent=changes.length+(changes.length===1?' change':' changes');
@@ -3255,6 +3342,12 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
     if(db){try{db.collection('board_changes').doc(c.at.replace(/[^0-9]/g,'')+Math.floor(Math.random()*1000)).set({change:c,text:describe(c),applied:false});}catch(e){}}
     refresh();}
   function cellOf(el){return el.closest('.cell[data-step]');}
+  // where a dragged card will land: before the first card whose middle is below the pointer (null = at the bottom)
+  function after(cell,y){var cs=[].slice.call(cell.querySelectorAll('.card.detail')).filter(function(c){return c!==window.__drag;});
+    for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();if(y<r.top+r.height/2)return cs[i];}return null;}
+  var line=document.createElement('div');line.className='dropline';
+  function showLine(cell,next){cell.insertBefore(line,next||cell.querySelector('.addcard'));}
+  function hideLine(){if(line.parentNode)line.parentNode.removeChild(line);}
   function wire(card){
     card.draggable=true;
     card.addEventListener('dragstart',function(e){card.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',card.dataset.card||'');}catch(_){} window.__drag=card;});
@@ -3268,12 +3361,16 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
   }
   root.querySelectorAll('.cell[data-step] .card.detail').forEach(wire);
   root.querySelectorAll('.cell[data-step]').forEach(function(cell){
-    cell.addEventListener('dragover',function(e){if(window.__drag){e.preventDefault();cell.classList.add('dropok');}});
-    cell.addEventListener('dragleave',function(){cell.classList.remove('dropok');});
-    cell.addEventListener('drop',function(e){e.preventDefault();cell.classList.remove('dropok');var card=window.__drag;window.__drag=null;if(!card)return;
-      var from=cellOf(card);if(from===cell)return;
-      cell.insertBefore(card,cell.querySelector('.addcard'));card.classList.add('changed');
-      save({type:'move',card:card.dataset.card,step:from.dataset.step,from:from.dataset.rel,to:cell.dataset.rel,toStep:cell.dataset.step});});
+    cell.addEventListener('dragover',function(e){if(window.__drag){e.preventDefault();cell.classList.add('dropok');showLine(cell,after(cell,e.clientY));}});
+    cell.addEventListener('dragleave',function(e){if(!cell.contains(e.relatedTarget)){cell.classList.remove('dropok');hideLine();}});
+    cell.addEventListener('drop',function(e){e.preventDefault();cell.classList.remove('dropok');hideLine();var card=window.__drag;window.__drag=null;if(!card)return;
+      var from=cellOf(card),next=after(cell,e.clientY);
+      if(next===card||(from===cell&&next===card.nextElementSibling&&next.classList.contains('card')))return;
+      if(from===cell&&!next&&card.nextElementSibling&&card.nextElementSibling.classList.contains('addcard'))return;
+      cell.insertBefore(card,next||cell.querySelector('.addcard'));card.classList.add('changed');
+      var before=next?next.dataset.card:'';
+      if(from===cell)save({type:'order',card:card.dataset.card,step:cell.dataset.step,rel:cell.dataset.rel,before:before});
+      else save({type:'move',card:card.dataset.card,step:from.dataset.step,from:from.dataset.rel,to:cell.dataset.rel,toStep:cell.dataset.step,before:before});});
     var b=document.createElement('button');b.type='button';b.className='addcard';b.textContent='+ add a card';b.title='Add a card here';
     b.onclick=function(){var card=document.createElement('div');card.className='card detail k-detail';card.dataset.isnew='1';
       card.innerHTML='<div class="ctext"></div>';cell.insertBefore(card,b);wire(card);var t=card.querySelector('.ctext');t.dataset.before='';t.contentEditable='true';t.focus();};
@@ -3283,6 +3380,20 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
     t.addEventListener('click',function(){if(t.isContentEditable)return;t.dataset.before=t.innerText.trim();t.contentEditable='true';t.focus();});
     t.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();t.blur();}if(e.key==='Escape'){t.innerText=t.dataset.before;t.blur();}});
     t.addEventListener('blur',function(){t.contentEditable='false';var now=t.innerText.trim();if(now&&now!==t.dataset.before){save({type:'edit',what:what,from:t.dataset.before,to:now});card.classList.add('changed');}});});
+  // users: drag any user card to reorder them; the order goes back to Claude and into the map file
+  if(uset){var ud=null,uline=document.createElement('div');uline.className='udropline';
+    function ubefore(x,y){var ws=[].slice.call(uset.querySelectorAll('.uwrap')).filter(function(w){return w!==ud;});
+      for(var i=0;i<ws.length;i++){var r=ws[i].getBoundingClientRect();if(y<r.top)return ws[i];if(y<=r.bottom&&x<r.left+r.width/2)return ws[i];}return null;}
+    uset.classList.add('ureorder');
+    uset.querySelectorAll('.uwrap').forEach(function(w){w.draggable=true;
+      w.addEventListener('dragstart',function(e){ud=w;w.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',w.dataset.user||'');}catch(_){}});
+      w.addEventListener('dragend',function(){w.classList.remove('dragging');if(uline.parentNode)uline.parentNode.removeChild(uline);ud=null;});});
+    uset.addEventListener('dragover',function(e){if(!ud)return;e.preventDefault();var b=ubefore(e.clientX,e.clientY);uset.insertBefore(uline,b);});
+    uset.addEventListener('drop',function(e){if(!ud)return;e.preventDefault();var b=ubefore(e.clientX,e.clientY),w=ud;
+      if(uline.parentNode)uline.parentNode.removeChild(uline);
+      var was=[].slice.call(uset.querySelectorAll('.uwrap')).map(function(x){return x.dataset.user;}).join('|');
+      uset.insertBefore(w,b);var order=[].slice.call(uset.querySelectorAll('.uwrap')).map(function(x){return x.dataset.user;});
+      if(order.join('|')!==was){w.querySelector('.ucard').classList.add('changed');save({type:'users',order:order});}});}
   document.getElementById('csend').onclick=function(){var s=text();
     function done(){document.getElementById('chint').textContent='Copied. Paste it into your chat with Claude.';}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Copy this and paste it into Claude:',s);});}
@@ -3329,9 +3440,15 @@ def render_html(doc, source_name, base_dir, piece="all"):
                         + "</div>")
                 row.append("<div class='fcanvas'><h3>Opportunity/Epic Canvas</h3>" + render_canvas(canvas) + ckey + "</div>")
         if want("frame", "hypothesis"):
-            if p["hypothesis"] and p["hypothesis"].get("text"):
-                htitle = "Problem hypothesis" if p["hypothesis"].get("kind") == "problem" else "Hypothesis"
-                row.append(f"<div class='fhyp'><h3>{htitle}</h3>" + render_hypothesis(p["hypothesis"]) + "</div>")
+            hyps = [h for h in (p.get("hypotheses") or ([p["hypothesis"]] if p["hypothesis"] else [])) if h.get("text")]
+            if len(hyps) > 1:
+                # several kinds of user with very different needs: one hypothesis each, side by side, drawn the same way
+                row.append("<div class='fhyp fhyps'><h3>HYPOTHESES</h3><div class='hypset'>" + "".join(
+                    f"<div class='hypone'><div class='hypfor'>{E(h.get('label') or short_users(h))}</div>"
+                    + render_hypothesis(h) + "</div>" for h in hyps) + "</div></div>")
+            elif hyps:
+                htitle = "Problem hypothesis" if hyps[0].get("kind") == "problem" else "Hypothesis"
+                row.append(f"<div class='fhyp'><h3>{htitle}</h3>" + render_hypothesis(hyps[0]) + "</div>")
             elif not is_orient:
                 row.append("<div class='fhyp'><h3>Hypothesis</h3>" + placeholder("Hypothesis", SECTION_PROMPTS["Hypothesis"]) + "</div>")
         # Frame layout: hypothesis to the right of the canvas; user models follow directly below.
@@ -3346,7 +3463,9 @@ def render_html(doc, source_name, base_dir, piece="all"):
         H.append(section("The big story", "".join(big)))
 
     if want("users"):
-        H.append(section("Users", "<div class='users'>" + "".join(render_user_card(u, base_dir) for u in users) + "</div>")
+        H.append(section("Users", ("<p class='legend editnote'>Most important first, as Claude's best guess. "
+                                   "Drag the cards to put them in your order.</p>" if piece == "all" and not is_orient else "")
+                         + "<div class='users'>" + "".join(render_user_card(u, base_dir) for u in users) + "</div>")
                  if users else ph_section("Users", "Users"))
     if piece == "all":
         H.append(panel_section("Other context", "<ul>" + "".join(f"<li>{inline_md(x)}</li>" for x in p["context"]) + "</ul>")
@@ -3366,8 +3485,11 @@ def render_html(doc, source_name, base_dir, piece="all"):
             intro = " · ".join(inline_md(i) for i in begin_end(p["map"])[2])
             legend = (map_key(p["map"], rel) + "<p class='legend'>Tags: <span class='b rel'>R1</span> release "
                       "<span class='b asm'>F# / A#</span> fact / assumption <span class='b mes'>M#</span> measure "
-                      "<span class='b hole'>D#</span> discussion we still need to have · <a href='#legend'>where to find them all</a></p>"
-                      + ("<p class='legend editnote'>You can change this map right here: drag cards between release lanes, "
+                      "<span class='b hole'>D#</span> discussion we still need to have"
+                      + (" <span class='utag'>" + GENERIC_FIGURE + "<span>Name</span></span> who the card is for (no label: everyone)"
+                         if any(c.get("for") for a in p["map"]["activities"] for st in a["steps"] for c in st["details"]) else "")
+                      + " · <a href='#legend'>where to find them all</a></p>"
+                      + ("<p class='legend editnote'>You can change this map right here: drag cards between release lanes or up and down a column, "
                          "click a card to edit it, or use + to add one. Claude will pick up your changes.</p>" if not is_orient else ""))
             H.append(section(label, f"<p class='legend'>{intro}</p>{legend}<div class='scroll'>"
                              f"{render_map_grid(p['map'], rel, users, p['measures'], base_dir)}</div>"))
@@ -3429,8 +3551,8 @@ def render_html(doc, source_name, base_dir, piece="all"):
     piece_label = "" if piece == "all" else f" · {piece}"
     head = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{E(title)} — {'Orientation' if is_orient else 'Story'} Map{E(piece_label)}</title><style>{CSS}{RISK_CSS}{PROGRESS_CSS}{EDIT_CSS}</style></head><body>"
-            f"<header><h1>{E(title)}</h1><p>{'Orientation map' if is_orient else 'Story map'}{E(piece_label)} · view generated from "
+            f"<title>{E(title)} — {'Orientation map' if is_orient else 'Evidence board'}{E(piece_label)}</title><style>{CSS}{RISK_CSS}{PROGRESS_CSS}{EDIT_CSS}</style></head><body>"
+            f"<header><h1>{E(title)}</h1><p>{'Orientation map' if is_orient else 'Evidence board'}{E(piece_label)} · view generated from "
             f"<code>{E(source_name)}</code>{' · updated ' + E(meta['updated']) if meta.get('updated') else ''}. "
             f"The Markdown file is the master copy.</p></header>")
     foot = (f"<footer>Story mapping plugin by Jeff Patton{(' · v' + E(ver)) if ver else ''} · "
@@ -3438,6 +3560,126 @@ def render_html(doc, source_name, base_dir, piece="all"):
             + (EDIT_JS if piece in ("all", "map") and not is_orient else "")
             + (IDLE_JS if piece == "all" else "") + "</body></html>")
     return head + "".join(H) + foot
+
+
+# ---------------------------------------------------------------- what changed: a yellow highlight that fades (#103)
+# Each render remembers what was on the board (a small .seen.json beside the HTML). Next time, anything new or edited
+# gets class "jc"; the page glows it yellow, fading over about 30 seconds, once, and scrolls the first one into view.
+
+GLOW_CLASSES = {"card", "cbox", "hyppart", "ucard", "solcard", "release", "devplan", "tcard", "link", "begin", "stop"}
+FOCUS_ALIASES = {"frame": "the-big-story", "canvas": "the-big-story", "hypothesis": "the-big-story", "users": "users",
+                 "map": "story-map", "details": "story-map", "backbone": "story-map", "journey": "today-s-journey",
+                 "releases": "releases", "slices": "releases", "envision": "envision-the-experience", "comic": "envision-the-experience",
+                 "make-it-real": "envision-the-experience", "risks": "risks", "metrics": "metrics", "measures": "metrics",
+                 "risks-metrics": "risks", "dev": "development-strategy", "build": "what-we-ve-built,development-strategy,releases", "built": "what-we-ve-built",
+                 "build-learn": "development-strategy", "discussions": "discussions", "decisions": "decisions", "facts": "facts",
+                 "progress": "progress", "solutions": "the-big-story"}
+
+
+def mark_changes(page, seen_path):
+    """Add class "jc" to every glowable element whose words weren't on the board last time. Returns (page, n changed)."""
+    import html.parser as HP
+    from collections import Counter
+    targets, stack = [], []   # targets: [start index, tag, token, text parts]
+    line_starts = [0]
+    for m in re.finditer("\n", page):
+        line_starts.append(m.end())
+
+    class P(HP.HTMLParser):
+        skip = 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style"):
+                self.skip += 1
+            if tag in ("img", "br", "input", "meta", "link", "hr", "source"):
+                return
+            cls = (dict(attrs).get("class") or "").split()
+            tok = next((c for c in cls if c in GLOW_CLASSES), None) or ("tr" if tag == "tr" else None)
+            ln, off = self.getpos()
+            parent = next((x for _, x in reversed(stack) if x), None)
+            t = [line_starts[ln - 1] + off, tag, tok, [], parent] if tok else None
+            if t:
+                targets.append(t)
+            stack.append((tag, t))
+
+        def handle_endtag(self, tag):
+            if tag in ("script", "style"):
+                self.skip = max(0, self.skip - 1)
+            while stack:
+                tg, _ = stack.pop()
+                if tg == tag:
+                    break
+
+        def handle_data(self, data):
+            if self.skip:
+                return
+            for _, t in stack:
+                if t:
+                    t[3].append(data)
+
+    P(convert_charrefs=True).feed(page)
+    sig = lambda t: t[2] + "|" + re.sub(r"\s+", " ", "".join(t[3])).strip().lower()
+    now = [sig(t) for t in targets]
+    before = None
+    try:
+        before = Counter(json.loads(Path(seen_path).read_text(encoding="utf-8")).get("sigs", []))
+    except Exception:
+        before = None   # the first view: nothing to compare with, so nothing glows
+    try:
+        Path(seen_path).write_text(json.dumps({"sigs": now}, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+    if before is None:
+        return page, 0
+    changed = []
+    for t, sg in zip(targets, now):
+        if before[sg] > 0:
+            before[sg] -= 1
+        elif sg.split("|", 1)[1]:
+            changed.append(t)
+    # innermost wins: don't glow a whole release box when a part inside it is the thing that changed
+    outer = set()
+    for t in changed:
+        p_ = t[4]
+        while p_ is not None:
+            outer.add(id(p_))
+            p_ = p_[4]
+    changed = [t for t in changed if id(t) not in outer]
+    for t in sorted(changed, key=lambda t: -t[0]):
+        i = t[0]
+        end = page.index(">", i)
+        tag_txt = page[i:end]
+        m = re.search(r'class="', tag_txt)
+        if m:
+            page = page[:i + m.end()] + "jc " + page[i + m.end():]
+        else:
+            page = page[:i + len(t[1]) + 1] + ' class="jc"' + page[i + len(t[1]) + 1:]
+    return page, len(changed)
+
+
+GLOW_CSS = """
+.jc.glow{animation:jcglow 30s ease-in 1 both}
+@keyframes jcglow{0%,12%{background-color:#fff27a;box-shadow:0 0 0 4px rgba(255,226,64,.75)}100%{box-shadow:0 0 0 0 rgba(255,226,64,0)}}
+tr.jc.glow td{animation:jcglow 30s ease-in 1 both}
+@media (prefers-reduced-motion: reduce){.jc.glow,tr.jc.glow td{animation:none}.jc.glowstill,tr.jc.glowstill td{background-color:#fff27a!important}}
+"""
+
+
+def glow_js(stamp, focus):
+    """Glow what changed (once per render), and bring the right part of the board into view."""
+    return ("<script>(function(){var stamp=" + json.dumps(stamp) + ",focus=" + json.dumps(focus or "") + ";"
+            "var key='jc-seen:'+location.pathname+':'+document.title,seen=null;try{seen=localStorage.getItem(key);}catch(e){}"
+            "var fresh=seen!==stamp;try{localStorage.setItem(key,stamp);}catch(e){}"
+            "var els=fresh?[].slice.call(document.querySelectorAll('.jc')):[];"
+            "var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;"
+            "els.forEach(function(e){e.classList.add(still?'glowstill':'glow');});"
+            "if(still&&els.length)setTimeout(function(){els.forEach(function(e){e.classList.remove('glowstill');});},30000);"
+            "function go(){var t=null;focus.split(',').some(function(id){t=id?document.getElementById(id):null;return t;});"
+            "if(t){t.scrollIntoView({block:'start'});if(els.length){var inside=els.filter(function(e){return t.contains(e);})[0];"
+            "if(inside)inside.scrollIntoView({block:'center'});}}"
+            "else if(els.length){els[0].scrollIntoView({block:'center'});}}"
+            "if(document.readyState==='complete')go();else window.addEventListener('load',go);"
+            "})();</script>")
 
 
 def main():
@@ -3448,6 +3690,9 @@ def main():
     ap.add_argument("--draft", help="a file of Claude's suggestions not kept yet (same format), drawn with a dashed outline")
     ap.add_argument("--whiteboard", action="store_true", help="print evidence-board elements (JSON) for a Claude Whiteboard")
     ap.add_argument("--json", action="store_true", help="print the parsed structure as JSON instead")
+    ap.add_argument("--focus", help="open the page at this part of the board: a section id or frame, users, map, details, "
+                                    "releases, envision, risks, metrics, build, journey, discussions, decisions, facts, progress")
+    ap.add_argument("--no-glow", action="store_true", help="don't highlight what changed since the last render")
     a = ap.parse_args()
     src = Path(a.file)
     if not src.exists():
@@ -3469,8 +3714,16 @@ def main():
     suffix = "" if a.only == "all" else "." + a.only
     stem = name[:-len(".storymap")] if name.endswith(".storymap") and suffix else name
     out = Path(a.output) if a.output else src.with_name(stem + suffix + ".html")
-    out.write_text(render_html(doc, src.name, src.parent.resolve(), a.only), encoding="utf-8")
-    print(f"Wrote {out}")
+    page = render_html(doc, src.name, src.parent.resolve(), a.only)
+    focus = FOCUS_ALIASES.get((a.focus or "").lower(), a.focus or "")
+    n_changed = 0
+    if not a.no_glow:
+        page, n_changed = mark_changes(page, out.with_name(out.name + ".seen.json"))
+    import datetime
+    stamp = datetime.datetime.now().isoformat(timespec="seconds")
+    page = page.replace("</style>", GLOW_CSS + "</style>", 1).replace("</body>", glow_js(stamp, focus) + "</body>", 1)
+    out.write_text(page, encoding="utf-8")
+    print(f"Wrote {out}" + (f" · {n_changed} change(s) highlighted" if n_changed else "") + (f" · opens at #{focus}" if focus else ""))
 
 
 if __name__ == "__main__":

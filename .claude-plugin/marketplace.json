@@ -5,7 +5,7 @@
     {
       "name": "story-mapping",
       "source": "./plugin",
-      "version": "0.13.1",
+      "version": "0.14.0",
       "description": "Jeff Patton's story mapping, from the author of User Story Mapping. It helps you do the thinking; it doesn't do it for you."
     }
   ]

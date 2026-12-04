@@ -37,6 +37,7 @@ Challenge as you go:
 - Technology: "Can the system actually know that? Where does the data come from?"
 - Consistency with the frame, users, and the story told so far.
 - Record assumptions and attach them to cards with `[A#]` tags.
+- **Cards only some users need get a user tag, not new words.** When a card is only for (or mostly for) one kind of user, or they ask you to tag it, add `[for: <user>]` (several: `[for: Coach, Product Leader]`). Never rewrite the card to say so ("… (invited participants only)"); the board shows the tag as a small name label at the bottom of the card. No tag means everyone. If you spot a card that already carries its user in its words, offer to turn it into a tag.
 
 ## Watch the level of detail
 
@@ -53,7 +54,7 @@ Confirm, then record before moving on. Every so often, update the map visual (se
 
 ## Record
 
-Under each `#### Step:` in **## Story Map**, add detail lines (short verb phrases) with tags: `[good]` `[better]` `[best]` for options, `[recover]` for recovery steps, `[A#]` for assumptions, `[D#]` (e.g. `[D3]`) for gaps that need a discussion — each one also added to **## Discussions We Still Need to Have** with Where = `Story Map: <step>`. Don't add release tags — that's the release strategy's job. Change Log line.
+Under each `#### Step:` in **## Story Map**, add detail lines (short verb phrases) with tags: `[good]` `[better]` `[best]` for options, `[recover]` for recovery steps, `[A#]` for assumptions, `[D#]` (e.g. `[D3]`) for gaps that need a discussion — each one also added to **## Discussions We Still Need to Have** with Where = `Story Map: <step>` — and `[for: <user>]` for who a card is for, when it isn't everyone. Don't add release tags — that's the release strategy's job. Change Log line.
 
 ## End
 

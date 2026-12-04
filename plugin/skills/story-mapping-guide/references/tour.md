@@ -29,34 +29,64 @@ Someone coming back with a map file skips this and picks up where they stopped (
 
 The tour uses the plugin's sample, **Clinic Booking**: a group of family clinics wants parents to book a sick visit from their phone instead of waiting 15 to 25 minutes on hold. Its files are in `shared/examples/`: `clinic-booking.storymap.md` and `clinic-booking.comic.html` (the design comic's panels).
 
-Render the whole board once, as a web page, and show it for the whole tour:
+Render the whole board as a web page, and show it for the whole tour:
 
 ```
-python3 shared/scripts/render_map.py shared/examples/clinic-booking.storymap.md -o <working folder>/clinic-booking-tour.html
+python3 shared/scripts/render_map.py shared/examples/clinic-booking.storymap.md -o <working folder>/clinic-booking-tour.html --focus progress --no-glow
 ```
 
 Publish it as an artifact where the session can (it's a page they'll look around), otherwise send or open the HTML file. Never on a Whiteboard, and never ask which board they want: that question belongs to their own idea. The tour **never creates a map file** and never writes to the sample.
 
-At each stop, say which part of the page to look at ("scroll down to **Users**"). The design comic's panels are on the page itself, in **Envision the experience**: point to them. They're the flashiest thing on the board.
+**Keep the board in step with what you're saying, at every stop, starting with the first.** Before you describe a stop, move the board to it: render the page with `--focus <part>` (below) and update the published page, or open the new file, so it opens right at that section. Then talk. This still applies after they've scrolled around on their own, and Back, Next and Jump to the end move the board too. **Never ask them to check the display** ("Does the Users section show up now?"). If the board truly can't be moved on this surface, say so once, and at each stop name the section to look at ("scroll down to **Users**").
+
+| Stop | `--focus` |
+|---|---|
+| Payoff (the whole board) | `progress` |
+| 1 Frame | `frame` |
+| 2 Users | `users` |
+| 3 Map | `map` |
+| 4 Details | `details` |
+| 5 Releases | `releases` |
+| 6 Make it real | `envision` |
+| 7 Risks & metrics | `risks` |
+| 8 Build & learn | `build` |
+
+For example: `python3 shared/scripts/render_map.py shared/examples/clinic-booking.storymap.md -o <working folder>/clinic-booking-tour.html --focus users --no-glow`. The design comic's panels are on the page itself, in **Envision the experience**: point to them. They're the flashiest thing on the board.
 
 ### Each stop
 
 Every stop has the same shape:
+- the board moved to this stop's section first (above)
 - a small progress line: `Frame · Users · Map · Details · Releases · Make it real · Risks & metrics · Build & learn`, with the current stop marked
-- a **bold headline**, two or three short paragraphs, and at most one pull quote
+- a **bold headline**, then **what happens in this step, in a couple of sentences**, before anything else, so they get the gist first (*What happens here* below)
+- then the stop's two or three short paragraphs, and at most one pull quote
+- then a line inviting questions: *"Ask me anything about this step, or hit Next."*
 - buttons: **Back** · **Next** · **Jump to the end**, plus **Try this (2 minutes)** on the two stops that have it (four buttons at most)
 
 Keep each stop to about a minute of reading. Back goes to the previous stop (from the first stop, back to the payoff).
+
+### What happens here
+
+The couple of sentences that open each stop. Use these, lightly adapted:
+
+1. **Frame:** We get the big picture: who it's for, the problem they have, how they cope today, and why the business cares. Then we boil it down to a hypothesis we can test.
+2. **Users:** We get to know the people (and systems) in the story, and keep only the differences that change what we'd build. The important ones get more detail: a profile, then maybe a proto-persona.
+3. **Map:** We tell the story of someone using the solution, left to right, as short verb phrases. The steps group into activities, and that's the backbone.
+4. **Details:** We fill in the details under each step: options from good to best, and what goes wrong and how people recover. This is where holes in our thinking show up.
+5. **Releases:** We slice the map into small releases, each a whole story aimed at specific people and an outcome we can measure. The first one is usually about learning.
+6. **Make it real:** We tell the story as a narrative, draw it as a design comic, sketch screens and make a clickable prototype. People notice what's missing once they can see it.
+7. **Risks & metrics:** We name what has to be true for this to work, and find the fastest, cheapest test for the riskiest bits. And we decide what to measure, so we'll know if it worked.
+8. **Build & learn:** We build a slice, release it to real people doing real work, and compare what happened with what we expected. Then we re-plan the next release.
 
 ### The stops
 
 Use these words, lightly adapted. The humor lines are part of the script.
 
-**Payoff first.** *Here's where you'll end up.* Show the whole board. "On the right is a finished evidence board for a sample idea, Clinic Booking… Scroll around it. It's a lot, and that's fine. Nobody builds this in one sitting, and you don't need to read it now." Pull quote: **Every piece of this board came from a conversation.** "Want to see how we got here? Eight short stops." Buttons: **Show me how we got here** · **Jump to the end**.
+**Payoff first.** *Here's where you'll end up.* Show the whole board. "On the right is a finished evidence board for a sample idea, Clinic Booking… Scroll around it. It's a lot, and that's fine. Nobody builds this in one sitting, and you don't need to read it now." Pull quote: **Every piece of this board came from a conversation.** Add, lightly: the story map is the middle of this board, not the whole board. It's an ingredient, like garlic: nobody goes to the kitchen just to make garlic ("Where story mapping fits" in `explanations.md`). "Want to see how we got here? Eight short stops." Buttons: **Show me how we got here** · **Jump to the end**. When they pick **Show me how we got here**, move the board to the frame (`--focus frame`) before you say a word about it.
 
 1. **Frame** — *First, we frame the idea.* Who's it for, what's their problem, how do they cope today, why does the business care: the opportunity canvas. Then the hypothesis, read from the board. Add one line: "You don't even need a solution yet. You can start with just a problem, and we'll explore possible solutions together." Point to **Solutions we've considered** under the canvas: the team looked at three before choosing. Pull quote: **If you can't say who it's for and what changes for them, you're not ready to build it.**
 2. **Users** — *Then we get to know the people.* "Not 'the user.' That famous person who's simultaneously a first-time visitor, a power user, and the CFO." Real people: busy parents, front desk staff, a grandparent helping out, the clinic's scheduling system. Each kind of user starts as a small **type** card; a type can become a **profile**, and a profile a **persona**. Each one replaces the one before it: the Busy Parent type grew into Dana. Pull quote: **If noting it wouldn't change what you build, leave it out.**
-3. **Map** — *Now we tell the story, left to right.* Dana decides her son should see a doctor; she books a visit, gets reminded, gets to the clinic, checks in. Steps are short verb phrases, grouped into activities: the backbone. The cards above the activities show who does them; when several kinds of user do the same thing, their cards sit side by side. Dana and the Grandparent Helper both book visits, so: what's different about how a grandparent books? If nothing is, they probably aren't different users. That's "differences that make a difference." Pull quote: **A story map is a conversation, not a document.** Has **Try this**: *The mapping exercise*.
+3. **Map** — *Now we tell the story, left to right.* Dana decides her son should see a doctor; she books a visit, gets reminded, gets to the clinic, checks in. Steps are short verb phrases, grouped into activities: the backbone. The cards above the activities show who does them; when several kinds of user do the same thing, their cards sit side by side. Dana and the Grandparent Helper both book visits, so: what's different about how a grandparent books? If nothing is, they probably aren't different users. That's "differences that make a difference." A light callback to the garlic: this is the ingredient the plugin is named after, and it's still only one ingredient. Pull quote: **A story map is a conversation, not a document.** Has **Try this**: *The mapping exercise*.
 4. **Details** — *Then we fill in the details.* Details, good-better-best options, and what goes wrong (a slot taken while you're looking). This is where holes in your thinking show up. "We could break every card down right now. We could also pack for a trip by unfolding everything we own. But I wouldn't recommend that. Unfold them later, when you're ready." Pull quote: **A map isn't a flowchart. It's the typical story, told well.**
 5. **Releases** — *Then we slice it into small releases.* Each slice is a whole story, aimed at specific people and an outcome you can measure. R1, *Nail it at Riverside*, goes to a few partner families at one clinic, to learn; R2 grows it to every parent there. Pull quote: **Minimize output. Maximize outcome.** Has **Try this**: *The slicing exercise*.
 6. **Make it real** — *Make it real before you build it.* A narrative, a design comic, real screens, then a clickable prototype with real parents. "People notice what's missing when they can see it. Nobody notices anything in a spreadsheet." Point them to Dana's design comic on the page, and to **Read it to me** beside the narrative.

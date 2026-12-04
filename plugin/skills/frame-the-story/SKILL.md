@@ -27,7 +27,7 @@ If this is a first session, do the whole opening in **First contact** (core prin
 
 Say in a sentence that you'll work through their idea together: you'll ask questions, play back what you hear, and challenge anything that seems shaky. They do the thinking. Encourage them to have fun with it.
 
-**If they chose "start from what I have":** record it under **## Source Material** and read it. For a small existing web app, look through its main screens. Then put your suggestions on the canvas and play them back box by box: "Based on your document, here's what I understand about the problem. Is this right?" Ask only about what it doesn't cover. Starting from a document still gets lots of suggestions beyond what it says, and the bit of research below, unless they tell you not to.
+**If they chose to prime the pump with what they have:** record it under **## Source Material** and read it. For a small existing web app, look through its main screens. First tell them what you got out of it (core principles §3, *priming the pump*): how far it gets you for framing, users and mapping the solution, a few highlights for each, and that you'll use all of it. Then put your suggestions on the canvas and play them back box by box: "Based on your document, here's what I understand about the problem. Is this right?" Ask only about what it doesn't cover. Starting from a document still gets lots of suggestions beyond what it says, and the bit of research below, unless they tell you not to.
 
 ## Problem first
 
@@ -93,13 +93,15 @@ Play back your understanding in a few plain sentences. Ask what you got wrong. R
 
 The board shows **Hypothesis** as a big bold title and "We believe", then four labeled parts colored to match the canvas: **People & needs** (red), **Solution** (blue), **Outcome** and **Impact** (green).
 
-**As soon as the hypothesis is on the board, ask the confidence question** (core principles §5b), with buttons: *"On a scale of 1 to 5, how confident are you this idea will work?"* **5 — completely** · **4** · **3** · **1–2 — not very**. Or use the bet: lunch, a day's pay, a week's vacation, a new car… a new house? Record the answer in **## Confidence Log**. Low confidence is useful. Record the shaky parts as assumptions, and mention that the risks step can test them.
+**Two kinds of user with very different needs? Split the hypothesis.** When the people in the hypothesis turn out to be two different kinds of user who want different things (e.g. people who take an assessment for themselves, and the coaches who run it for a group), suggest one hypothesis each. Write each under its own heading with who it's for (`### Hypothesis — Coaches`; see the file-format guide). The board shows them side by side under **HYPOTHESES**. Each gets its own confidence question.
+
+**As soon as the hypothesis is on the board, ask the confidence question** (core principles §5b), with buttons: *"On a scale of 1 to 5, how confident are you this idea will work?"* **5 — completely** · **4** · **3** · **1–2 — not very**. Or use the bet: lunch, a day's pay, a week's vacation, a new car… a new house? Record the answer in **## Confidence Log**. Low confidence is useful. At 3 or below, ask once what concern they have or risk they see, record it in their words as a risk, and say you can come back to it whenever they want (core principles §5b). Then carry on.
 
 Confirm they understand and like each artifact, make their changes, and challenge anything inconsistent between the canvas, the hypothesis, and what they said. If most of the canvas came from your suggestions, ask once whether to keep them all for now (core principles §1), and log them in **Claude's Suggestions**.
 
 ## Record
 
-Write the content they've kept to **## Big Story** under `### Opportunity/Epic Canvas` and `### Hypothesis` — or, problem first, only the problem-side boxes and `### Problem Hypothesis` (or a short brief if they want neither), in the formats in the file-format guide. In **## Progress**, the problem side is **Frame the problem** and the solution side is **Frame the solution**; someone who came with a solution fills both. Add facts and assumptions, discussions (empty boxes become questions), decisions, and a Change Log line. Product principles, constraints, and dependencies go in **## Other Context**. Seed **## Measures** only if they named specific user metrics they want to track.
+Before the first write, title the evidence board (core principles §8): say you're titling the **evidence board** and suggest a title from what they've told you; never "What should we call this story map?". Write the content they've kept to **## Big Story** under `### Opportunity/Epic Canvas` and `### Hypothesis` (one per kind of user if you split it) — or, problem first, only the problem-side boxes and `### Problem Hypothesis` (or a short brief if they want neither), in the formats in the file-format guide. In **## Progress**, the problem side is **Frame the problem** and the solution side is **Frame the solution**; someone who came with a solution fills both. Add facts and assumptions, discussions (empty boxes become questions), decisions, and a Change Log line. Product principles, constraints, and dependencies go in **## Other Context**. Seed **## Measures** only if they named specific user metrics they want to track.
 
 ## End
 

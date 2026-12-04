@@ -36,7 +36,7 @@ Follow core principles §5 exactly, one step per turn, with buttons:
 1. **Introduce the evidence board** exactly as core principles §5 step 1 says: the detective-movie line first, then `../../shared/images/evidence-board.webp` at half size (inline and left-aligned, from `https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@main/inline-images/evidence-board.webp`), then the "sync our brains" description from `explanations.md`.
 2. **Ask how they'd like to see it:** Claude Whiteboard, a web page, Miro/FigJam/Mural, or "show me examples first". Examples are rough and blurry, with no map shock. Record the choice under **## Experience**.
 3. **Describe the basic flow:** frame the idea, dig deeper into users, then map how users will experience it.
-4. **Offer ways to begin:** "Ask me questions" (one at a time), "Start from what I have" (a document, notes, or a small existing web app), or "Actually, I don't have an idea yet" (the idea finder in `references/tour.md`).
+4. **Offer ways to begin:** "Ask me questions" (one at a time), "Prime the pump with what I have" (a document, notes, or a small existing web app; say what you got out of it before asking anything), or "Actually, I don't have an idea yet" (the idea finder in `references/tour.md`).
 
 Then find out where they are (below).
 
@@ -57,6 +57,7 @@ Use "Stories and story mapping" in `../../shared/explanations.md`, and present i
 1. **A conversation at a wall.** A sentence or two, then `team-at-the-wall-sketch.png`.
 2. **The shape of a map.** The big story above; Beginning, then steps left to right, to End; activities over groups of steps; details below. Then `shape-of-a-map.png`.
 3. **Slicing.** Horizontal slices through the details, each aimed at a target outcome. Then `release-slices.png`.
+4. **Where it fits.** Story mapping is an ingredient, not the meal: Jeff's garlic ("Where story mapping fits" in `explanations.md`). Nobody goes to the kitchen just to make garlic; the map sits in the middle of the evidence board, with everything else it takes to launch something around it. Say it lightly, once.
 
 Start each point with a **bold headline**. Give the one thing to remember as a pull quote. Fold the "why" under a twistie, or end with "Want the details?". Then offer to show rough examples of what *their* evidence board will look like.
 

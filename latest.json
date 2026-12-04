@@ -1,7 +1,7 @@
 {
-  "version": "0.13.1",
-  "date": "2026-12-03",
-  "whats_new": "A small fix with a big irony: the plugin's \"is there a newer version?\" check was too polite. It waited its turn, and by the time its turn came, everyone had moved on. Jeff found out the hard way, running an old version of his own plugin.\n\nNow Claude checks first, before saying hello, and tells you in the very first line. And when it can't reach GitHub, it no longer assumes you're up to date. It tries again another way.\n\nIf you're reading this, it worked. Probably.",
+  "version": "0.14.0",
+  "date": "2026-12-04",
+  "whats_new": "Jeff spent a morning using his own plugin and found a dozen things he'd have yelled at a junior designer about. The tour now moves the board to each stop before talking about it. Imagine that.\n\nWhat just changed glows yellow for about 30 seconds, like someone went over it with a highlighter and then thought better of it. Suggestions land on the board right away, users come most important first, cards can be tagged with who they're for, and you can drag cards up and down a column.\n\nAlso: story mapping is garlic. Nobody goes to the kitchen just to make garlic. So you now title the evidence board, not \"the story map.\"",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

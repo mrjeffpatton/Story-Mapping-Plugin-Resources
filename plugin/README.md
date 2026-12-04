@@ -97,7 +97,20 @@ skills/explore-possible-solutions/references/ideation.md — brainstorming, sket
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.13.1. Feedback and additions welcome: jpattonassociates.com
+Version 0.14.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.14.0
+*A morning of Jeff test-driving his own plugin and muttering "no, not like that."*
+- **The tour keeps up with you.** The board moves to each stop before Claude talks about it, and every stop opens with a couple of sentences on what happens in that step, then an invitation to ask questions.
+- **Priming the pump.** Start from what you have, and Claude first tells you what it got out of it: how far it gets you for framing, users and the map, with a few highlights, and a promise to use all of it.
+- **You title the evidence board, not "the story map."** The map is one ingredient. Story mapping is garlic: nobody goes to the kitchen just to make garlic.
+- **Suggestions show up on the board right away,** and whatever just changed glows yellow for about 30 seconds, with the page scrolled to it.
+- **Several hypotheses,** one per kind of user with very different needs, side by side under HYPOTHESES.
+- **Users, most important first,** with an offer to take types deeper into profiles and proto-personas (drafted from your material and a bit of research), wider profile cards, and pictures Claude can change for you ("he should be at a laptop").
+- **Low confidence gets one question:** what's the concern? It's recorded as a risk and waits until you want it.
+- **Tag a card with who it's for.** A small name label at the bottom of the card. The words stay yours.
+- **More dragging on the web page:** move cards up and down a column, and reorder the users.
+- **No more broken pictures** in the users and canvas explanations, and a release check so it doesn't happen again.
 
 ### What's new in 0.13.1
 *The update check now actually checks.*

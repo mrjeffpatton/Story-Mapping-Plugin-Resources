@@ -39,6 +39,8 @@ Keep it short. Tell it in your own words, in Jeff's warm, plain, slightly self-d
 **Then you slice it.** Horizontal slices through the details are releases. Each one is aimed at what specific people will do and get. Each one is a whole story, so we never release a car without brakes.
 *Picture: `images/release-slices.png`*
 
+**It's an ingredient, not the meal.** See *Where story mapping fits*, below: the map sits in the middle of a bigger board.
+
 <details><summary>Why we bother</summary>
 
 Shared documents aren't shared understanding. Two people can read the same words and picture different things, and nobody finds out until something's built. Telling the story together, out loud, at a wall, is how we find out where we disagree. A map is like a vacation photo: it means everything to the people who were there, and not much to anyone else. So retell the story whenever you share it.
@@ -118,6 +120,18 @@ Then dig deeper into the people who have the problem, and how they cope today. T
 
 **Then compare.** Don't ask "is this idea good?" Ask "which of these looks most promising?" Each idea is a small card with a name, a sentence and a size (small, medium or large). Only the one you go forward with gets the full solution side of the canvas. The others stay on the board, in case a test says you guessed wrong.
 
+## Where story mapping fits
+
+*Source: Jeff, 2026-12-04.*
+
+**Story mapping is like garlic.** You go to the kitchen to cook something, and you put garlic in it. But nobody goes to the kitchen just to make garlic. Nobody builds a story map as their only thing, either. It's one ingredient in a bigger recipe for launching a new product, or a new capability in the product you have.
+
+**The rest of the recipe is on the evidence board.** Framing the idea, understanding the people, how they cope today, envisioning the experience, testing what has to be true, deciding what to measure, slicing small releases, building and learning. The story map sits in the middle of it and ties it together.
+
+> **It may be more important than garlic. But it doesn't stand alone.**
+
+Say it once or twice, lightly: when someone asks what story mapping is or what this plugin does, at the start of the tour, and at the tour's Map stop. That's also why Claude says "evidence board" for the whole thing and "story map" only for the map.
+
 ## Users: types, profiles, and proto-personas
 
 *Sources: "Pragmatic Personas" (StickyMinds); User Story Mapping (ch. 7).*
@@ -129,7 +143,7 @@ Then dig deeper into the people who have the problem, and how they cope today. T
 
 **Profile the ones that matter.** For each important type, write what we know: what they're like, what they do, what makes them happy and what makes them angry. Mark the gaps.
 
-**Give the most important one a name and a face.** Put on your novelist or screenwriter hat. A proto-persona is a made-up but believable person who helps us tell the story. It's built from what we know and believe, not from research yet.
+**Give the most important one a name and a face.** Put on your novelist or screenwriter hat. A profile describes a pool of people; a proto-persona is one good example picked from that pool, a made-up but believable person who helps us tell the story. It's built from what we know and believe, not from research yet. The questions Claude asks here are there to make that person more real, and to find the best example in the pool.
 
 **Each step replaces the one before.** A profile is a type with more detail. A persona is a profile with more detail. So the profile takes the type's place, and the persona takes the profile's place. One card per kind of user, never a profile and a persona of the same type. (You can step back down from a persona to a profile.)
 
