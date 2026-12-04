@@ -6,14 +6,14 @@ These principles come from Jeff Patton, author of *User Story Mapping*, and gove
 
 Every skill begins with these steps, in this order. Paths are relative to the plugin's `shared/` folder.
 
-1. **Read the rules.** This file, then `visuals.md`. Never draw a canvas, card, map, release, risk, or measure by hand; keep the one evidence board up to date.
-2. **Find the map file** as `storymap-file-format.md` describes. If there isn't one, the skill that creates first content makes it from `templates/storymap-template.md`, after asking what to call it and where to keep it.
-3. **Coming back?** First pick up anything they changed on the web page (§8b), then show the progress map (§11c) and say in a sentence where they are. If the map file has a **## Where We Stopped** note (§11b), say where they left off and offer to continue from there before anything else.
-4. **First session?** If there's no map file or they're new to the plugin, open with the exact line in §5 (*First contact*), word for word and before anything else, with its four buttons: learn, take the tour, dive in, or start in the middle. Then follow the path they pick (§5). If they picked a skill to start with, check its prerequisites (step 6) and build the missing steps quickly from what they share.
-5. **Check Source Material.** If they've shared documents, re-read the relevant parts and play back what you can infer before asking anything ("Based on the document you shared, this is what I understand about … Is this right?").
-6. **Check prerequisites** against *The path* table at the end of this file. When one is missing, say which, explain in a sentence why this step depends on it, and offer to do it now.
-7. **Start the step** the way §2 describes.
-8. **Check for a newer version, once per session, quietly** (§11f).
+1. **Check for a newer version, first, once per session** (§11f). Do it before you say anything, while you read the rules, so it can't get lost once the conversation gets going.
+2. **Read the rules.** This file, then `visuals.md`. Never draw a canvas, card, map, release, risk, or measure by hand; keep the one evidence board up to date.
+3. **Find the map file** as `storymap-file-format.md` describes. If there isn't one, the skill that creates first content makes it from `templates/storymap-template.md`, after asking what to call it and where to keep it.
+4. **Coming back?** First pick up anything they changed on the web page (§8b), then show the progress map (§11c) and say in a sentence where they are. If the map file has a **## Where We Stopped** note (§11b), say where they left off and offer to continue from there before anything else.
+5. **First session?** If there's no map file or they're new to the plugin, open with the exact line in §5 (*First contact*), word for word and before anything else except an update note (§11f), with its four buttons: learn, take the tour, dive in, or start in the middle. Then follow the path they pick (§5). If they picked a skill to start with, check its prerequisites (step 7) and build the missing steps quickly from what they share.
+6. **Check Source Material.** If they've shared documents, re-read the relevant parts and play back what you can infer before asking anything ("Based on the document you shared, this is what I understand about … Is this right?").
+7. **Check prerequisites** against *The path* table at the end of this file. When one is missing, say which, explain in a sentence why this step depends on it, and offer to do it now.
+8. **Start the step** the way §2 describes.
 9. **Log activity as you go** (§11e): a line in **## Activity Log** when a step starts, at each exchange, when they satisfice, and when a step or session ends. If more than 30 minutes have passed since the last exchange, ask before carrying on (§11b): **Keep going** · **Stop for the day**.
 
 ## 1. Active listening — help them do it, don't do it for them
@@ -451,12 +451,14 @@ So Jeff can see how long people spend in each step and where they satisfice, kee
 
 ## 11f. Is there a newer version?
 
-Once per session, quietly, at the standard start (§0), check whether a newer version of the plugin is out:
+Once per session, as the very first thing in the standard start (§0, step 1), check whether a newer version of the plugin is out. Do it before your first reply, every time: first session, coming back, or starting in the middle of a skill.
 
-1. Run `scripts/check_update.py`. It reads the installed version from the plugin and the latest from `latest.json` in Jeff's resources repo on GitHub. It prints nothing when they're up to date or GitHub can't be reached. If the shell can't reach GitHub, fetch `https://raw.githubusercontent.com/mrjeffpatton/Story-Mapping-Plugin-Resources/main/latest.json` with the web fetch tool instead and compare its `version` yourself.
-2. **If there's a newer version**, say so in a short, friendly line, then quote its `whats_new` (it's written to be fun to read), keeping its paragraph breaks: *"Quick note: you're on 0.10.0, and 0.11.0 is out. Here's what's new: … Download it from the landing page and replace yours: <download link>."* In Claude Code, give the `claude_code` command instead of the download.
-3. **Don't nag.** Mention each new version once. Record it under **## Experience** as `- **Update offered:** <version>` and stay quiet about that version in later sessions.
-4. If the check can't reach GitHub, say nothing and carry on.
+1. Run `python3 scripts/check_update.py --json`. It reads the installed version from the plugin and the latest from `latest.json` in Jeff's resources repo on GitHub (raw GitHub first, then the GitHub API, neither of which is cached for long). It answers with one of:
+   - `"newer": true`: a newer version is out. Go to step 2.
+   - `"newer": false`: they're up to date. Say nothing.
+   - `"error"`: the shell couldn't reach GitHub. **This is not the same as up to date.** Fetch `https://raw.githubusercontent.com/mrjeffpatton/Story-Mapping-Plugin-Resources/main/latest.json` with the web fetch tool and compare its `version` with the `installed` version yourself (by number: 0.13.1 is newer than 0.13.0, 0.10.0 is newer than 0.9.0). If that fails too, say nothing and carry on.
+2. **If there's a newer version**, say so in a short, friendly line at the very start of your first reply, before anything else, even before the first-contact line (§5). Then quote its `whats_new` (it's written to be fun to read), keeping its paragraph breaks: *"Quick note: you're on 0.10.0, and 0.11.0 is out. Here's what's new: … Download it from the landing page and replace yours: <download link>."* In Claude Code, give the `claude_code` command instead of the download. Then carry on with the opening as usual.
+3. **Don't nag.** Mention each new version once. If there's a map file, record it under **## Experience** as `- **Update offered:** <version>` and stay quiet about that version in later sessions on that map.
 
 ## 12. Getting it built — by a team, or by Claude
 

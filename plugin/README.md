@@ -97,7 +97,12 @@ skills/explore-possible-solutions/references/ideation.md — brainstorming, sket
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.13.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.13.1. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.13.1
+*The update check now actually checks.*
+- **Checks first.** Claude looks for a newer version before it says anything, at the start of every session, instead of somewhere in the middle where it got lost. If there's one, you'll hear about it in the first line.
+- **"Can't reach GitHub" no longer looks like "you're up to date."** When the shell can't get through, Claude tries the web instead. The backup source is now the GitHub API, which is current on release day.
 
 ### What's new in 0.13.0
 *Start with just a problem. Solutions can wait.*
@@ -125,7 +130,7 @@ Version 0.13.0. Feedback and additions welcome: jpattonassociates.com
 - **One question at the end of every step:** "Is this good enough for now?" Move on, keep working, or satisfice and come back later. The next step is offered once, and if you go back to rework something, Claude stays there with you.
 - **Big changes get a full read-through.** When the solution grows (or shrinks), a user comes or goes, or the problem changes, Claude re-reads the whole frame for anything that no longer fits, and asks the confidence question again.
 - **Suggested rewrites on the board.** When Claude suggests rewording something you've kept, it shows up beside the original in a dashed box, not just in the chat. You keep it, change it, or keep the original.
-- **"Is there a newer version?"** Once per session, quietly. If there is, Claude tells you once, with a (hopefully) fun summary of what's new and where to get it.
+- **"Is there a newer version?"** Once per session, first thing. If there is, Claude tells you once, with a (hopefully) fun summary of what's new and where to get it.
 
 ### What's new in 0.10.0
 *From Jeff and Chris's test run, 2026-12-01.*

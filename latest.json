@@ -1,7 +1,7 @@
 {
-  "version": "0.13.0",
+  "version": "0.13.1",
   "date": "2026-12-03",
-  "whats_new": "You can start with just a problem now. Claude frames the problem side of the canvas, writes a problem hypothesis, and holds off on solutions until you've met the people and seen how they cope today.\n\nThen there's a new skill for exploring possible solutions, because your first idea is never your best. Ideas become little cards; only the winner gets a full canvas. Came with a solution? Claude will kindly ask if you'd like to look at alternatives. It knows what it's like to be handed an assignment.\n\nPlus a brand-new progress map: a hub, then a line, with a triangle Warhol would admire. And if you show up with twenty problems, you're gonna need a bigger plugin.",
+  "whats_new": "A small fix with a big irony: the plugin's \"is there a newer version?\" check was too polite. It waited its turn, and by the time its turn came, everyone had moved on. Jeff found out the hard way, running an old version of his own plugin.\n\nNow Claude checks first, before saying hello, and tells you in the very first line. And when it can't reach GitHub, it no longer assumes you're up to date. It tries again another way.\n\nIf you're reading this, it worked. Probably.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

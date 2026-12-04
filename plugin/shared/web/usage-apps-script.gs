@@ -1,6 +1,6 @@
 /**
  * Story Mapping Plugin — usage notes → Google Sheet.
- * Plugin version: 0.13.0 (update this line with every release)
+ * Plugin version: 0.13.1 (update this line with every release)
  *
  * Receives notes from https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/usage/
  * and adds one row per note to the "Story Mapping Plugin — Usage Notes" sheet.

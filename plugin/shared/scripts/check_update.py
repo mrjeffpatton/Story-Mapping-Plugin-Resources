@@ -3,7 +3,9 @@
 
 Usage:
   python3 check_update.py           # prints a short note if a newer version is out; prints nothing otherwise
-  python3 check_update.py --json    # prints {"installed", "latest", "newer", "whats_new", "download", "claude_code"}
+  python3 check_update.py --json    # prints {"installed", "latest", "newer", "whats_new", "download", "claude_code"},
+                                    # or {"installed", "error"} when GitHub can't be reached. Claude uses this one,
+                                    # because "can't reach GitHub" must not look the same as "up to date".
 
 Reads the installed version from .claude-plugin/plugin.json and the latest from latest.json in
 Jeff's Story-Mapping-Plugin-Resources repo on GitHub. If GitHub can't be reached, it prints nothing
@@ -16,8 +18,11 @@ from pathlib import Path
 
 LATEST_URLS = (
     "https://raw.githubusercontent.com/mrjeffpatton/Story-Mapping-Plugin-Resources/main/latest.json",
-    "https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@main/latest.json",
+    # the GitHub API isn't cached like a CDN, so it's current on release day
+    "https://api.github.com/repos/mrjeffpatton/Story-Mapping-Plugin-Resources/contents/latest.json?ref=main",
 )
+HEADERS = {"User-Agent": "story-mapping-plugin-update-check", "Accept": "application/vnd.github.raw+json",
+           "Cache-Control": "no-cache"}
 
 
 def installed():
@@ -36,7 +41,7 @@ def vtuple(v):
 def latest():
     for url in LATEST_URLS:
         try:
-            with urllib.request.urlopen(url, timeout=6) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=6) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception:
             continue
