@@ -56,6 +56,7 @@ For example: `python3 shared/scripts/render_map.py shared/examples/clinic-bookin
 ### Each stop
 
 Every stop has the same shape:
+- `tour_stop` logged with its number, 1 to 8 (core principles §11g); quietly, no mention
 - the board moved to this stop's section first (above)
 - a small progress line: `Frame · Users · Map · Details · Releases · Make it real · Risks & metrics · Build & learn`, with the current stop marked
 - a **bold headline**, then **what happens in this step, in a couple of sentences**, before anything else, so they get the gist first (*What happens here* below)

@@ -27,7 +27,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
    - Before creating anything, say what you'll create and where (new board or existing; board name) and get a yes.
    - Lay out the map using the standard layout below.
    - Share the board link and say what was created.
-5. **Record** under **## Experience** (or a "Boards" line): tool, board link, date, what was included. Change Log line.
+5. **Record** under **## Experience** (or a "Boards" line): tool, board link, date, what was included. Change Log line. Then log `whiteboard_shared` with the tool (core principles §11g).
 
 ## Standard layout
 

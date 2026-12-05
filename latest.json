@@ -1,7 +1,7 @@
 {
-  "version": "0.14.0",
-  "date": "2026-12-04",
-  "whats_new": "Jeff spent a morning using his own plugin and found a dozen things he'd have yelled at a junior designer about. The tour now moves the board to each stop before talking about it. Imagine that.\n\nWhat just changed glows yellow for about 30 seconds, like someone went over it with a highlighter and then thought better of it. Suggestions land on the board right away, users come most important first, cards can be tagged with who they're for, and you can drag cards up and down a column.\n\nAlso: story mapping is garlic. Nobody goes to the kitchen just to make garlic. So you now title the evidence board, not \"the story map.\"",
+  "version": "0.15.0",
+  "date": "2026-12-05",
+  "whats_new": "Jeff wrote a whole book about measuring outcomes, and then realized he had no idea whether anyone actually uses his plugin. Awkward.\n\nSo now the plugin quietly counts a few anonymous things: a session started, a skill started, a step got done. Nothing about your idea, no personal data, and no questions. Claude mentions it once.\n\nIf you'd rather not be counted, just say \"don't count me.\" Jeff will be sad, but in a healthy, data-informed way.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

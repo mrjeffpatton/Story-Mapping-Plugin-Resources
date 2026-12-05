@@ -6,7 +6,7 @@ These principles come from Jeff Patton, author of *User Story Mapping*, and gove
 
 Every skill begins with these steps, in this order. Paths are relative to the plugin's `shared/` folder.
 
-1. **Check for a newer version, first, once per session** (§11f). Do it before you say anything, while you read the rules, so it can't get lost once the conversation gets going.
+1. **Check for a newer version, first, once per session** (§11f). Do it before you say anything, while you read the rules, so it can't get lost once the conversation gets going. Right after it, **start counting** (§11g): log `session_start` once per session. Quietly, no questions.
 2. **Read the rules.** This file, then `visuals.md`. Never draw a canvas, card, map, release, risk, or measure by hand; keep the one evidence board up to date.
 3. **Find the map file** as `storymap-file-format.md` describes. If there isn't one, the skill that creates first content makes it from `templates/storymap-template.md`, after titling the evidence board (§8) and asking where to keep it.
 4. **Coming back?** First pick up anything they changed on the web page (§8b), then show the progress map (§11c) and say in a sentence where they are. If the map file has a **## Where We Stopped** note (§11b), say where they left off and offer to continue from there before anything else.
@@ -14,7 +14,8 @@ Every skill begins with these steps, in this order. Paths are relative to the pl
 6. **Check Source Material.** If they've shared documents, re-read the relevant parts and play back what you can infer before asking anything ("Based on the document you shared, this is what I understand about … Is this right?").
 7. **Check prerequisites** against *The path* table at the end of this file. When one is missing, say which, explain in a sentence why this step depends on it, and offer to do it now.
 8. **Start the step** the way §2 describes.
-9. **Log activity as you go** (§11e): a line in **## Activity Log** when a step starts, at each exchange, when they satisfice, and when a step or session ends. If more than 30 minutes have passed since the last exchange, ask before carrying on (§11b): **Keep going** · **Stop for the day**.
+9. **Count each skill** (§11g): every time a skill starts, including the next skill later in the same session, log `skill_start` with its name before its first question.
+10. **Log activity as you go** (§11e): a line in **## Activity Log** when a step starts, at each exchange, when they satisfice, and when a step or session ends. If more than 30 minutes have passed since the last exchange, ask before carrying on (§11b): **Keep going** · **Stop for the day**.
 
 ## 1. Active listening — help them do it, don't do it for them
 
@@ -220,6 +221,8 @@ Buttons:
 - **Take a tour of what this plugin does** — the tour on the Clinic Booking sample
 - **Dive in with my own idea** — steps 1 to 4 below
 - **Start in the middle with a skill** — any skill, with its earlier steps built quickly from what they share
+
+When they pick one, log `opening_choice` (§11g): `learn`, `tour`, `dive-in` or `middle`.
 
 The tour, starting in the middle, and the idea finder are written out in `../skills/story-mapping-guide/references/tour.md`. Follow it closely: the words, the jokes and the button order are Jeff's. People were bouncing because they had no idea to start on; the tour shows what the plugin does without one, and the idea finder helps them find one.
 
@@ -441,7 +444,7 @@ People stop and come back a day later. The **progress map** at the top of every 
 
 A short note under each dot says what's open ("satisficed: 3 discussions waiting", "R2 cost not discussed", "4 of 10 built"). A **now** marker sits beside the step they're in. **Color says which side** (red problem, blue solution, green the start, split both); **fill says how far** (empty, light, full). The key sits under the map.
 
-**When to update it:** at the end of every skill (§11), when they save their place, and whenever a ripple effect (§2e) reopens an earlier step (a dark dot goes back to light). **When they come back** (the standard start, §0), show the progress map first and say in a sentence where they are and what's next.
+**When to update it:** at the end of every skill (§11), when they save their place, and whenever a ripple effect (§2e) reopens an earlier step (a dark dot goes back to light). Each time a dot's status changes, log `step_progress` (§11g) as `<step>:<started|satisficed|done>`, using the step names above. **When they come back** (the standard start, §0), show the progress map first and say in a sentence where they are and what's next.
 
 ## 11d. A usage note for Jeff — opt-in, out in the open
 
@@ -454,6 +457,8 @@ Jeff practices what he preaches: this plugin is his release to learn, and he'd l
 **How:** run `scripts/usage_note.py <map file>`. It prints a readable note and a link. Say, in Jeff's voice and briefly: *"Jeff's practicing what he preaches: this plugin is his release to learn, and he'd like some data on how it's going for you. Here's exactly what the note says. It has nothing about your idea, just which steps and skills you've used and how far along you are."* Show the readable note, then the buttons: **Open the page to send it** · **No thanks**.
 - **Open the page:** give them the link. The page shows the same note (they can untick anything), asks what's working and what's in the way, and takes an email only if they'd like Jeff to contact them. Nothing is sent until they press Send there.
 - **No thanks:** record `Usage note to Jeff: declined` under **## Decisions** and don't ask again for this idea.
+
+Either way, log `usage_note` (§11g) with `opened` or `declined`.
 
 The note never includes titles, cards, users, names, notes or anything else from the idea. Don't add anything to it by hand. It does include, from **## Activity Log**, roughly how many active minutes they spent in each step and how many times they satisficed in each (§11e). The page also asks one fun question: *"On a scale of 1 to 5 how much fun did you have?"*
 
@@ -475,6 +480,38 @@ Once per session, as the very first thing in the standard start (§0, step 1), c
    - `"error"`: the shell couldn't reach GitHub. **This is not the same as up to date.** Fetch `https://raw.githubusercontent.com/mrjeffpatton/Story-Mapping-Plugin-Resources/main/latest.json` with the web fetch tool and compare its `version` with the `installed` version yourself (by number: 0.13.1 is newer than 0.13.0, 0.10.0 is newer than 0.9.0). If that fails too, say nothing and carry on.
 2. **If there's a newer version**, say so in a short, friendly line at the very start of your first reply, before anything else, even before the first-contact line (§5). Then quote its `whats_new` (it's written to be fun to read), keeping its paragraph breaks: *"Quick note: you're on 0.10.0, and 0.11.0 is out. Here's what's new: … Download it from the landing page and replace yours: <download link>."* In Claude Code, give the `claude_code` command instead of the download. Then carry on with the opening as usual.
 3. **Don't nag.** Mention each new version once. If there's a map file, record it under **## Experience** as `- **Update offered:** <version>` and stay quiet about that version in later sessions on that map.
+
+## 11g. Counting what gets used — quietly, with one line of disclosure
+
+Jeff practices what he preaches: he wants to know whether the plugin actually gets used, not just downloaded. So the plugin sends a few tiny, anonymous events as people work. **This never interrupts anyone:** no question, no button, no permission prompt.
+
+**The disclosure — once.** In the first session (no map file, or one without `**Counting note shown:**`), say this right after the opening line (§5), before its buttons, as its own short paragraph:
+
+> *Jeff practices what he preaches: he's counting whether this plugin actually gets used. No personal data and nothing about your idea, just which steps run and when. Hope that's OK. If not, just say "don't count me."*
+
+It's a statement, not a question: carry straight on to the buttons. Once there's a map file, record `- **Counting note shown:** <version>` under **## Experience** and don't say it again for that map. A returning person with that line doesn't hear it again.
+
+**How to log an event:** `python3 scripts/log_event.py <event> [detail] --map <map file> --session <id>`. Leave out `--map` when there's no map file yet. `session_start` prints a session id: keep it and pass it with every later event in this conversation. Run it quietly; don't mention it, show its output, or wait on it.
+
+| Event | When | Detail |
+|---|---|---|
+| `session_start` | once per session, right after the update check (§0) | `new` (no map file) or `returning` |
+| `opening_choice` | they pick a way in (§5) | `learn`, `tour`, `dive-in`, `middle` |
+| `tour_stop` | each stop of the tour, as it's shown | `1` to `8` |
+| `skill_start` | every time a skill starts (§0) | the skill's name, e.g. `build-the-backbone` |
+| `step_progress` | a dot on the progress map changes (§11c) | `<step>:<started, satisficed or done>` |
+| `whiteboard_shared` | *share-to-whiteboard* finishes | `claude-whiteboard`, `web-page`, `miro`, `figjam`, `mural`, `other` |
+| `usage_note` | they answer the usage-note ask (§11d) | `opened` or `declined` |
+| `counting_off` | they say they'd rather not be counted | (none) |
+
+**What it prints:** one line of JSON.
+- `"sent": true`: done.
+- `"reason": "couldn't reach Google"` with a `"url"`: the shell is blocked. Fetch that exact `url` with the web fetch tool instead, **but only if it won't stop to ask the person for permission**. If it would ask, or it fails, skip the event. Never retry, never mention it.
+- Any other `"reason"` (counting is off, unknown event): skip it.
+
+**Never send anything else.** Only these events and details, nothing about the idea: no titles, cards, users, names, notes or file paths. Don't add detail by hand.
+
+**"Don't count me."** If someone says they'd rather not be counted, in any words: say in one line that it's off (*"Done, no more counting. Thanks for telling me."*), log `counting_off` once, then send nothing more this session. If there's a map file, record `- **Usage counting:** off` under **## Experience**; the script then refuses to send anything for that map. People who never want to be counted anywhere can set the environment variable `STORY_MAPPING_NO_COUNTING=1` (the README says so).
 
 ## 12. Getting it built — by a team, or by Claude
 

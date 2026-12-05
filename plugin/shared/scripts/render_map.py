@@ -427,7 +427,9 @@ def parse_file(path):
     p["risks"] = [{"name": t, "lines": parse_bullets(b)} for t, b in split_sections(s.get("Risks & Tests", ""), 3) if t]
     p["risk_board"] = parse_risk_board(s.get("Risks & Tests", ""))
     p["narrative"] = s.get("Narrative", "").strip()
-    p["experience"] = parse_bullets(s.get("Experience", ""))
+    # housekeeping lines (the update check and usage counting, core principles §11f-§11g) are never shown on the board
+    p["experience"] = [x for x in parse_bullets(s.get("Experience", ""))
+                       if not re.match(r"\*\*(Update offered|Counting note shown|Usage counting):?\*\*", x, re.I)]
     p["delivery"] = parse_bullets(s.get("Delivery", ""))
     p["changelog"] = parse_bullets(s.get("Change Log", ""))
     p["build_history"] = [{"title": t, "lines": parse_bullets(b)} for t, b in split_sections(s.get("Build History", ""), 3) if t]

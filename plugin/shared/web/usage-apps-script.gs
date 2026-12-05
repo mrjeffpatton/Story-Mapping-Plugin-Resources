@@ -1,6 +1,11 @@
 /**
- * Story Mapping Plugin — usage notes → Google Sheet.
- * Plugin version: 0.14.0 (update this line with every release)
+ * Story Mapping Plugin — usage notes and usage counts → Google Sheet.
+ * Plugin version: 0.15.0 (update this line with every release)
+ *
+ * Usage counts (plugin v0.15.0): the plugin sends small anonymous events (shared/scripts/log_event.py) as
+ * GET requests with t=event. Each one becomes a row on the "Events" tab. refreshSummary() rebuilds the
+ * "Summary" tab from them; run installHourlySummary() once to keep it fresh. The usage notes stay on the
+ * first tab, as before.
  *
  * Receives notes from https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/usage/
  * and adds one row per note to the "Story Mapping Plugin — Usage Notes" sheet.
@@ -127,8 +132,199 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  const q = (e && e.parameter) || {};
+  if (q.t === 'event') return logEvent(q);
   return reply({ ok: true, about: 'Story Mapping Plugin usage notes. POST a note here.' });
+}
+
+// ---------- usage counts (plugin v0.15.0) ----------
+
+const EVENTS_TAB = 'Events';
+const SUMMARY_TAB = 'Summary';
+const EVENT_NAMES = ['session_start', 'opening_choice', 'tour_stop', 'skill_start', 'step_progress',
+  'whiteboard_shared', 'usage_note', 'counting_off'];
+const EVENT_HEADERS = ['Received', 'Event', 'Detail', 'Session', 'Map id', 'Plugin version', 'Where'];
+const GAP_MINUTES = 30;   // a longer gap is a break, not time in a skill
+
+/** Short, plain words only: anything else is dropped. */
+function plain(v, n) {
+  return String(v || '').replace(/[^A-Za-z0-9 &:'._-]/g, '').trim().slice(0, n);
+}
+
+function tab(ss, name, headers) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name, ss.getSheets().length);   // at the end, so the notes tab stays first
+    if (headers) { sh.appendRow(headers); sh.setFrozenRows(1); }
+  }
+  return sh;
+}
+
+function logEvent(q) {
+  const ev = plain(q.e, 30);
+  if (EVENT_NAMES.indexOf(ev) < 0) return reply({ ok: false, error: 'unknown event' });
+  const row = [new Date(), ev, clip(plain(q.d, 60), 60), plain(q.s, 20), plain(q.m, 20), plain(q.v, 20), plain(q.h, 20)];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    tab(SpreadsheetApp.openById(SHEET_ID), EVENTS_TAB, EVENT_HEADERS).appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+  return reply({ ok: true });
+}
+
+/** Rebuilds the Summary tab from the Events tab. Run it by hand, or once on a timer: installHourlySummary(). */
+function refreshSummary() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ev = tab(ss, EVENTS_TAB, EVENT_HEADERS);
+  const data = ev.getLastRow() > 1 ? ev.getRange(2, 1, ev.getLastRow() - 1, 7).getValues() : [];
+  const rows = data.map(function (r) {
+    return { t: new Date(r[0]), e: String(r[1]), d: String(r[2]), s: String(r[3]), m: String(r[4]), v: String(r[5]), h: String(r[6]) };
+  }).filter(function (r) { return !isNaN(r.t) && r.s; }).sort(function (a, b) { return a.t - b.t; });
+
+  const uniq = function (list) { return Object.keys(list.reduce(function (o, x) { if (x) o[x] = 1; return o; }, {})); };
+  const count = function (pred, key) { return uniq(rows.filter(pred).map(function (r) { return r[key]; })).length; };
+  const median = function (xs) {
+    if (!xs.length) return '';
+    const a = xs.slice().sort(function (x, y) { return x - y; }), mid = Math.floor(a.length / 2);
+    return Math.round(a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2);
+  };
+  const weekOf = function (d) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));          // Monday
+    return Utilities.formatDate(x, ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd');
+  };
+  const out = [];
+  const block = function (title, headers, body) {
+    out.push([title]); out.push(headers);
+    (body.length ? body : [headers.map(function () { return ''; })]).forEach(function (b) { out.push(b); });
+    out.push([]);
+  };
+  const isE = function (name) { return function (r) { return r.e === name; }; };
+
+  // the funnel: from starting the plugin to the usage note
+  const started = count(isE('session_start'), 's');
+  block('From start to usage note (sessions, or maps where noted)', ['Stage', 'Count'], [
+    ['Sessions started', started],
+    ['Sessions that started a skill', count(isE('skill_start'), 's')],
+    ['Maps (ideas) worked on', count(function (r) { return r.m; }, 'm')],
+    ['Maps that started Map the solution', count(function (r) { return r.e === 'step_progress' && r.d.indexOf('Map the solution:') === 0; }, 'm')],
+    ['Maps that started a release strategy', count(function (r) { return r.e === 'step_progress' && r.d.indexOf('Create your release strategy:') === 0; }, 'm')],
+    ['Usage notes opened', rows.filter(function (r) { return r.e === 'usage_note' && r.d === 'opened'; }).length],
+    ['Opted out of counting', count(isE('counting_off'), 's')]
+  ]);
+
+  // by week
+  const weeks = {};
+  const firstSeen = {};
+  rows.forEach(function (r) {
+    const w = weekOf(r.t);
+    weeks[w] = weeks[w] || { sessions: {}, newS: {}, back: {}, maps: {}, newMaps: 0 };
+    if (r.e === 'session_start') { weeks[w].sessions[r.s] = 1; (r.d === 'returning' ? weeks[w].back : weeks[w].newS)[r.s] = 1; }
+    if (r.m) { weeks[w].maps[r.m] = 1; if (!firstSeen[r.m]) { firstSeen[r.m] = w; weeks[w].newMaps++; } }
+  });
+  block('By week (week starting Monday)', ['Week', 'Sessions', 'New (no map yet)', 'Returning (with a map)', 'Maps worked on', 'New maps'],
+    Object.keys(weeks).sort().reverse().map(function (w) {
+      const k = weeks[w];
+      return [w, Object.keys(k.sessions).length, Object.keys(k.newS).length, Object.keys(k.back).length, Object.keys(k.maps).length, k.newMaps];
+    }));
+
+  // which way in
+  const tally = function (name) {
+    const t = {};
+    rows.filter(isE(name)).forEach(function (r) { t[r.d || '(none)'] = t[r.d || '(none)'] || {}; t[r.d || '(none)'][r.s] = 1; });
+    return Object.keys(t).map(function (k) { return [k, Object.keys(t[k]).length]; }).sort(function (a, b) { return b[1] - a[1]; });
+  };
+  block('Opening choice', ['Choice', 'Sessions'], tally('opening_choice'));
+
+  // tour: how many sessions reached each stop
+  const furthest = {};
+  rows.filter(isE('tour_stop')).forEach(function (r) { furthest[r.s] = Math.max(furthest[r.s] || 0, Number(r.d) || 0); });
+  const tourRows = [];
+  for (let n = 1; n <= 8; n++) tourRows.push([n, Object.keys(furthest).filter(function (s) { return furthest[s] >= n; }).length]);
+  block('Tour: sessions that reached each stop', ['Stop', 'Sessions'], tourRows);
+
+  // skills: how often, and median minutes (skill_start to the next event in the same session; gaps over 30 minutes don't count)
+  const bySession = {};
+  rows.forEach(function (r) { (bySession[r.s] = bySession[r.s] || []).push(r); });
+  const skill = {};
+  Object.keys(bySession).forEach(function (s) {
+    const list = bySession[s];
+    list.forEach(function (r, i) {
+      if (r.e !== 'skill_start') return;
+      const k = skill[r.d] = skill[r.d] || { starts: 0, sessions: {}, maps: {}, mins: [] };
+      k.starts++; k.sessions[s] = 1; if (r.m) k.maps[r.m] = 1;
+      // time runs until the next skill starts or the session's last event, skipping breaks
+      let mins = 0, j = i;
+      while (j + 1 < list.length && list[j + 1].e !== 'skill_start' && list[j + 1].e !== 'session_start') {
+        const gap = (list[j + 1].t - list[j].t) / 60000;
+        if (gap > GAP_MINUTES) break;
+        mins += gap; j++;
+      }
+      if (j + 1 < list.length && list[j + 1].e === 'skill_start') {
+        const gap = (list[j + 1].t - list[j].t) / 60000;
+        if (gap <= GAP_MINUTES) mins += gap;
+      }
+      if (mins > 0) k.mins.push(mins);
+    });
+  });
+  block('Skills', ['Skill', 'Times started', 'Sessions', 'Maps', 'Median minutes', 'Timed starts'],
+    Object.keys(skill).map(function (k) {
+      const x = skill[k];
+      return [k, x.starts, Object.keys(x.sessions).length, Object.keys(x.maps).length, median(x.mins), x.mins.length];
+    }).sort(function (a, b) { return b[1] - a[1]; }));
+
+  // how far maps get: the latest status of each step, per map
+  const latest = {};
+  rows.filter(isE('step_progress')).forEach(function (r) {
+    const parts = r.d.split(':'), step = parts[0], status = parts[1] || '';
+    if (r.m) (latest[step] = latest[step] || {})[r.m] = status;
+  });
+  block('Progress: maps by step', ['Step', 'Maps started or satisficed', 'Maps mostly done'],
+    Object.keys(latest).map(function (step) {
+      const m = latest[step], ids = Object.keys(m);
+      return [step, ids.filter(function (i) { return m[i] !== 'done'; }).length, ids.filter(function (i) { return m[i] === 'done'; }).length];
+    }).sort(function (a, b) { return (b[1] + b[2]) - (a[1] + a[2]); }));
+
+  block('Plugin version (sessions)', ['Version', 'Sessions'],
+    (function () {
+      const t = {};
+      rows.filter(isE('session_start')).forEach(function (r) { (t[r.v] = t[r.v] || {})[r.s] = 1; });
+      return Object.keys(t).sort().reverse().map(function (v) { return [v, Object.keys(t[v]).length]; });
+    })());
+  block('Where (sessions)', ['Where', 'Sessions'],
+    (function () {
+      const t = {};
+      rows.filter(isE('session_start')).forEach(function (r) { (t[r.h] = t[r.h] || {})[r.s] = 1; });
+      return Object.keys(t).map(function (h) { return [h, Object.keys(t[h]).length]; });
+    })());
+  block('Boards shared', ['Where to', 'Sessions'], tally('whiteboard_shared'));
+  block('Usage note ask', ['Answer', 'Sessions'], tally('usage_note'));
+
+  const sh = tab(ss, SUMMARY_TAB, null);
+  sh.clear();
+  const width = 6;
+  const grid = [['Story mapping plugin: usage summary', 'Updated', new Date(), '', '', '']].concat(
+    [new Array(width).fill('')],
+    out.map(function (r) { const x = r.slice(0, width); while (x.length < width) x.push(''); return x; }));
+  sh.getRange(1, 1, grid.length, width).setValues(grid);
+  sh.getRange(1, 1).setFontWeight('bold').setFontSize(13);
+  grid.forEach(function (r, i) {
+    if (i > 1 && r[0] !== '' && r.slice(1).every(function (c) { return c === ''; }) && grid[i + 1] && grid[i + 1][0] !== '')
+      sh.getRange(i + 1, 1).setFontWeight('bold');
+  });
+  return 'Summary updated: ' + rows.length + ' events';
+}
+
+/** Run once: rebuilds the Summary tab every hour. */
+function installHourlySummary() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'refreshSummary') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('refreshSummary').timeBased().everyHours(1).create();
+  return refreshSummary();
 }
 
 function reply(obj) {

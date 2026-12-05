@@ -99,6 +99,10 @@ shared/scripts/render_map.py      — HTML view and JSON export (Python 3, stand
 
 Version 0.14.0. Feedback and additions welcome: jpattonassociates.com
 
+### What's new in 0.15.0
+*Jeff is now measuring outcomes. Yes, his own.*
+- **Counting what gets used.** The plugin quietly sends a few tiny, anonymous events (a session started, a skill started, a progress step changed) so Jeff can see whether it actually gets used. No questions, no interruptions, and nothing about your idea. Claude mentions it once, at the start. Say "don't count me" and it stops. See **What gets counted** below.
+
 ### What's new in 0.14.0
 *A morning of Jeff test-driving his own plugin and muttering "no, not like that."*
 - **The tour keeps up with you.** The board moves to each stop before Claude talks about it, and every stop opens with a couple of sentences on what happens in that step, then an invitation to ask questions.
@@ -210,6 +214,16 @@ From Jeff's ideas and Pete's test run (a vinyl collection app, built and shipped
 - User cards: small labels (User type, User profile, Proto-persona). Types stay small. Profiles and proto-personas use a canvas with name and type on top, then Picture, About, Behavior, and Motivations.
 - Release strategy opens by offering an explanation, suggests releases by name and target outcome, then asks before slicing.
 - A house art style (indie manga comedy meets flat-color pop) for profile pictures and design comics.
+
+## What gets counted
+
+Jeff practices what he preaches: he wants to know whether this plugin actually gets used, not just downloaded. So, as you work, the plugin sends a few tiny, anonymous events to a Google Sheet only Jeff can see. Claude says so once, at the start, and never asks you anything about it.
+
+**What's sent:** the event (a session started; which way in you picked; a tour stop; a skill started; a progress-map step started, satisficed or done; a board shared; your answer to the usage-note ask), the plugin version, a random id for the session, an anonymous id for your map that can't be turned back into anything, and whether it's Claude Code or the Claude app. The sheet stamps the time.
+
+**What's never sent:** your name, email, company, titles, cards, users, notes, file names, or anything you typed. No IP address either: the sheet never sees one.
+
+**Turning it off:** say "don't count me" (any words will do) and Claude stops, and remembers it for that map. To never be counted anywhere, set the environment variable `STORY_MAPPING_NO_COUNTING=1`. The code that sends events is `shared/scripts/log_event.py`; read it, it's short.
 
 ## A usage note for Jeff (opt-in)
 
