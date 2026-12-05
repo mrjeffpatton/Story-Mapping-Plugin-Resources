@@ -22,7 +22,7 @@ Jeff Patton's Story Mapping plugin for Claude, and the resources it uses.
 - `latest.json`: the current version and a friendly one-line "what's new", which the plugin checks to suggest updating.
 - `usage/`: the opt-in usage note page.
 - `inline-images/`: pictures the plugin shows inline (below).
-- `tools/`: release checks.
+- `tools/`: release checks.  
 
 ## Releasing a new version
 
