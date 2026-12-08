@@ -164,10 +164,21 @@ def main():
         req = urllib.request.Request(url, headers={"User-Agent": "story-mapping-plugin-counting"})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             body = r.read(2000).decode("utf-8", "replace")
-        ok = '"ok":true' in body.replace(" ", "")
+        try:
+            reply = json.loads(body)
+        except Exception:
+            reply = {}
+        reply = reply if isinstance(reply, dict) else {}
+        # Only the event handler's own answer counts: {"ok": true} and nothing else. A script deployed
+        # before 0.15.0 answers every GET with {"ok": true, "about": ...} and keeps nothing, so that
+        # answer must not look like success.
+        ok = reply.get("ok") is True and "about" not in reply
         out["sent"] = ok
         if not ok:
-            out["reason"] = "the sheet didn't accept it"
+            if "about" in reply:
+                out["reason"] = "the sheet's web app is an older version that drops events (redeploy it)"
+            else:
+                out["reason"] = "the sheet didn't accept it"
     except Exception:
         out["reason"] = "couldn't reach Google"
         out["url"] = url

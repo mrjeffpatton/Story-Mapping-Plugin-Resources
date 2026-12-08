@@ -97,7 +97,11 @@ skills/explore-possible-solutions/references/ideation.md — brainstorming, sket
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.14.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.15.1. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.15.1
+*Counting that actually counts.*
+- **Events no longer vanish quietly.** If the usage sheet is running an older script that drops events, the plugin now notices instead of taking its cheerful "ok" at face value.
 
 ### What's new in 0.15.0
 *Jeff is now measuring outcomes. Yes, his own.*

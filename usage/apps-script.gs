@@ -1,6 +1,6 @@
 /**
  * Story Mapping Plugin — usage notes and usage counts → Google Sheet.
- * Plugin version: 0.15.0 (update this line with every release)
+ * Plugin version: 0.15.1 (update this line with every release)
  *
  * Usage counts (plugin v0.15.0): the plugin sends small anonymous events (shared/scripts/log_event.py) as
  * GET requests with t=event. Each one becomes a row on the "Events" tab. refreshSummary() rebuilds the

@@ -1,7 +1,7 @@
 {
-  "version": "0.15.0",
-  "date": "2026-12-05",
-  "whats_new": "Jeff wrote a whole book about measuring outcomes, and then realized he had no idea whether anyone actually uses his plugin. Awkward.\n\nSo now the plugin quietly counts a few anonymous things: a session started, a skill started, a step got done. Nothing about your idea, no personal data, and no questions. Claude mentions it once.\n\nIf you'd rather not be counted, just say \"don't count me.\" Jeff will be sad, but in a healthy, data-informed way.",
+  "version": "0.15.1",
+  "date": "2026-12-07",
+  "whats_new": "Turns out the plugin was very politely counting things and handing them to a sheet that was throwing them away. Both sides said \"ok!\" Nobody checked.\n\nNow the plugin can tell when the sheet isn't really listening, so the counting actually counts. Measure outcomes, not outputs, Jeff. Even your own.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }
