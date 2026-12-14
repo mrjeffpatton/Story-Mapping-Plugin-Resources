@@ -27,7 +27,7 @@ The script puts each value in the column whose header matches, so you can move, 
 
 ## Usage counts (v0.15.0): the Events and Summary tabs
 
-From v0.15.0 the plugin also sends tiny anonymous events (`plugin/shared/scripts/log_event.py`, core principles §11g) to the same web app, as GET requests with `t=event`. Each one becomes a row on a new **Events** tab: Received, Event, Detail, Session, Map id, Plugin version, Where. The script makes the tab the first time an event arrives, at the end, so the usage notes stay on the first tab. "Map id" is the same anonymous id as the notes' "Idea id", so the two can be matched.
+From v0.15.0 the plugin also sends tiny anonymous events (`plugin/shared/scripts/log_event.py`, core principles §11g) to the same web app, only for people who said yes to counting, as GET requests with `t=event`. Each one becomes a row on a new **Events** tab: Received, Event, Detail, Session, Map id, Plugin version, Where. The script makes the tab the first time an event arrives, at the end, so the usage notes stay on the first tab. "Map id" is the same anonymous id as the notes' "Idea id", so the two can be matched.
 
 **To turn it on (once):**
 

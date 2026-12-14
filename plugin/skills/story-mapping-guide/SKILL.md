@@ -33,7 +33,7 @@ Buttons: **Learn a bit about stories and story mapping** · **Take a tour of wha
 ## 2. The evidence board, the flow, and how to begin
 
 Follow core principles §5 exactly, one step per turn, with buttons:
-1. **Introduce the evidence board** exactly as core principles §5 step 1 says: the detective-movie line first, then `../../shared/images/evidence-board.webp` at half size (inline and left-aligned, from `https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@main/inline-images/evidence-board.webp`), then the "sync our brains" description from `explanations.md`.
+1. **Introduce the evidence board** exactly as core principles §5 step 1 says: the detective-movie line first, then `../../shared/images/evidence-board.webp` at half size (inline and left-aligned, from `https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@9fbddb2319a79677484df175f4dbae8873f65e7d/inline-images/evidence-board.webp`), then the "sync our brains" description from `explanations.md`.
 2. **Ask how they'd like to see it:** Claude Whiteboard, a web page, Miro/FigJam/Mural, or "show me examples first". Examples are rough and blurry, with no map shock. Record the choice under **## Experience**.
 3. **Describe the basic flow:** frame the idea, dig deeper into users, then map how users will experience it.
 4. **Offer ways to begin:** "Ask me questions" (one at a time), "Prime the pump with what I have" (a document, notes, or a small existing web app; say what you got out of it before asking anything), or "Actually, I don't have an idea yet" (the idea finder in `references/tour.md`).

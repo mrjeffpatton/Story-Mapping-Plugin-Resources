@@ -221,13 +221,15 @@ From Jeff's ideas and Pete's test run (a vinyl collection app, built and shipped
 
 ## What gets counted
 
-Jeff practices what he preaches: he wants to know whether this plugin actually gets used, not just downloaded. So, as you work, the plugin sends a few tiny, anonymous events to a Google Sheet only Jeff can see. Claude says so once, at the start, and never asks you anything about it.
+Jeff practices what he preaches: he wants to know whether this plugin actually gets used, not just downloaded. So, if you say yes, the plugin sends a few tiny, anonymous events to a Google Sheet only Jeff can see. Claude asks once, right after you pick a way in: **Yes, count me** or **No thanks**. Nothing is sent before you answer, and nothing at all if you say no.
 
-**What's sent:** the event (a session started; which way in you picked; a tour stop; a skill started; a progress-map step started, satisficed or done; a board shared; your answer to the usage-note ask), the plugin version, a random id for the session, an anonymous id for your map that can't be turned back into anything, and whether it's Claude Code or the Claude app. The sheet stamps the time.
+**What's sent:** the event (a session started; which way in you picked; a tour stop; a skill started; a progress-map step started, satisficed or done; a board shared; your answer to the usage-note ask), the plugin version, a random id for the session, a short id for your map, and whether it's Claude Code or the Claude app. The sheet stamps the time. The map id is made from your map's title and start date, so the usage note can be matched with the counts; it can't be read back, but it isn't random either.
 
-**What's never sent:** your name, email, company, titles, cards, users, notes, file names, or anything you typed. No IP address either: the sheet never sees one.
+**What's never sent:** your name, email, company, titles, cards, users, notes, file names, or anything you typed. No IP address either: the sheet never sees one. (Google, which runs the sheet, receives the request like any web request.)
 
-**Turning it off:** say "don't count me" (any words will do) and Claude stops, and remembers it for that map. To never be counted anywhere, set the environment variable `STORY_MAPPING_NO_COUNTING=1`. The code that sends events is `shared/scripts/log_event.py`; read it, it's short.
+**Changing your mind:** say "don't count me" (any words will do) and Claude stops, and remembers it for that map. To never be counted anywhere, set the environment variable `STORY_MAPPING_NO_COUNTING=1`. The code that sends events is `shared/scripts/log_event.py`; read it, it's short, and `--dry-run` shows exactly what would be sent.
+
+Everything the plugin sends or fetches is listed in [PRIVACY.md](PRIVACY.md).
 
 ## A usage note for Jeff (opt-in)
 
