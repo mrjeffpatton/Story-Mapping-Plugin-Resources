@@ -131,7 +131,7 @@ def parse_table(body):
     return {"header": header, "rows": data}
 
 
-STATUS_TAG_RE = re.compile(r"^(built|added|S\d+)\b\s*(.*)$", re.I)
+STATUS_TAG_RE = re.compile(r"^(built|added|learned|S\d+)\b\s*(.*)$", re.I)
 FOR_TAG_RE = re.compile(r"^for\s*:\s*(.+)$", re.I)
 
 
@@ -143,7 +143,7 @@ def parse_card(text):
     m = re.match(r"^(%s)\s*:\s*(.*)$" % "|".join(JOURNEY_KINDS), clean, re.I)
     if m:
         kind, clean = m.group(1).lower(), m.group(2).strip()
-    built = added = None
+    built = added = learned = None
     suggestion = ""
     shown, for_users = [], []
     for t in tags:
@@ -160,12 +160,32 @@ def parse_card(text):
             built = sm.group(2).strip() or "yes"
         elif word == "added":
             added = sm.group(2).strip() or "yes"
+        elif word == "learned":
+            learned = sm.group(2).strip() or "yes"
         else:
             suggestion = sm.group(1).upper()
     releases = [t.upper() for t in shown if RELEASE_RE.match(t)]
     level = next((t.lower() for t in shown if t.lower() in ("good", "better", "best", "recover")), "")
     return {"text": clean, "tags": shown, "releases": releases, "kind": kind, "level": level,
-            "built": built, "added": added, "suggestion": suggestion, "for": for_users}
+            "built": built, "added": added, "learned": learned, "suggestion": suggestion, "for": for_users, "back": []}
+
+
+# The back of the card (v0.16.0): indented lines under a card, "section: text".
+BACK_SECTIONS = [("status", "Status"), ("for", "For"), ("why", "Why they'd want to"), ("looks", "Looks like"),
+                 ("build", "Build notes"), ("risk", "Risks & questions"), ("sketch", "Sketches"), ("metrics", "Metrics"),
+                 ("learned", "What we learned"), ("notes", "Notes"), ("ticket", "Ticket"), ("claude", "Claude's notes")]
+BACK_ALIASES = {"why": "why", "looks like": "looks", "looks": "looks", "screen": "looks", "build": "build", "build notes": "build",
+                "risk": "risk", "risks": "risk", "question": "risk", "questions": "risk", "sketch": "sketch", "sketches": "sketch",
+                "metrics": "metrics", "metric": "metrics", "learned": "learned", "what we learned": "learned", "note": "notes",
+                "notes": "notes", "ticket": "ticket", "claude": "claude", "claude's notes": "claude"}
+
+
+def parse_back_line(text):
+    """'why: …' -> ('why', '…', None); 'claude (2026-12-15): …' -> ('claude', '…', '2026-12-15'); else a note."""
+    m = re.match(r"^([A-Za-z' ]+?)\s*(?:\(([^)]*)\))?\s*:\s*(.*)$", text)
+    if m and m.group(1).strip().lower() in BACK_ALIASES:
+        return (BACK_ALIASES[m.group(1).strip().lower()], m.group(3).strip(), (m.group(2) or "").strip() or None)
+    return ("notes", text.strip(), None)
 
 
 def parse_map(body):
@@ -191,7 +211,10 @@ def parse_map(body):
             act["steps"].append(step)
         elif re.match(r"^\s*[-*]\s+", line):
             item = re.sub(r"^\s*[-*]\s+", "", line)
-            if step is not None:
+            indented = len(line) - len(line.lstrip()) >= 2
+            if step is not None and indented and step["details"]:
+                step["details"][-1]["back"].append(parse_back_line(item))   # the back of the card
+            elif step is not None:
                 step["details"].append(parse_card(item))
             else:
                 result["intro"].append(item)
@@ -1128,8 +1151,8 @@ PALETTE = {  # kind: (background, edge, label)
     "workaround": ("#f7f6f3", "#8a877f", "Workaround"),
     "idea": ("#f7f6f3", "#8a877f", "Idea"),
 }
-STATUS_COLORS = {"built": "#2e7d32", "notyet": "#8a8f96", "added": "#00897b", "suggestion": "#8a877f"}
-STATUS_LABELS = {"built": "✓ Built", "notyet": "Not yet built", "added": "+ Added after build",
+STATUS_COLORS = {"built": "#2e7d32", "notyet": "#8a8f96", "added": "#00897b", "learned": "#00796b", "suggestion": "#8a877f"}
+STATUS_LABELS = {"built": "✓ Built", "notyet": "Not yet built", "added": "+ Added after build", "learned": "◆ Learned",
                  "suggestion": "Claude's suggestion, not kept yet"}
 
 
@@ -1156,6 +1179,8 @@ def card_status(c, building):
         out.append(f'<span class="cstat st-notyet">{STATUS_LABELS["notyet"]}</span>')
     if c.get("added"):
         out.append(f'<span class="cstat st-added">{STATUS_LABELS["added"]}</span>')
+    if c.get("learned"):
+        out.append(f'<span class="cstat st-learned">{STATUS_LABELS["learned"]}</span>')
     return "".join(out)
 
 
@@ -1192,9 +1217,73 @@ def map_key(m, releases, journey=False):
         statuses += ["built", "notyet"]
     if any(c.get("added") for c in cards):
         statuses.append("added")
+    if any(c.get("learned") for c in cards):
+        statuses.append("learned")
     sug = any(c.get("draft") for c in cards) or any(a.get("draft") for a in m["activities"]) or \
         any(s.get("draft") for a in m["activities"] for s in a["steps"])
     return color_key(kinds, statuses, sug)
+
+
+VIEW_OVERRIDE = ""   # --view orientation
+TAGINFO = {}   # F#/A#/D#/M# -> its words, so a card's back can show what its tags mean (set in render_html)
+
+
+def card_back(c):
+    """The back of a card as [[section, label, text], …]: status and tags first, then what's written on the back."""
+    out = []
+    st = []
+    if c.get("built"):
+        w = nice_when(c["built"])
+        st.append("built" + (" " + w if w else ""))
+    if c.get("added"):
+        st.append("added after build")
+    if c.get("learned"):
+        st.append("changed because of what we learned")
+    if st:
+        out.append(["status", "Status", "; ".join(st)])
+    if c.get("for"):
+        out.append(["for", "For", ", ".join(c["for"])])
+    risks = [t for t in c["tags"] if re.match(r"^[AFD]\d+$", t, re.I)]
+    mets = [t for t in c["tags"] if re.match(r"^M\d+$", t, re.I)]
+    for sec, text, date in c.get("back") or []:
+        out.append([sec, dict(BACK_SECTIONS).get(sec, "Notes"), (date + ": " if date else "") + text])
+    if risks:
+        out.append(["risk", "Risks & questions", "; ".join(f"{t} {TAGINFO.get(t.upper(), '')}".strip() for t in risks)])
+    if mets:
+        out.append(["metrics", "Metrics", "; ".join(f"{t} {TAGINFO.get(t.upper(), '')}".strip() for t in mets)])
+    order = [k for k, _ in BACK_SECTIONS]
+    out.sort(key=lambda x: order.index(x[0]) if x[0] in order else 99)
+    return out
+
+
+def orient_view_html(m):
+    """The orientation view of a big map (v0.16.0): activities with their steps hanging below, faint dots per step."""
+    begin, end, _ = begin_end(m)
+    cols = []
+    n_steps = n_cards = 0
+    for a in m["activities"]:
+        if not a["steps"]:
+            continue
+        steps = ""
+        for st in a["steps"]:
+            ds = st["details"]
+            n_steps += 1
+            n_cards += len(ds)
+            if ds:
+                dots = "".join(f'<i class="{"b" if d.get("built") else "n"}" title="{E(d["text"])}"></i>' for d in ds)
+                rels = sorted({(d["releases"][:1] or ["—"])[0] for d in ds})
+                hint = f'<div class="om-hint">{dots}<span>{len(ds)} · {E(" ".join(rels))}</span></div>'
+            else:
+                hint = '<div class="om-hint"><span>no cards yet</span></div>'
+            steps += f'<div class="om-step">{inline_md(st["title"])}{hint}</div>'
+        cols.append(f'<div class="om-col"><div class="om-who">{E(a["who"])}</div>'
+                    f'<div class="om-act">{inline_md(a["title"])}</div>{steps}</div>')
+    b = f'<div class="om-begin" title="Begins">{inline_md(begin)}</div>' if begin else ""
+    e = f'<div class="om-end" title="Ends">{inline_md(end)}</div>' if end else ""
+    return (f'<div id="om" hidden><div class="om-row">{b}{"".join(cols)}{e}</div>'
+            f'<p class="om-foot">{len(cols)} activities · {n_steps} steps · {n_cards} detail cards folded away. '
+            f'The faint dots under each step are its cards (filled = built), with the releases they\'re in. '
+            f'Switch to <b>Full map</b> to see the details and releases.</p></div>')
 
 
 def render_map_grid(m, releases, users, measures, base_dir, journey=False):
@@ -1248,7 +1337,9 @@ def render_map_grid(m, releases, users, measures, base_dir, journey=False):
             # the verb phrase first; the kind (Good, Better…) goes small at the bottom with tags and status
             foot = (user_tags(c.get("for"), users, base_dir) + (f"<span class=ctype>{E(label)}</span>" if label else "")
                     + badges(tags) + card_status(c, building))
-            inner.append(f'<div class="card detail k-{k}{nb}{draft_cls(c)}" data-card="{E(c["text"])}">'
+            back = "" if journey else f' data-back="{E(json.dumps(card_back(c)))}"'
+            lc = " learned" if c.get("learned") else ""
+            inner.append(f'<div class="card detail k-{k}{nb}{lc}{draft_cls(c)}" data-card="{E(c["text"])}"{back}>'
                          f'<div class="ctext">{inline_md(c["text"])}</div>'
                          f'{("<div class=cfoot>" + foot + "</div>") if foot else ""}</div>')
         attrs = f' data-step="{E(step)}" data-rel="{E(rel)}"' if step is not None and not journey else ""
@@ -1271,7 +1362,16 @@ def render_map_grid(m, releases, users, measures, base_dir, journey=False):
             building = nbuilt > 0
             prog = (f'<div class="relprog"><div class="relbar"><span style="width:{int(100 * nbuilt / max(1, len(allc)))}%"></span></div>'
                     f'{nbuilt} of {len(allc)} built</div>') if building else ""
-            out.append(f'<div class="lane-label rel-label{draft_cls(r)}"><div class="relname"><b>{E(r["id"])}</b> {inline_md(r["name"])}</div>{prog}{mhtml}</div>')
+            nlearned = sum(1 for c in allc if c.get("learned"))
+            wwl = field(r["fields"], "What we learned")
+            learned_html = ""
+            if wwl or nlearned or field(r["fields"], "Released"):
+                score = f'<div class="relscore">{nlearned} change{"" if nlearned == 1 else "s"} from learning</div>' if nlearned else ""
+                learned_html = (f'<div class="relwwl"><b>What we learned</b>{score}'
+                                + (f'<p>{inline_md(wwl)}</p>' if wwl else "")
+                                + f'<a href="#learned-{E(r["id"].lower())}">the full story</a></div>')
+            out.append(f'<div class="lane-label rel-label{draft_cls(r)}" data-rel="{E(r["id"])}" data-learned="{nlearned}">'
+                       f'<div class="relname"><b>{E(r["id"])}</b> {inline_md(r["name"])}</div>{prog}{mhtml}{learned_html}</div>')
             for (_, _, st), col in zip(steps, lane):
                 out.append(cell(col, building, True, st["title"], r["id"]).replace('class="cell"', 'class="cell lanecell"', 1))
             out.append('<div class="rel-label"></div>')
@@ -1317,7 +1417,18 @@ def render_release(r, m, measures):
              f'<div class="link z-value"><h4>Target outcome</h4>{("<p>" + inline_md(field(f, "Target outcome", "Outcomes", "Outcome")) + "</p>") if field(f, "Target outcome", "Outcomes", "Outcome") else ph("Target outcome")}</div>'
              f'<div class="arrow">→</div><div class="link z-value"><h4>Metrics</h4>{met_html}</div><div class="arrow">→</div>'
              f'<div class="link z-value"><h4>Impact</h4>{("<p>" + inline_md(field(f, "Impact")) + "</p>") if field(f, "Impact") else ph("Impact")}</div></div>')
-    shown = {"description", "target outcome", "outcomes", "outcome", "metrics", "impact", "target users"}
+    wwl_fields = [(l, v) for l, v in f if l.lower() in ("released", "results", "how it felt", "surprises", "what we learned", "decision")]
+    if wwl_fields:
+        lcards = [c["text"] for a in (m or {}).get("activities", []) for s_ in a["steps"] for c in s_["details"]
+                  if c.get("learned") and c["releases"] and c["releases"][0] == r["id"]]
+        chain = chain + (
+            f'<div class="link z-learned wwl" id="learned-{E(r["id"].lower())}"><h4>What we learned</h4>'
+            + "".join(f"<p><strong>{E(l)}:</strong> {inline_md(v)}</p>" for l, v in wwl_fields)
+            + (f'<p><strong>{len(lcards)} change{"" if len(lcards) == 1 else "s"} from learning:</strong></p><ul>'
+               + "".join(f"<li>{inline_md(x)}</li>" for x in lcards) + "</ul>" if lcards else "")
+            + "</div>")
+    shown = {"description", "target outcome", "outcomes", "outcome", "metrics", "impact", "target users",
+             "released", "results", "how it felt", "surprises", "what we learned", "decision"}
     rest = "".join(f"<li><strong>{E(l)}:</strong> {inline_md(v)}</li>" for l, v in f if l.lower() not in shown)
     rest += "".join(f"<li>{inline_md(x)}</li>" for x in r["loose"])
     tu = field(f, "Target users")
@@ -3303,6 +3414,139 @@ EDIT_CSS = """
 #idlenote button{border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:#6b6b6b}
 """
 
+V16_CSS = """
+.card.detail.learned{--kbg:#e6f6f3;background:#e6f6f3!important;border-left-color:#00897b!important}
+.cstat.st-learned,.kstat.st-learned{color:#00796b;font-weight:600}
+.relwwl{margin-top:8px;font-size:.78rem;line-height:1.35;color:#3d3a32;border-top:1px solid #e2ddd0;padding-top:6px}
+.relwwl p{margin:3px 0}.relwwl a{font-size:.75rem}.relscore{color:#00796b;font-weight:700;margin:2px 0}
+.link.z-learned{background:#eef8f6;border:2px solid #00897b;border-radius:6px;padding:10px 14px;margin-top:12px}.link.z-learned p{margin:4px 0}
+.flip{position:absolute;top:0;right:0;width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;z-index:3}
+.card{position:relative}
+.flip::before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 18px 18px 0;border-color:transparent #d9d4c7 transparent transparent;transition:border-width .12s}
+.flip.has::before{border-color:transparent #6b6457 transparent transparent}
+.flip:hover::before,.flip:focus-visible::before{border-width:0 24px 24px 0}
+.flip:focus-visible{outline:2px solid #3b6ea8;outline-offset:1px}
+.flip .n{position:absolute;top:1px;right:2px;font:700 9px/1 system-ui,sans-serif;color:#fff;pointer-events:none}
+.flip:not(.has) .n{display:none}
+#cb-wrap{position:fixed;inset:0;background:rgba(30,28,24,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+#cb-wrap.on{display:flex}#cb{width:min(600px,100%);perspective:1600px}
+#cb-inner{display:grid;transition:transform .45s;transform-style:preserve-3d}#cb-inner.back{transform:rotateY(180deg)}
+#cb .face{grid-area:1/1;background:#fffdf4;border-left:8px solid #c9a227;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.25);backface-visibility:hidden;-webkit-backface-visibility:hidden;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b2a27}
+#cb .front{padding:40px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}#cb .front h3{font-size:26px;line-height:1.2;margin:0}
+#cb .backside{transform:rotateY(180deg);overflow:auto;max-height:88vh;padding:22px 26px 18px}
+.bk-head{border-bottom:1px solid #e6dfc9;padding-bottom:8px;margin-bottom:10px}.bk-head small{color:#8a836f;font-size:11px;text-transform:uppercase;letter-spacing:.06em}.bk-head b{display:block;font-size:17px}
+.sec{margin:10px 0 0}.sec h4{margin:0 0 2px;font-size:12px;color:#6b6457;text-transform:uppercase;letter-spacing:.05em}
+.sec div[contenteditable]{padding:3px 5px;margin-left:-5px;border-radius:3px;outline:none;white-space:pre-wrap}
+.sec div[contenteditable]:hover{background:#f6f0dc}.sec div[contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px #c9a227}
+.sec.claude div{color:#555;font-style:italic}.sec.ro div{color:#5b5648}
+.bk-foot{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:16px;padding-top:10px;border-top:1px solid #e6dfc9;flex-wrap:wrap}
+#cb button,#cb select,.mapbar button{font:14px system-ui;padding:6px 12px;border-radius:4px;border:1px solid #b9b19b;background:#fff;cursor:pointer;min-height:36px;color:#2b2a27}
+.bk-empty{color:#8a836f;font-style:italic}
+.mapbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px;font:14px system-ui,sans-serif}
+.mapbar .seg{display:inline-flex;border:1px solid #b9b19b;border-radius:6px;overflow:hidden}.mapbar .seg button{border:0;border-radius:0;font-weight:600}
+.mapbar .seg button[aria-pressed=true]{background:#3d3a32;color:#fff}.mapbar .desc{color:#6b6457;max-width:60ch}
+.mapbar .slices{display:flex;gap:6px;align-items:center;margin-left:auto}
+.tw{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 6px 0 -2px;border:1px solid #b9b19b;border-radius:4px;background:#fff;cursor:pointer;font-size:11px;vertical-align:middle;transition:transform .15s}
+.lane-label.closed .tw{transform:rotate(-90deg)}.lane-label.closed .relprog,.lane-label.closed .relmet,.lane-label.closed .relwwl{display:none}
+.lanecell.closed{background:#ebe6d6;border-top:3px solid #b9b19b;min-height:0;height:46px;padding:0;overflow:visible;position:relative}
+.lanecell .peek{display:none}
+.lanecell.closed>*{display:none}.lanecell.closed>.peek{display:block;position:absolute;left:10px;top:12px;z-index:2;font-size:.85rem;color:#3d3a32;white-space:nowrap}
+#om{overflow-x:auto;padding:4px 2px 10px}.om-row{display:flex;gap:10px;align-items:flex-start;width:max-content}
+.om-col{display:flex;flex-direction:column;gap:6px;width:150px}
+.om-who{font-size:10.5px;color:#8a836f;line-height:1.25;height:40px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.om-act{background:#fdebd9;border-left:6px solid #e07b23;padding:8px 9px;font:700 13px/1.25 system-ui;color:#5a3108;height:58px;box-sizing:border-box;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.om-step{background:#e3edfb;border-left:6px solid #3f78c4;padding:6px 9px;font:13px/1.25 system-ui;color:#1f3c66;min-height:40px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.om-hint{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:5px;opacity:.55}.om-step:hover .om-hint{opacity:1}
+.om-hint i{flex:none;width:7px;height:7px;border-radius:50%;display:inline-block;box-sizing:border-box}.om-hint i.b{background:#2f7a3e}.om-hint i.n{border:1px solid #8a836f}
+.om-hint span{font-size:10px;color:#5b5648;margin-left:3px}
+.om-begin,.om-end{width:86px;height:86px;flex:none;margin-top:46px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 10.5px/1.2 system-ui;padding:8px}
+.om-begin{border-radius:50%;background:#7cc68a;border:3px solid #2f7a3e;color:#123d1b}
+.om-end{background:#ef8b86;color:#5a0f0b;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.om-foot{color:#6b6457;font-size:13px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){#cb-inner,.tw,.flip::before{transition:none}}
+"""
+
+BOARD_JS = r"""<div id="cb-wrap" role="dialog" aria-modal="true" aria-label="Card"><div id="cb"><div id="cb-inner">
+<div class="face front"><h3 id="cb-ftext"></h3><div style="display:flex;justify-content:space-between;align-items:center"><span id="cb-fcount" class="bk-empty"></span><button type="button" id="cb-toback">Flip to the back ↻</button></div></div>
+<div class="face backside"><div class="bk-head"><small>Back of the card</small><b id="cb-btext"></b></div><div id="cb-secs"></div>
+<div class="bk-foot"><select id="cb-add" aria-label="Add to the back"><option value="">+ Add to the back…</option></select><span><button type="button" id="cb-tofront">↻ Front</button> <button type="button" id="cb-close">Close</button></span></div></div>
+</div></div></div>
+<script>
+(function(){
+  var grid=document.querySelector('.grid'); if(!grid)return;
+  var ST=window.SM_STATE||{}, save=function(c){if(window.smSave)window.smSave(c);}, ev=function(e,d){if(window.smEvent)window.smEvent(e,d);};
+  // ---- the back of the card
+  var KINDS=[['why',"Why they'd want to"],['looks','Looks like'],['build','Build notes'],['risk','Risks & questions'],['sketch','Sketches'],['metrics','Metrics'],['learned','What we learned'],['notes','Notes'],['claude',"Claude's notes"]];
+  var RO={status:1,for:1};
+  var wrap=document.getElementById('cb-wrap'),inner=document.getElementById('cb-inner'),secs=document.getElementById('cb-secs'),add=document.getElementById('cb-add');
+  KINDS.forEach(function(k){var o=document.createElement('option');o.value=k[0];o.textContent=k[1];add.appendChild(o);});
+  var cur=null,curBtn=null,opened=0;
+  function backOf(card){try{return JSON.parse(card.dataset.back||'[]');}catch(e){return [];}}
+  function stepOf(card){var c=card.closest('.cell[data-step]');return c?c.dataset.step:'';}
+  function paint(b,card){var n=backOf(card).length;b.classList.toggle('has',n>0);b.querySelector('.n').textContent=n||'';
+    b.title=n?'Flip to the back ('+n+' thing'+(n>1?'s':'')+')':'Nothing on the back yet: flip to add';b.setAttribute('aria-label',b.title);}
+  function render(){var b=backOf(cur);secs.innerHTML='';
+    if(!b.length){secs.innerHTML='<p class="bk-empty">Nothing on the back yet. Add why people would want this, a sketch, build notes, risks or metrics.</p>';}
+    b.forEach(function(x,i){var d=document.createElement('div');d.className='sec'+(x[0]==='claude'?' claude':'')+(RO[x[0]]?' ro':'');
+      var h=document.createElement('h4');h.textContent=x[1];var t=document.createElement('div');t.textContent=x[2];
+      if(!RO[x[0]]){t.contentEditable='true';t.addEventListener('focus',function(){t.dataset.before=t.textContent;});
+        t.addEventListener('blur',function(){var now=t.textContent.trim(),was=(t.dataset.before||'').trim();if(now===was)return;
+          var bb=backOf(cur);bb[i][2]=now;cur.dataset.back=JSON.stringify(bb);
+          save({type:'back',card:cur.dataset.card,step:stepOf(cur),section:x[1],from:was,to:now});ev('card_back','section_edited:'+x[0]);});}
+      d.appendChild(h);d.appendChild(t);secs.appendChild(d);});}
+  function open(card,btn){cur=card;curBtn=btn;var t=card.dataset.card||'';document.getElementById('cb-ftext').textContent=t;document.getElementById('cb-btext').textContent=t;
+    var n=backOf(card).length;document.getElementById('cb-fcount').textContent=n?n+' thing'+(n>1?'s':'')+' on the back':'Nothing on the back yet';
+    render();inner.classList.remove('back');wrap.classList.add('on');opened=Date.now();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){inner.classList.add('back');});});
+    document.getElementById('cb-tofront').focus();ev('card_back','opened');}
+  function close(){if(!cur)return;if(Date.now()-opened>3000)backOf(cur).forEach(function(x){ev('card_back','read:'+x[0]);});
+    wrap.classList.remove('on');if(curBtn){paint(curBtn,cur);curBtn.focus();}cur=null;}
+  document.getElementById('cb-toback').onclick=function(){inner.classList.add('back');};
+  document.getElementById('cb-tofront').onclick=function(){inner.classList.remove('back');};
+  document.getElementById('cb-close').onclick=close;
+  wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('on'))close();});
+  add.onchange=function(){var k=add.value;if(!k||!cur)return;var lab=KINDS.filter(function(x){return x[0]===k;})[0][1];
+    var bb=backOf(cur);bb.push([k,lab,'']);cur.dataset.back=JSON.stringify(bb);render();add.value='';ev('card_back','section_added:'+k);
+    var eds=secs.querySelectorAll('[contenteditable]');if(eds.length)eds[eds.length-1].focus();};
+  function decorate(card){if(card.querySelector(':scope>.flip')||card.dataset.back===undefined)return;
+    var b=document.createElement('button');b.type='button';b.className='flip';b.draggable=false;b.innerHTML='<span class="n"></span>';card.appendChild(b);paint(b,card);
+    ['pointerdown','mousedown','dragstart','touchstart'].forEach(function(e){b.addEventListener(e,function(x){x.stopPropagation();},true);});
+    b.addEventListener('click',function(x){x.stopPropagation();x.preventDefault();open(card,b);});}
+  grid.querySelectorAll('.card.detail[data-back]').forEach(decorate);
+  // ---- the map bar: full map or orientation view, and folding release slices
+  var labels=[].slice.call(grid.querySelectorAll('.lane-label.rel-label[data-rel]'));
+  var om=document.getElementById('om'),bar=document.createElement('div');bar.className='mapbar';
+  bar.innerHTML='<div class="seg" role="group" aria-label="Map view"><button type="button" data-v="full">Full map</button><button type="button" data-v="orientation">Orientation map</button></div>'
+    +'<span class="desc"><b>Orientation map:</b> just the backbone, activities with their steps hanging below. No details, no releases.</span>'
+    +(labels.length?'<span class="slices"><b>Release slices</b><button type="button" data-a="built">Close built releases</button><button type="button" data-a="all">Open all</button></span>':'');
+  var anchor=om||grid.parentElement; anchor.parentElement.insertBefore(bar,anchor);
+  function view(v,user){var o=v==='orientation'&&om;if(om)om.hidden=!o;grid.parentElement.style.display=o?'none':'';
+    var sl=bar.querySelector('.slices');if(sl)sl.style.display=o?'none':'';
+    bar.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===(o?'orientation':'full')));});
+    if(user){save({type:'view',view:o?'orientation':'full'});ev('board_view',o?'orientation':'full');}}
+  var closed=(ST.closed||[]).slice();
+  function rid(l){return l.dataset.rel;}
+  function cells(r){return grid.querySelectorAll('.lanecell[data-rel="'+r+'"]');}
+  function apply(l){var r=rid(l),c=closed.indexOf(r)>=0;l.classList.toggle('closed',c);var b=l.querySelector('.tw');if(b){b.setAttribute('aria-expanded',String(!c));b.title=(c?'Open ':'Close ')+r;}
+    [].forEach.call(cells(r),function(x){x.classList.toggle('closed',c);});}
+  function setClosed(list,user,what){closed=list;labels.forEach(apply);if(user){save({type:'slices',closed:closed.slice()});ev('board_view',what);}}
+  labels.forEach(function(l){var r=rid(l),name=l.querySelector('.relname');var b=document.createElement('button');b.type='button';b.className='tw';b.textContent='▼';
+    b.addEventListener('click',function(e){e.stopPropagation();var c=closed.indexOf(r)>=0;setClosed(c?closed.filter(function(x){return x!==r;}):closed.concat([r]),true,c?'slice_opened':'slice_closed');});
+    name.insertBefore(b,name.firstChild);
+    var n=0;[].forEach.call(cells(r),function(x){n+=x.querySelectorAll('.card.detail').length;});
+    var prog=(l.querySelector('.relprog')||{}).textContent||'',lc=+(l.dataset.learned||0);
+    var h=[n+' card'+(n===1?'':'s')+' hidden',prog.trim(),lc?'<b>'+lc+' change'+(lc===1?'':'s')+' from learning</b>':''].filter(Boolean).join(' · ');
+    var first=cells(r)[0];if(first){var p=document.createElement('div');p.className='peek';p.innerHTML=h+'  ·  click ▶ to open';first.appendChild(p);}});
+  bar.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+    if(t.dataset.v)view(t.dataset.v,true);
+    if(t.dataset.a==='all')setClosed([],true,'slice_opened');
+    if(t.dataset.a==='built')setClosed(labels.filter(function(l){var m=(l.querySelector('.relprog')||{}).textContent||'';var x=m.match(/(\d+) of (\d+) built/);return x&&x[1]===x[2];}).map(rid),true,'slice_closed');});
+  labels.forEach(apply);view(ST.view||'full',false);
+})();
+</script>"""
+
+
 IDLE_JS = """<div id="idlenote" role="status"><span><b>Done for the day?</b> Tell Claude, and it'll save your place.</span>
 <button type="button" aria-label="Dismiss" id="idleclose">×</button></div>
 <script>
@@ -3334,6 +3578,9 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
     if(c.type==='add')return 'Added card "'+c.text+'" under step: '+c.step+' in '+relName(c.rel);
     if(c.type==='order')return 'Moved "'+c.card+'" '+(c.before?'above "'+c.before+'"':'to the bottom')+' (step: '+c.step+', in '+relName(c.rel)+')';
     if(c.type==='users')return 'Reordered the users: '+c.order.join(', ');
+    if(c.type==='back')return 'Changed the back of "'+c.card+'": '+c.section+(c.from?' from "'+c.from+'"':'')+' to "'+c.to+'"'+(c.step?' (step: '+c.step+')':'');
+    if(c.type==='slices')return 'Release slices closed: '+(c.closed.length?c.closed.join(', '):'none')+' (keep this under Experience)';
+    if(c.type==='view')return 'Switched the map to the '+c.view+' view (keep this under Experience)';
     return JSON.stringify(c);}
   function text(){return 'Changes I made on the story map web page ('+document.title+'):\n'+changes.map(function(c){return '- '+describe(c);}).join('\n');}
   function refresh(){bar.hidden=!changes.length;cnt.textContent=changes.length+(changes.length===1?' change':' changes');
@@ -3343,6 +3590,9 @@ EDIT_JS = r"""<div id="cbar" hidden><div><b>Your changes</b> · <span id="ccount
     try{localStorage.setItem(KEY,JSON.stringify(changes));}catch(e){}
     if(db){try{db.collection('board_changes').doc(c.at.replace(/[^0-9]/g,'')+Math.floor(Math.random()*1000)).set({change:c,text:describe(c),applied:false});}catch(e){}}
     refresh();}
+  window.smSave=save;
+  // counts only (card backs opened and read, views, folded slices): saved for Claude to relay, never shown as changes
+  window.smEvent=function(ev,detail){if(db){try{db.collection('board_events').doc(Date.now()+''+Math.floor(Math.random()*1000)).set({event:ev,detail:detail,at:new Date().toISOString(),sent:false});}catch(e){}}};
   function cellOf(el){return el.closest('.cell[data-step]');}
   // where a dragged card will land: before the first card whose middle is below the pointer (null = at the bottom)
   function after(cell,y){var cs=[].slice.call(cell.querySelectorAll('.card.detail')).filter(function(c){return c!==window.__drag;});
@@ -3417,6 +3667,26 @@ def render_html(doc, source_name, base_dir, piece="all"):
     users = p["users"]
     is_orient = meta.get("type") == "orientation"
     want = lambda *names: piece == "all" or piece in names
+    global TAGINFO
+    TAGINFO = {}
+    for row in (p.get("assumptions") or {}).get("rows", []):
+        if row and row[0]:
+            TAGINFO[row[0].strip().upper()] = row[1] if len(row) > 1 else ""
+    for d in p.get("discussions") or []:
+        TAGINFO[d["id"].upper()] = d.get("topic", "")
+    for row in (p.get("measures") or {}).get("rows", []):
+        if row and row[0]:
+            TAGINFO[row[0].strip().upper()] = row[1] if len(row) > 1 else ""
+    sm_state = {"closed": [], "view": "full"}
+    for line in p.get("experience") or []:
+        mm = re.match(r"\*\*Closed slices:?\*\*:?\s*(.*)$", line)
+        if mm:
+            sm_state["closed"] = [x.strip().upper() for x in re.split(r"[,\s]+", mm.group(1)) if x.strip()]
+        mm = re.match(r"\*\*Map view:?\*\*:?\s*(.*)$", line)
+        if mm and "orient" in mm.group(1).lower():
+            sm_state["view"] = "orientation"
+    if VIEW_OVERRIDE:
+        sm_state["view"] = VIEW_OVERRIDE
     H = []
 
     if piece in ("all", "progress") and not is_orient:
@@ -3493,7 +3763,7 @@ def render_html(doc, source_name, base_dir, piece="all"):
                       + " · <a href='#legend'>where to find them all</a></p>"
                       + ("<p class='legend editnote'>You can change this map right here: drag cards between release lanes or up and down a column, "
                          "click a card to edit it, or use + to add one. Claude will pick up your changes.</p>" if not is_orient else ""))
-            H.append(section(label, f"<p class='legend'>{intro}</p>{legend}<div class='scroll'>"
+            H.append(section(label, f"<p class='legend'>{intro}</p>{legend}{'' if is_orient else orient_view_html(p['map'])}<div class='scroll'>"
                              f"{render_map_grid(p['map'], rel, users, p['measures'], base_dir)}</div>"))
         else:
             H.append(ph_section(label, "Story Map"))
@@ -3553,13 +3823,14 @@ def render_html(doc, source_name, base_dir, piece="all"):
     piece_label = "" if piece == "all" else f" · {piece}"
     head = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{E(title)} — {'Orientation map' if is_orient else 'Evidence board'}{E(piece_label)}</title><style>{CSS}{RISK_CSS}{PROGRESS_CSS}{EDIT_CSS}</style></head><body>"
+            f"<title>{E(title)} — {'Orientation map' if is_orient else 'Evidence board'}{E(piece_label)}</title><style>{CSS}{RISK_CSS}{PROGRESS_CSS}{EDIT_CSS}{V16_CSS}</style></head><body>"
             f"<header><h1>{E(title)}</h1><p>{'Orientation map' if is_orient else 'Evidence board'}{E(piece_label)} · view generated from "
             f"<code>{E(source_name)}</code>{' · updated ' + E(meta['updated']) if meta.get('updated') else ''}. "
             f"The Markdown file is the master copy.</p></header>")
     foot = (f"<footer>Story mapping plugin by Jeff Patton{(' · v' + E(ver)) if ver else ''} · "
             f"regenerate this view after editing the Markdown file.</footer>"
             + (EDIT_JS if piece in ("all", "map") and not is_orient else "")
+            + (f"<script>window.SM_STATE={json.dumps(sm_state)};</script>" + BOARD_JS if piece in ("all", "map") and not is_orient else "")
             + (IDLE_JS if piece == "all" else "") + "</body></html>")
     return head + "".join(H) + foot
 
@@ -3695,7 +3966,10 @@ def main():
     ap.add_argument("--focus", help="open the page at this part of the board: a section id or frame, users, map, details, "
                                     "releases, envision, risks, metrics, build, journey, discussions, decisions, facts, progress")
     ap.add_argument("--no-glow", action="store_true", help="don't highlight what changed since the last render")
+    ap.add_argument("--view", choices=["full", "orientation"], help="open the story map in this view (default: as saved under Experience)")
     a = ap.parse_args()
+    global VIEW_OVERRIDE
+    VIEW_OVERRIDE = a.view or ""
     src = Path(a.file)
     if not src.exists():
         sys.exit(f"File not found: {src}")

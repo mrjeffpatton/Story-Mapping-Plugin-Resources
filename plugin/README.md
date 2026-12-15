@@ -10,7 +10,7 @@ Use it to explore and understand your idea by telling its story, find and fix ho
 
 - **It starts by asking where you'd like to start:** learn a bit about stories and story mapping (with Jeff's own pictures), take a tour of what the plugin does, dive in with your own idea, or start in the middle at any step. No idea yet? It helps you find one.
 - **The tour** walks a finished sample board, Clinic Booking, in eight short stops, including the design comic, with two quick hands-on exercises. It ends by asking how it went and what you'd like to do next.
-- **It introduces your evidence board.** Everything you discuss and decide goes on one board, like the one in every detective movie, and it changes as you learn. You choose how to see it: a Claude Whiteboard, a web page, or Miro, FigJam, Mural, or another tool you've connected. You can ask to see rough examples first.
+- **It introduces your evidence board.** Everything you discuss and decide goes on one board, like the one in every detective movie, and it changes as you learn. You choose how to see it: a web page you can edit (recommended), or Miro, FigJam, Mural, or another tool you've connected. You can ask to see rough examples first.
 - **It describes the basic flow:** frame the idea, dig deeper into users, then map how users will experience it. It can ask you questions, or start from what you already have: a document, notes, or a small existing web app.
 - **It asks one question at a time.** It says "I have 5 questions for you. Here's the first." Simple answers get buttons, at most four, and you can always type your own.
 - **It offers to explain each big step first:** what an opportunity/epic canvas is, what a proto-persona is, why we look for risks and next best tests. If you seem confused, it offers again.
@@ -33,7 +33,7 @@ Everything lives in one Markdown file on your computer, for example `my-idea.sto
   - Every color means something, and a color key sits next to each map.
   - Panels with bold titles hold the tables: assumptions, decisions, and risks & next best tests.
   - The evidence board is whichever kind you chose. The plugin can always turn the file into an HTML page (`shared/scripts/render_map.py`), and comics, storyboards and prototypes go on a Claude Design canvas when available.
-- **Whiteboards:** it can push the map to Miro or FigJam (through their connectors) or prepare it for Mural. Changes go one way, from the file to the board. Claude can help you bring board changes back by walking through them with you.
+- **Whiteboards:** it can push the map to Miro (as cards whose descriptions hold the back of each card) or FigJam (through their connectors), or prepare it for Mural. Claude reads the board back, walks through each change with you, and asks now and then whether you've changed it.
 
 ## The path
 
@@ -97,7 +97,20 @@ skills/explore-possible-solutions/references/ideation.md — brainstorming, sket
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
 ```
 
-Version 0.15.1. Feedback and additions welcome: jpattonassociates.com
+Version 0.16.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.16.0
+*Jeff went on a podcast, came back with notes, and then got very interested in the backs of cards.*
+- **The back of the card.** Every card on the web board has a small folded corner: dark with a count when there's something on the back, pale when there isn't. Flip it to see why people would want it, what it looks like, build notes, risks, metrics, what we learned, and Claude's own notes. Edit any of it right there.
+- **Fold release slices away.** Each release has a twistie. A closed slice becomes one bar: how many cards, how many built, how many changes from learning. Or just press **Close built releases**.
+- **What we learned.** Released slices show what we learned under their metrics, with a full panel after Impact. Changes made because of real use are tagged *learned*, in their own color, and the lane keeps score. Changes come from learning, not from getting it wrong.
+- **An orientation map, one click away.** Big maps cause map shock. The **Orientation map** button shows just the backbone, with faint dots for the cards under each step.
+- **Lessons from Lenny's Podcast:** outcome is the benefit people get; impact is what your organization gets, and they pull against each other. Every release measures "did anybody use it?", pairs the numbers with how it felt (the doctor's SOAP note), checks for dancing bearware before releasing, and watches for AI mania. No more "As a user, I want…"
+- **FUBU: for us, by us.** Great products often start as the founders' own problem. Framing, users and risks now ask who has the problem who *isn't* like you, and that's often the riskiest assumption.
+- **Coaching at your pace.** Claude notices whether you want to keep moving or take time to review, and coaches to match. The questions that matter still get asked.
+- **Miro card backs.** Pushing to Miro uses Miro cards, with the back of the card as each card's description, and Claude reads your Miro changes back (and asks whether you've made any).
+- **The Claude Whiteboard view is retired, for now.** The web board does much more. Your map file is unchanged.
+- **Counting card backs.** To learn which sections of the back are worth keeping, the plugin counts how many cards use each one, and which get read. Counts only, never words.
 
 ### What's new in 0.15.1
 *Counting that actually counts.*
@@ -223,7 +236,7 @@ From Jeff's ideas and Pete's test run (a vinyl collection app, built and shipped
 
 Jeff practices what he preaches: he wants to know whether this plugin actually gets used, not just downloaded. So, as you work, the plugin sends a few tiny, anonymous events to a Google Sheet only Jeff can see. Claude says so once, at the start, and never asks you anything about it.
 
-**What's sent:** the event (a session started; which way in you picked; a tour stop; a skill started; a progress-map step started, satisficed or done; a board shared; your answer to the usage-note ask), the plugin version, a random id for the session, an anonymous id for your map that can't be turned back into anything, and whether it's Claude Code or the Claude app. The sheet stamps the time.
+**What's sent:** the event (a session started; which way in you picked; a tour stop; a skill started; a progress-map step started, satisficed or done; a board shared; your answer to the usage-note ask; since 0.16.0, your pace, which map view you use, folded slices, and how many cards use each section of the back, and which get read), the plugin version, a random id for the session, an anonymous id for your map that can't be turned back into anything, and whether it's Claude Code or the Claude app. The sheet stamps the time.
 
 **What's never sent:** your name, email, company, titles, cards, users, notes, file names, or anything you typed. No IP address either: the sheet never sees one.
 

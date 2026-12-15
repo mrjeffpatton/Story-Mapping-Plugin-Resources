@@ -31,6 +31,8 @@ Each type gets a **type card**: a short bold title and a short description, kept
 
 **Then offer to go deeper.** Once the types are confirmed (go through them as usual), don't stop there: ask which ones matter most and offer to take them further. Suggest which types are worth it: the ones that most need to succeed, or whose differences most change what gets built. Not every type needs it. Buttons: **Profile the key types** · **Make a proto-persona** · **Good enough for now**. The first time, say the difference in a line ("A profile is a type with more detail; a proto-persona is one example person from that profile"), or offer **Explain it first**.
 
+**FUBU: is one of the users "us"?** If the idea comes from the person's own problem, they (or their team) may be the first user. That's fine, and often how great products start (core principles §3, *FUBU*). Make it explicit: one user type or proto-persona can be "us," labeled that way. Then look hard for the people who **aren't** like us, and the differences that make a difference between them and us. Record "people not like us have this problem and want it solved our way" as an assumption.
+
 ## 2. Profile the types that matter
 
 **A profile replaces its type card.** It's the same user, in more detail. Say so plainly the first time: "A profile is a type with more detail, so it takes the type card's place. If we make a persona later, it takes the profile's place."
@@ -75,7 +77,7 @@ Cards have pictures:
 
 Then ask straight out: "Does this look right? What have I got wrong? What's missing?" Then ask, with buttons: **Keep them all for now** · **Let's go through them** · **Throw them away** (core principles §1). Record what they keep, log your suggestions in **Claude's Suggestions**, and redraw those cards with a plain outline straight away. Never fall back to a text list of the card's fields.
 
-If the board is a Claude Whiteboard or Design canvas, add: "You can change anything right on the card. I'll read your changes back and record them." Then read their edits, play back what changed, and record the version they kept.
+If the board is Miro, FigJam or Mural, or a Design canvas, add: "You can change anything right on the card. I'll read your changes back and record them." Then read their edits, play back what changed, and record the version they kept.
 
 **Watch for ripple effects** (core principles §2e). What people say about their users often changes the opportunity/epic canvas and the hypothesis. A user type might turn out to be two types. The problem might be different from what we thought. The people who most need this might not be the ones named in the frame. When that happens, say so right away, show the canvas or hypothesis before → after, and ask whether they agree. Then offer the confidence question again.
 

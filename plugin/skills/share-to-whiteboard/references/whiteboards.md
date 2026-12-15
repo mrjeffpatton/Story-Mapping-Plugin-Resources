@@ -5,8 +5,14 @@ Tool capabilities change. Always check what the connected tools in this session 
 ## Miro
 
 - Miro offers an MCP connector. Its canvas tools create and update board content; Miro's instructions ask you to read its canvas composer guidance first (a tool usually named like `canvas_get_canvas_composer_skill`) and follow it.
-- Typical flow: create a board (or use one the person names) → lay out the map with the standard layout as sticky notes and shapes → share the link.
-- To bring board changes back: read the board content (a tool usually named like `canvas_read_as_svg` or similar), compare with the file, and walk through differences with the person. Confirm each change before writing it to the file.
+- Typical flow: create a board (or use one the person names) → lay out the map with the standard layout (frames, shapes for activities and steps, **Miro cards** for details, with the card's back as its description) → share the link. A big map takes a few calls; send one frame per call.
+- **Miro cards:** a card has a title and a description, both writable and readable. Line breaks in the description survive. Tags on a Miro card can be read but not written. Cards synced from Jira or another tool are read-only in Miro except for their position: for those, the back lives in the ticket.
+- **To bring board changes back:** read the board (a tool usually named like `canvas_read_as_svg`), compare with the file, and walk through each difference with the person. Confirm each change before writing it to the file. What reading back must handle (tested 2026-12-15):
+  - **Text edited in Miro comes back as HTML:** titles and descriptions wrapped in `<p>…</p>`, blank lines as `<p><br /></p>`, and entities (`&#39;`, `&#34;`, `&amp;`). Strip the tags and unescape before comparing, or untouched cards look changed.
+  - **Ignore tiny moves:** Miro nudges cards by a few pixels. Only report a move that changes the card's step (column) or release (lane).
+  - **New cards:** place them by position: the column gives the step, the lane gives the release.
+  - Titles with double quotes come back in single-quoted attributes: parse both.
+- After pushing, remember to ask whether they've changed the board (core principles §2b).
 - If Miro isn't connected: suggest connecting it. Fallback: the HTML view, or a CSV of notes (Miro can paste spreadsheet cells as sticky notes).
 
 ## FigJam (via the Figma connector)

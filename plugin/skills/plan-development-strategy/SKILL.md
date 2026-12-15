@@ -58,7 +58,7 @@ Agree where they'll stop and look at the whole thing working — at least after 
 
 ## Show and confirm
 
-Show the plan compactly — the walking skeleton line, risks and dependencies up front, then a small table of cards × opening/mid/end — and confirm. Then show it (see `../../shared/visuals.md`): the HTML view with `--only dev`, or the development strategy area on their Whiteboard.
+Show the plan compactly — the walking skeleton line, risks and dependencies up front, then a small table of cards × opening/mid/end — and confirm. Then show it (see `../../shared/visuals.md`): the HTML view with `--only dev`, and the development strategy area on their Miro board, if they use one.
 
 ## Record
 

@@ -23,7 +23,7 @@ One or two sentences: you'll look honestly at what their idea is betting on, dec
 
 **Offer to explain first** (core principles §2): **Explain it first** · **I know it — let's go**. Use "Risks and next best tests" in `../../shared/explanations.md`. Decide the level together, with buttons: **The whole idea** · **The map** · **A release** (default R1 if releases exist).
 
-**Open the Risks & next best tests panel** on the evidence board (`--only risks`, or the Risks & next best tests area on their Whiteboard). It's one panel, laid out as a table: **Risk or question → What we need to learn → Next best test**. A thumbnail of the hypothesis and the latest confidence check sit across the top. Earlier checks, bets and tests stay; this step adds to them. Everything below gets confirmed by looking at that panel, never as a text table.
+**Open the Risks & next best tests panel** on the evidence board (`--only risks`, or the Risks & next best tests area on their Miro board). It's one panel, laid out as a table: **Risk or question → What we need to learn → Next best test**. A thumbnail of the hypothesis and the latest confidence check sit across the top. Earlier checks, bets and tests stay; this step adds to them. Everything below gets confirmed by looking at that panel, never as a text table.
 
 ## 1. The five questions
 
@@ -40,6 +40,8 @@ Re-read the hypothesis with them, and the release's target outcome if you're wor
 **There are more questions than these five.** Jeff primes the check with his five, but tell them there are more, and that the wording can change to fit where they work. For example:
 - Is this compliant with legal and regulatory constraints?
 - Is this aligned with our current mission, vision, and strategy?
+
+**FUBU ideas get one more.** If the idea started as the person's own problem (core principles §3, *FUBU*), always suggest: *"How confident are you that people who aren't like you have this problem and want this solution?"* It's usually the riskiest bet of all: low confidence, high cost if wrong. Its next best test puts the idea in front of someone who isn't "us."
 
 Suggest one or two extra questions based on what you've learned about their idea (a hospital idea might need "Will clinicians trust it?"; an AI feature might need "Will it be right often enough?"). Ask: **Use these five** · **Add a question** · **Reword one**. Extra questions get the same 1–5 rating and follow-ups, and go in the confidence check block under their own names.
 
@@ -71,7 +73,7 @@ Pull together:
 - New ones surfaced by the five questions.
 - The opportunity/epic canvas: everything from the solution onward is an assumption until tested.
 
-Challenge any "facts" with weak evidence. Then **place every bet** in the "Our bets" grid (folded under the panel): confidence across, cost if wrong down. Use the confidence and cost already recorded, and suggest a placement for anything unrated (dashed outline until kept). Ask: "Here's where I'd put our bets. What's in the wrong square? What's missing?" On a Whiteboard, people can drag stickies between squares; read the moves back and confirm. The red corner (low confidence, high cost) holds the riskiest bets. Make sure each of those has a row in the panel, with a next best test.
+Challenge any "facts" with weak evidence. Then **place every bet** in the "Our bets" grid (folded under the panel): confidence across, cost if wrong down. Use the confidence and cost already recorded, and suggest a placement for anything unrated (dashed outline until kept). Ask: "Here's where I'd put our bets. What's in the wrong square? What's missing?" On a Miro board, people can drag cards between squares; read the moves back and confirm. The red corner (low confidence, high cost) holds the riskiest bets. Make sure each of those has a row in the panel, with a next best test.
 
 ## 3. Shape each next best test
 
@@ -80,7 +82,7 @@ For each row with a low rating or a risky bet, one at a time:
 2. **What result would change our plans?** Agree in advance what they'd do if the test says yes, no, or maybe: improve the idea, pivot, or kill it.
 3. **Who'll do it, and when?**
 
-Put each test card in its row on the panel as soon as you've suggested it (on a Whiteboard, a dashed arrow links each bet to its test), and confirm it there.
+Put each test card in its row on the panel as soon as you've suggested it (on Miro, a dashed arrow links each bet to its test), and confirm it there.
 
 Some assumptions can only be tested by real use. That's what a **release to learn** is for: a small release to customer development partners, iterated until successful. Nail it before you scale it. If the release strategy doesn't have one and the riskiest assumptions are about sustained use or value, suggest revisiting **slice-release-strategy**.
 

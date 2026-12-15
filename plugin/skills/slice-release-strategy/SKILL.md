@@ -47,12 +47,14 @@ Work through these one question at a time (core principles §2c):
 
 1. **Where will you play?** Which users (and which situations or jobs) does this release focus on? Who's deliberately *not* included? The sharper the focus, the smaller the release. To make a release smaller, pick fewer users or fewer problems.
 2. **How will you win?** What will be better for those users than what they do today?
-3. **Target outcome.** In a sentence or two, how will these users do things differently, and how will they benefit? Faster? Better? Something they couldn't do before? For a release to learn, the outcome is mostly about *learning* (what we'll find out), not adoption or growth.
+3. **Target outcome.** In a sentence or two, what benefit will these users get, and how will they do things differently? (If the answer is something only the company wants, like more sign-ups or time in the app, that's impact: ask what *they* get out of it.) Faster? Better? Something they couldn't do before? For a release to learn, the outcome is mostly about *learning* (what we'll find out), not adoption or growth.
 4. **Metrics.** A few measures that would show they really are doing that — reuse measures already in **## Measures** where they fit. (Refine later in **identify-metrics**.)
 5. **Impact.** Start from the epic canvas's Business Impact and tailor it to this release: "For this release, with these users, what part of that impact do you expect to see?" A release to learn usually has a small or learning-focused impact — say so rather than copying the canvas.
 6. **Walk the map left to right.** For each step, ask: what do *these* users need here to reach *that* outcome? Choose from the details and good/better/best options. **Ruthlessly remove** everything they won't need for this release.
 7. **Split and thin.** For each card left in the slice: what's the minimum that lets the user succeed? What can wait? Good enough now; better and best later.
 8. **Check the slice is whole.** It should let the target users get from the beginning of the story to the end and get value — no "car without brakes." Every activity in scope needs something. Gaps are holes to resolve.
+
+**Everyone at once?** If release 1 goes to everyone, tell Jeff's big-bang story (`explanations.md`, "Why not release it to everyone at once?"): 2.65 million daily users, a big change built fast with AI, released to everyone, and people hated it. Then suggest a small first group. **If the idea is FUBU** (core principles §3), a first release to "us" is fine, but the next one must reach people who aren't like us.
 
 Challenge throughout:
 - "Will these users really be successful with just this?" "How do you know?"
@@ -82,6 +84,8 @@ For each release, confirm:
 7. Target date
 8. Size or budget, where appropriate
 
+Once a release is out, it also gets **What we learned** (written by *release-and-learn*): it shows under the release's metrics on the map and as a panel after Impact. When you come back to re-slice after a release, **start by reading it back**: *"Here's what R1 taught us."*
+
 Ask whether they'd bet on each release being successful. Record what they're unsure about as assumptions.
 
 ## Record
@@ -91,7 +95,7 @@ Ask whether they'd bet on each release being successful. Record what they're uns
 - Seed metrics in **## Measures** if they named specific ones.
 - Decisions (who's in and out, what was cut and why), assumptions, holes, Change Log.
 
-Then show it (see `../../shared/visuals.md`): release lanes on their Whiteboard if available, plus the HTML view with `--only releases` for each release's output → target outcome → metrics → impact. The slices show as lanes with their metrics beside them. Offer **share-to-whiteboard** if they want to work on the slices with their team.
+Then show it (see `../../shared/visuals.md`): the web board (and their Miro board, if they use one), plus the HTML view with `--only releases` for each release's output → target outcome → metrics → impact. The slices show as lanes with their metrics beside them. Each slice has a twistie: once a release is out, offer to fold it away (**Close built releases** above the map), so the board stays readable. Offer **share-to-whiteboard** if they want to work on the slices with their team.
 
 ## End
 

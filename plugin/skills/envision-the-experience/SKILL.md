@@ -56,7 +56,7 @@ Ask only what's missing, one at a time:
 - **Mirror the map.** Panels follow the map left to right, each labeled with the activity or step it shows. Pair each panel with a line from the narrative when there is one; that makes it a storyboard.
 - **Manga house style, in color** (`../../shared/art-style.md`): bright flat color, thick outlines, big reactions. The person in the comic looks like their persona card. Never stick figures or grayscale people in a comic.
 - **Make it on a Design canvas** when the Design type is available: one artboard per panel, in story order, so they can keep it, adjust it and share it. Otherwise make `<name>.comic.html` next to the map file.
-- **On a Claude Whiteboard,** Claude can't draw people. Put a link card to the comic in the **Envision the experience** section, with a line saying what it shows.
+- **On Miro, FigJam or Mural,** put a link card to the comic in the **Envision the experience** section, with a line saying what it shows.
 - **On the web page, show the comic itself, not just a link.** It's flashy and fun, and it should impress people. Save the panels beside the map file as `<name>.comic.html`: one `<section class="panel" data-title="3 · Choose the child and reason">` per panel, 520×420, inline SVG and CSS only, no scripts. `render_map.py` puts every panel on the HTML board (click one to see it full size). Update this file whenever the comic changes. `shared/examples/clinic-booking.comic.html` is an example.
 - Before you draw a whole comic, draw **one panel two or three ways** (A, B, C) when the look is new to them, and ask: "Is this the right direction? Which do you like best?" Wait for the answer.
 
@@ -85,6 +85,7 @@ Ask only what's missing, one at a time:
 
 - The narrative under **## Narrative** (or, if long, in `<name>.narrative.md` next to it, with a link).
 - Comics and screens under **## Experience**, each with its link, what it shows, and the release it's scoped to.
+- **On the cards' backs:** a `looks like:` line on each card a screen or panel shows, pointing to it (e.g. `- looks like: screens/slots.png`), so flipping the card shows what it looks like.
 - Confirmed map, user and frame changes in their sections; assumptions; discussions; a Change Log line.
 - Update **## Progress** (core principles §11c): "Envision your solution" is *done* once they've reviewed at least a narrative or comic for the release being built, *open* while it's unreviewed or aimed at an older version of the map.
 - Offer to regenerate the evidence board.

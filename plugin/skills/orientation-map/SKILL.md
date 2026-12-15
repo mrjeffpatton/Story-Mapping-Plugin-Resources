@@ -48,7 +48,9 @@ Ask them to describe the feature in a sentence. Then walk the orientation map to
 
 ## Record
 
-Front matter `type: orientation`. **## Big Story** — a short product description. **## Users**. **## Story Map** with `Goal level: summary`, activities as `### Activity: … — <who>` and optional high-level `#### Step:` lines. Add assumptions, discussions, Change Log. Show it (see `../../shared/visuals.md`): on their Whiteboard if available, otherwise the HTML view with `--only map` — it shows as an orientation map.
+Front matter `type: orientation`. **## Big Story** — a short product description. **## Users**. **## Story Map** with `Goal level: summary`, activities as `### Activity: … — <who>` and optional high-level `#### Step:` lines. Add assumptions, discussions, Change Log. Show it (see `../../shared/visuals.md`): the web board with `--only map` — it shows as an orientation map (and their Miro board, if they use one).
+
+**Any big map has an orientation view too.** The web board's **Orientation map** button shows any story map as just its backbone, activities with their steps hanging below. Point people to it when a map gets big. Use this skill when they want a product-level map from scratch, at summary level.
 
 ## End
 

@@ -98,6 +98,8 @@ ul.plain li{margin-bottom:8px}
 .copy:hover{background:var(--panel)}
 .quote{font:700 clamp(22px,2.6vw,30px)/1.25 Kalam,cursive;border-left:7px solid var(--act);padding:4px 0 4px 18px;margin:0 0 16px}
 footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+.rnotes{margin:4px 0 14px;max-width:62ch;font-size:15px}.rnotes summary{cursor:pointer;color:var(--soft);font-weight:600;width:fit-content}.rnotes summary span{font-weight:400}
+.rnotes[open] summary{color:var(--ink)}.rnotes ul{margin:8px 0;padding-left:20px}.rnotes li{margin:4px 0}.rnotes p{margin:8px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:860px){.top,.two,.install{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.lede{font-size:17px}.btn{width:100%;justify-content:center}.photo img{max-height:240px}}
@@ -111,7 +113,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div>
       <h1>Story map your idea, with Claude as your coach</h1>
       <p class="lede">A Claude plugin that helps you use a story map the way I would: to explore your idea, find the holes in your thinking, spot the risks worth testing, decide what to measure, and release it as a series of small wins.</p>
-      <p class="by">By Jeff Patton, author of <i>User Story Mapping</i> · Early release, v0.15.1</p>
+      <p class="by">By Jeff Patton, author of <i>User Story Mapping</i> · Early release, v0.16.0</p>
+      <details class="rnotes"><summary>What's new in v0.16.0 <span>(Dec 15, 2026)</span></summary>
+        <p>Jeff went on Lenny's Podcast, said "AI lets us do dumb things faster," and then spent an afternoon making sure this plugin isn't one of them.</p>
+        <ul>
+          <li><b>The back of the card.</b> Flip any card's little corner to see why people want it, what it looks like, build notes, risks, metrics, what you learned, and Claude's notes.</li>
+          <li><b>Fold release slices away,</b> and see <b>what you learned</b> from each release, with a count of the changes it led to.</li>
+          <li><b>An orientation map</b> in one click, for when a big map gets overwhelming.</li>
+          <li><b>Outcome vs. impact, "did anybody use it?", and how it felt:</b> lessons from the podcast, built into framing, metrics and release and learn.</li>
+          <li><b>FUBU: for us, by us.</b> Claude asks who has your problem who isn't like you.</li>
+          <li><b>Coaching at your pace,</b> whether you want to keep moving or take your time.</li>
+          <li><b>Miro cards with backs,</b> read back into your map file.</li>
+          <li>The Claude Whiteboard view is retired for now. The web page simply does more.</li>
+        </ul>
+        <p class="small">Older releases: <a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/blob/main/plugin/README.md">the plugin's README</a>.</p>
+      </details>
       <div class="cta">
         <a class="btn" href="download/story-mapping-claude-plugin.zip" data-track="top button">Download the plugin</a>
         <a class="btn alt" href="#install">How to install it</a>

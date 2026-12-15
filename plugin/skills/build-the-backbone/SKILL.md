@@ -35,7 +35,7 @@ Make keeping fast (core principles §1). Then ask them to **tell the story back*
 - **Suggest** where the story begins and ends, based on the frame, and ask them to confirm or change it. Explain the choice briefly — e.g., "starting when the parent realizes the child is sick, ending when they've seen the doctor and know what to do." Mention the trade-off: starting earlier or ending later tells a bigger story.
 - If this is a **new feature in an existing product**, map only the feature's story: from when people first encounter it to when they successfully use it and get value. Don't map the whole product (common mistake #4). If they want to see where else it touches the product, suggest **orientation-map**.
 - If they mapped today's journey, show how it can inform this — but this map is about the solution.
-- On the map, the beginning shows as a **green circle** at the left of the steps and the end as a **red stop sign** at the right, with the words inside. On a Whiteboard or Design canvas, they can edit the words right there; read the change back and update the `Begins: … · Ends: …` line.
+- On the map, the beginning shows as a **green circle** at the left of the steps and the end as a **red stop sign** at the right, with the words inside. On the web board, Miro, or a Design canvas, they can edit the words right there; read the change back and update the `Begins: … · Ends: …` line.
 
 ## 2. Tell the story as steps
 
@@ -67,7 +67,7 @@ Challenge anything inconsistent with the frame or users ("The frame says parents
 
 ## Record
 
-Write to **## Story Map**: a `Begins: … · Ends: …` line, `Goal level: functional` (or as agreed), then `### Activity: <verb phrase> — <who>` and `#### Step: <verb phrase>` for each step. Leave details for **expand-the-map**. Add assumptions, discussions, Change Log. Then show the map (see `../../shared/visuals.md`): build or update the story map on their Whiteboard if available, otherwise the HTML view with `--only map` — the frame and users sit above it in the full view.
+Write to **## Story Map**: a `Begins: … · Ends: …` line, `Goal level: functional` (or as agreed), then `### Activity: <verb phrase> — <who>` and `#### Step: <verb phrase>` for each step. Leave details for **expand-the-map**. Add assumptions, discussions, Change Log. Then show the map (see `../../shared/visuals.md`): build or update the web board with `--only map` (and their Miro board, if they use one) — the frame and users sit above it in the full view.
 
 ## End
 

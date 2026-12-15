@@ -1,6 +1,6 @@
 /**
  * Story Mapping Plugin — usage notes and usage counts → Google Sheet.
- * Plugin version: 0.15.1 (update this line with every release)
+ * Plugin version: 0.16.0 (update this line with every release)
  *
  * Usage counts (plugin v0.15.0): the plugin sends small anonymous events (shared/scripts/log_event.py) as
  * GET requests with t=event. Each one becomes a row on the "Events" tab. refreshSummary() rebuilds the
@@ -143,7 +143,8 @@ function doGet(e) {
 const EVENTS_TAB = 'Events';
 const SUMMARY_TAB = 'Summary';
 const EVENT_NAMES = ['session_start', 'opening_choice', 'tour_stop', 'skill_start', 'step_progress',
-  'whiteboard_shared', 'usage_note', 'counting_off'];
+  'whiteboard_shared', 'usage_note', 'counting_off',
+  'pace', 'card_backs', 'card_back', 'board_view'];   // 0.16.0
 const EVENT_HEADERS = ['Received', 'Event', 'Detail', 'Session', 'Map id', 'Plugin version', 'Where'];
 const GAP_MINUTES = 30;   // a longer gap is a break, not time in a skill
 
@@ -164,7 +165,9 @@ function tab(ss, name, headers) {
 function logEvent(q) {
   const ev = plain(q.e, 30);
   if (EVENT_NAMES.indexOf(ev) < 0) return reply({ ok: false, error: 'unknown event' });
-  const row = [new Date(), ev, clip(plain(q.d, 60), 60), plain(q.s, 20), plain(q.m, 20), plain(q.v, 20), plain(q.h, 20)];
+  // card_backs carries counts only, like "cards=87;with_back=74;why=2/0": a little longer, with = ; / allowed
+  const d = ev === 'card_backs' ? String(q.d || '').replace(/[^A-Za-z0-9=;\/:._-]/g, '').slice(0, 300) : clip(plain(q.d, 60), 60);
+  const row = [new Date(), ev, d, plain(q.s, 20), plain(q.m, 20), plain(q.v, 20), plain(q.h, 20)];
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -302,6 +305,34 @@ function refreshSummary() {
     })());
   block('Boards shared', ['Where to', 'Sessions'], tally('whiteboard_shared'));
   block('Usage note ask', ['Answer', 'Sessions'], tally('usage_note'));
+  // 0.16.0: pace, views, and the back of the card
+  block('Pace', ['Pace', 'Sessions'], tally('pace'));
+  block('Board views and slices', ['What', 'Sessions'], tally('board_view'));
+  block('Card backs: flips, reads and edits', ['What', 'Sessions'], tally('card_back'));
+  block('Card backs: sections in use (latest snapshot per map)', ['Section', 'Cards (person)', 'Cards (Claude)', 'Maps using it', 'Read (sessions)'],
+    (function () {
+      const latest = {};
+      rows.filter(isE('card_backs')).forEach(function (r) { latest[r.m || r.s] = r.d; });
+      const sec = {}, reads = {};
+      let cards = 0, withBack = 0;
+      Object.keys(latest).forEach(function (m) {
+        String(latest[m]).split(';').forEach(function (kv) {
+          const p = kv.split('='); if (p.length < 2) return;
+          if (p[0] === 'cards') { cards += Number(p[1]) || 0; return; }
+          if (p[0] === 'with_back') { withBack += Number(p[1]) || 0; return; }
+          const n = p[1].split('/');
+          const x = sec[p[0]] = sec[p[0]] || { person: 0, claude: 0, maps: 0 };
+          x.person += Number(n[0]) || 0; x.claude += Number(n[1]) || 0;
+          if ((Number(n[0]) || 0) + (Number(n[1]) || 0) > 0) x.maps += 1;
+        });
+      });
+      rows.filter(isE('card_back')).forEach(function (r) {
+        if (r.d.indexOf('read:') === 0) (reads[r.d.slice(5)] = reads[r.d.slice(5)] || {})[r.s] = 1;
+      });
+      const out2 = Object.keys(sec).map(function (k) { return [k, sec[k].person, sec[k].claude, sec[k].maps, Object.keys(reads[k] || {}).length]; });
+      out2.unshift(['(all cards)', cards, '', '', 'with a back: ' + withBack]);
+      return out2;
+    })());
 
   const sh = tab(ss, SUMMARY_TAB, null);
   sh.clear();

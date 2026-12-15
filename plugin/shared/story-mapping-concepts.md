@@ -11,8 +11,9 @@ Use this as the shared vocabulary for every skill. Jeff Patton's book *User Stor
 **Stories are about outcomes.** A story map tells how people (or systems) will use what we make to get value. That's the **outcome**. We use our understanding of how they'll use it to decide exactly what to build — the **output**. The organization benefits when enough people get that value — the **impact**.
 
 - *Output*: what we make and launch — products, features, capabilities. Measured with time, cost, scope, quality.
-- *Outcome*: what people do, say, and feel as a result — they see it, try it, keep using it, recommend it (acquisition, activation, retention, referral).
-- *Impact*: the result that matters to the organization — revenue, cost, growth, reputation, mission.
+- *Outcome*: **the benefit people using your product get.** You see it in what they do, say, and feel as a result. Jeff's mantra: **see it, try it, use it, keep using it, say good things** (acquisition, activation, retention, referral).
+- *Impact*: **the benefit your organization gets as a consequence** — revenue, cost, growth, reputation, mission. It's a lagging indicator: it comes from helping people, never the other way round.
+- **Outcome and impact pull against each other.** Customers don't want what you want: not your market share, your NPS or more time in your app. If an "outcome" is something only the company wants, it's impact; ask what *they* want. Some people say "user outcome" and "business outcome"; Jeff keeps them apart as outcome and impact so the tension stays visible.
 - Business problems aren't customer problems; output isn't outcome; business value isn't customer value.
 
 **Stories solve two problems:** documents don't communicate as well as we think, and there's always too much to build. Maps help with both: they build shared understanding *and* help us build less.

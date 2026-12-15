@@ -37,12 +37,13 @@ Challenge as you go:
 - Technology: "Can the system actually know that? Where does the data come from?"
 - Consistency with the frame, users, and the story told so far.
 - Record assumptions and attach them to cards with `[A#]` tags.
+- **The back of the card.** What's behind a card goes on its back, not into its words: why people would want it, risks and questions, notes from the conversation, and your own observations as **Claude's notes** (dated). The front stays a short verb phrase. Write the back as indented lines under the card (`../../shared/storymap-file-format.md`, *The back of the card*). Don't fill every back now: most backs fill themselves in as later steps add screens, metrics and build notes.
 - **Cards only some users need get a user tag, not new words.** When a card is only for (or mostly for) one kind of user, or they ask you to tag it, add `[for: <user>]` (several: `[for: Coach, Product Leader]`). Never rewrite the card to say so ("… (invited participants only)"); the board shows the tag as a small name label at the bottom of the card. No tag means everyone. If you spot a card that already carries its user in its words, offer to turn it into a tag.
 
 ## Watch the level of detail
 
 - Break down **just in time** — enough to support the conversation they need now (the Asteroids lesson). Not every step needs deep detail.
-- Keep a rough count. When a step passes ~8–10 detail cards, or the map passes what people can hold in their heads, **warn about map shock**: "This is getting big. Do we need this detail now, or is it enough to know it's here?" Suggest stopping a branch and noting it as a future conversation.
+- Keep a rough count. When a step passes ~8–10 detail cards, or the map passes what people can hold in their heads, **warn about map shock**, and point to the web board's **Orientation map** button for the big picture: "This is getting big. Do we need this detail now, or is it enough to know it's here?" Suggest stopping a branch and noting it as a future conversation.
 - Warn when they decompose prematurely: "We could break this into twenty tasks, but we don't need to until we're about to build it."
 - If they start turning the map into a flowchart (branches, the "right" order), bring it back: keep it flat, typical flow, variations in conversation.
 
@@ -50,7 +51,7 @@ Challenge as you go:
 
 After each step or activity, update the evidence board and ask what's missing or wrong. If what they say changes an earlier piece (a user, the frame, a backbone step), use core principles §2e.
 
-Confirm, then record before moving on. Every so often, update the map visual (see `../../shared/visuals.md` — their Whiteboard, or `--only map`) and walk the map with them — holes show up when you walk it.
+Confirm, then record before moving on. Every so often, update the map visual (see `../../shared/visuals.md` — the web board with `--only map`, or their Miro board) and walk the map with them — holes show up when you walk it.
 
 ## Record
 

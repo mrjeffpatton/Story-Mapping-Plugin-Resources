@@ -247,8 +247,31 @@ Tags on detail lines:
 | `[D3]` | depends on discussion D3 (a gap or question still to be talked through) |
 | `[built 2026-11-26 12:10]` | built and working, with the date and time. Shown as "✓ Built Nov 26 · 12:10" at the bottom of the card |
 | `[added]` or `[added 2026-11-27]` | added after a build, from what people asked for once they used it |
+| `[learned]` | a change made because of what real people did with a release (*release-and-learn*). Lives in that release's slice, drawn in the learned color; the lane counts them as "changes from learning" |
 | `[S4]` | came from Claude's suggestion S4 (see **Claude's Suggestions**). Never shown on the board |
 | `[for: Invited Participant]` | who the card is for (or most relevant to), by the user's name in **## Users**; several: `[for: Coach, Product Leader]`. Drawn as a small name label with the user's figure. No `for` tag means everyone. A tag never changes the card's words |
+
+### The back of the card
+
+What's behind a card goes on its **back**: indented lines under the card, so the back travels with the card when it moves. Each line starts with its section:
+
+```markdown
+- See next available slots [R1] [M1]
+  - why: parents want a slot before work [F1]
+  - looks like: screens/slots.png
+  - build: availability comes from the scheduling feed [A6]
+  - risk: what if two parents book the same slot? [D2]
+  - sketch: sketches/slots-whiteboard.jpg
+  - learned: partner families wanted the earliest slot first (Dec 12)
+  - note: the front desk calls this "the grid"
+  - claude (2026-12-15): Dana's team assumed slots refresh live; nobody has checked
+  - ticket: CLIN-42 https://…
+```
+
+- Sections: `why`, `looks like`, `build`, `risk` (or `question`), `sketch`, `metrics` (rarely needed: `[M#]` tags already show there), `learned`, `note`, `claude (<date>)` for Claude's notes, `ticket`. Several lines of one kind are fine. The board shows the card's tags on the back too, with their full text.
+- **Who wrote it:** Claude writes only `claude (<date>)` lines unasked; the rest are the person's, or Claude's suggestions they kept (logged in **Claude's Suggestions** as usual). The usage snapshot counts the two apart (core principles §11g).
+- Edits on the back made on the web board come back like any board change (§8b).
+- Older files have no backs; that's fine.
 
 The order of the detail lines under a step is the order on the board, top to bottom. When people drag a card up or down a column on the web page, rewrite the lines in their order.
 
@@ -271,6 +294,7 @@ In **Today's Journey**, detail lines start with `pain:`, `joy:`, `question:`, `c
 - **Output** isn't written here: the view builds it from the description and the cards tagged with this release.
 - **Metrics** can be measure IDs from **## Measures** or short phrases.
 - **Impact** starts from the canvas's Business Impact, tailored to this release.
+- Once a release is out, *release-and-learn* adds `Released`, `Results`, `How it felt`, `Surprises`, **`What we learned`** and `Decision`. What we learned is two or three lines; the board shows it under the release's metrics on the map and as a panel after Impact in the release strategy. The count of changes from learning comes from the `[learned]` cards in the slice.
 
 ## Development Strategy
 
@@ -436,7 +460,7 @@ One line per event, with a real time from the system clock (core principles §11
 ## Narrative · Experience · Delivery · Build History · Claude's Suggestions · Change Log
 
 - **Narrative:** the story text, or a link to `<name>.narrative.md`.
-- **Experience:** (shown on the board as **Envision the experience**) `- **Board:** <what they chose: Claude Whiteboard, web page, Miro…>` and `- **Evidence board:** <link>` first; `- **Web board:** <link>` when the HTML board is published as an artifact that saves people's changes (core principles §8b). Then links to the comic, screens, storyboard, prototype, and any Miro, FigJam or Mural boards. Add `[needs refresh]` to any of them that a later change has made out of date (the board shows "Needs a refresh"). Two housekeeping lines for usage counting (core principles §11g) also live here and are never shown on the board: `- **Counting note shown:** <version>` and, if they asked not to be counted, `- **Usage counting:** off`.
+- **Experience:** (shown on the board as **Envision the experience**) `- **Board:** <what they chose: web page, Miro…>` (an older `Claude Whiteboard` switches to `web page`, core principles §5) and `- **Evidence board:** <link>` first; `- **Web board:** <link>` when the HTML board is published as an artifact that saves people's changes (core principles §8b). Then links to the comic, screens, storyboard, prototype, and any Miro, FigJam or Mural boards. Add `[needs refresh]` to any of them that a later change has made out of date (the board shows "Needs a refresh"). Two housekeeping lines for usage counting (core principles §11g) also live here and are never shown on the board: `- **Counting note shown:** <version>` and, if they asked not to be counted, `- **Usage counting:** off`. Board preferences live here too, also not shown: `- **Pace:** get-going` or `think-it-through` (core principles §3), `- **Closed slices:** R1, R2` and `- **Map view:** orientation` (`visuals.md`).
 - **Delivery:** what was sent where and when (when a team builds it).
 - **Build History:** one `###` per slice or release that went live, newest at the top, with what it included. Used when Claude builds it (core principles §12):
 

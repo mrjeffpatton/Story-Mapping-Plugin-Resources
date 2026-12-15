@@ -39,8 +39,9 @@ One or two sentences: you'll turn the release into backlog items their team can 
 
 From the release's slice (or its development strategy):
 - **Hierarchy:** by default, activity → epic (or parent), and each card in the slice → a story under it. When sending a development strategy, each card's opening/mid/end parts become smaller stories (or subtasks) under the card. Offer alternatives if their team works differently.
-- **Titles:** the map's short verb phrases make good story titles. Keep the user in view (e.g., "Parent picks a time from next available slots"). Don't force a template unless their team uses one.
-- **Description:** who it's for (user type), where it sits in the story (activity › step), the release and its outcome, and links back to the map file and its visuals.
+- **Titles:** the map's short verb phrases make good story titles. Keep the user in view (e.g., "Parent picks a time from next available slots").
+- **Never default to "As a user, I want…"** Say who, what and why in plain words (the way Jeff teaches in Japan). Use that template only if their tool or team requires it. If asked why: it's the snowplow, great on the bunny hill, but there's no Olympic snowplow event. And don't fret about writing stories well: a story is a vacation photo for the conversation (`../../shared/story-mapping-concepts.md`).
+- **Description:** who it's for (user type), where it sits in the story (activity › step), the release and its outcome, and links back to the map file and its visuals. **The card's back travels with it:** why, looks like, build notes, risks & questions and metrics become the description and acceptance criteria, so the conversation goes with the story. Record the ticket's key and link on the card's back (`- ticket:`) once it's sent.
 - **Measures:** add instrumentation from `[M#]` tags as acceptance criteria or separate stories, as they prefer.
 - **Assumptions:** note `[A#]` dependencies so the team knows what's still uncertain.
 - **Order:** with a development strategy, follow it — walking skeleton and opening game first, then mid game, then end game; risky and dependent work early. Otherwise left to right, top to bottom.

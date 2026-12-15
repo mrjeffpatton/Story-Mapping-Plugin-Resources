@@ -24,15 +24,19 @@ In one or two sentences, say that you'll decide together what to measure, so the
 - the map: which activities and steps matter?
 - a release: default R1 if releases exist.
 
-**Open the measures board** on the evidence board (`--only measures`, or the Metrics area on their Whiteboard). It has one column per activity, with any measures already agreed under it.
+**Open the measures board** on the evidence board (`--only measures`, or the Metrics area on their Miro board). It has one column per activity, with any measures already agreed under it.
 - Suggest metrics from the frame's User Metrics and the release's target outcome. You should suggest; that's part of the job. **Put them on the board in the same turn you suggest them** (the measures board and, if it's empty, the canvas's User Metrics box), with a dashed outline, so the board opens at them with the new ones glowing (core principles §2b). Then offer them the usual way (core principles §1). Never wait to be asked to update the board.
 - Empty columns show where nothing is measured yet, which is often the point worth discussing.
 
 ## 1. Start from the behavior change
 
+**First, the plainest question.** *"When this ships, how will you answer: did anybody use it, and how do they like it?"* Jeff walks into teams proud of what they shipped, asks that, and gets a blank stare. **Every release needs at least one use metric for the thing it shipped.** It's the one teams skip because they're busy measuring market share and revenue.
+
 Read back the epic canvas's User Metrics and Business Impact. If working on a release, also read its target users, target outcome, metrics and impact. Ask: "If this succeeds, what will these people be doing that they weren't doing before?" Every metric should trace back to that story.
 
-Challenge vanity metrics, such as page views or sign-ups alone, that wouldn't tell them whether the behavior changed.
+Challenge vanity metrics, such as page views or sign-ups alone, that wouldn't tell them whether the behavior changed. Challenge **company wants posing as outcome metrics** too: market share, revenue, NPS, more time in the app. Those are impact (step 6). Ask what the people using it get out of it.
+
+**A handy walk:** Jeff's *see it, try it, use it, keep using it, say good things* (acquisition, activation, retention, referral). Offer it alongside the kinds of metric below.
 
 ## 2. Metric → direction → target (rising fidelity)
 
@@ -60,6 +64,8 @@ Go left to right through the map, or through the release's slice. For the whole,
 | **Retention** | How many keep using it routinely, and for how long |
 | **Abandonment** | Where people give up during use, or stop using it over time |
 
+**Use is required, per release.** Whatever else you choose, each release gets at least one **use** metric for what it ships. Everything else is optional.
+
 Abandonment along the story (people who start the first step but never reach the last) is often the most revealing.
 
 **Proxy metrics.** Sometimes you can't measure what you really want. Find something else that would only happen if people did what you hoped. The classic example is Van Halen's contract rider: it banned brown M&Ms backstage. A bowl with brown ones told the band the venue hadn't read the contract closely, so they knew to double-check the safety-critical details too. Ask: "If we can't see that directly, what would we see that only happens when they do?" Name proxies as proxies, with what they stand in for.
@@ -72,7 +78,9 @@ You don't need only one metric, but 20 won't help anyone focus. Aim for the one 
 
 ## 5. How each metric will be captured
 
-Not everything can, or should, be built into the product. For each metric, agree on how it will be captured:
+Not everything can, or should, be built into the product. Think of the doctor's SOAP note (`explanations.md`, *Measures*): **objective** data (instrumented) and **subjective** data (observed, spot-checked, how it felt) are combined in an assessment. Relying on either alone is malpractice. **The one metric that matters gets at least one subjective companion:** a spot check or observation beside it.
+
+For each metric, agree on how it will be captured:
 
 - **Instrumented**: an event or data point built into the product, in plain language. For example: "event: booking_confirmed with channel and time from start." Instrumenting is part of building, so remind them it needs stories or acceptance criteria when they build.
 - **Observed**: some behavior can only be seen. Watch people use it, in person or by screen share.
@@ -108,7 +116,7 @@ Confirm by looking at the measures board, not a table: "Here's what we'd measure
     - Proxy for (if any)
     - Capture (instrumented / observed / spot check, and how)
     - Where in the map
-- `[M#]` tags on the relevant cards in **## Story Map**.
+- `[M#]` tags on the relevant cards in **## Story Map** (they show on the card's back with the metric's name and direction).
 - If working on a release, update its Metrics line in **## Releases**.
 - Assumptions, discussions and the Change Log.
 

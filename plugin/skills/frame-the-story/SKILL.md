@@ -34,7 +34,7 @@ Say in a sentence that you'll work through their idea together: you'll ask quest
 If they have a problem to solve (or an idea finder answer, which is a problem), frame **only the problem side**:
 
 1. **The problem.** What's going wrong, for whom? In their words. Challenge "everyone".
-2. **Who has it.** Users & Customers: which people have this problem most?
+2. **Who has it.** Users & Customers: which people have this problem most? If it's their own problem ("I keep running into…"), that's a FUBU start (core principles §3): name it warmly, then ask *"Who else has this problem? Who has it who isn't like you?"* and list both.
 3. **Solutions today.** How do they cope now? Workarounds, competitors, nothing? (No workaround may mean the problem isn't big enough.) Mention that *map-todays-journey* is "Solutions today" in depth.
 4. **Why the business cares.** Business Challenges: how does the problem hurt the business if it stays unsolved?
 5. **The impact.** If we solved it, what would change for the organization?
@@ -64,11 +64,11 @@ Then **replace** the problem hypothesis with the full five-line hypothesis: the 
 **One question at a time, wizard-style** (core principles §2c): *"I have 6 questions for you. Here's the first."* Skip any the source material or earlier answers already cover, and say so. Start with whatever they bring, usually a solution idea, then work backward to the problem and forward to value. Put each answer on the canvas as you go, so the board fills while you talk.
 
 1. **The idea.** What's the feature, capability, or product called? Describe it in a sentence or two.
-2. **Who and what problem.** Who is it for? What problem, need, goal, or job does it address? (For entertainment or social products it may be a desire — to play, connect, learn.) Challenge "everyone": which people have this problem most?
+2. **Who and what problem.** Who is it for? What problem, need, goal, or job does it address? (For entertainment or social products it may be a desire — to play, connect, learn.) Challenge "everyone": which people have this problem most? If they're building it for themselves, it's a FUBU start (core principles §3): good, and then ask who has it who isn't like them. If they were handed the feature, be the doctor, not the waiter: *"Tell me where it hurts."*
 3. **Solutions today.** How do they cope now — competing products, workarounds, spreadsheets, phone calls, nothing? No workaround may mean the problem isn't big enough. How will the solution be better than today?
 4. **Why us, why this.** Why does the business want to focus on *this* person and *this* need? How does the problem hurt the business if unsolved?
-5. **The outcome.** Imagine it exists. What will people *do* with it, and how will that make things better for them? Observable behavior, in a sentence or two. Challenge outputs posing as outcomes.
-6. **The impact.** If enough people do that, how does the organization benefit? Which business measures move?
+5. **The outcome.** Imagine it exists. What benefit do the people using it get? What will they *do* with it, and how will that make things better for them? Observable behavior, in a sentence or two. Challenge outputs posing as outcomes, and **company wants posing as outcomes**: more users, market share, NPS, revenue, time in the app are impact. Ask: *"That's what we want. What do they want? What will they get out of it?"* (`explanations.md`, "Outcome and impact pull against each other").
+6. **The impact.** If enough people do that, how does the organization benefit? Which business measures move? Impact lags: it comes from the outcome, never the other way round. If they say "business outcome," keep the plugin's word, impact, and say once why: it keeps the tension between what they want and what we want visible.
 7. **For the canvas, if they want it:** how will people discover and adopt it? What would show they really use it (user metrics)? What budget — money or team time — is this worth, set before estimating?
 
 **A bit of research.** Once you know the idea and the problem, take a quick look (a search or two): is this a real problem for people, and has it been done or talked about before — a competitor's feature, a company that announced something similar, why earlier attempts struggled? Bring back a fact or two, with sources, and record them as facts (they show on the evidence board). Then ask: *"Want me to look deeper?"* — **Yes, dig deeper** · **That's enough for now**. Don't skip this when the session is long or when they started from a document.

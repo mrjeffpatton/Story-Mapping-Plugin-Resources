@@ -4,7 +4,7 @@ Jeff calls the big shared visualization the **evidence board** — like the boar
 
 So: keep **one evidence board per idea**, alive the whole time, through every step and every session, and update it the moment something is kept. When someone asks for it to be reorganized, do it.
 
-**Which kind of board is their choice.** In the opening (core principles §5), introduce the board with `images/evidence-board.webp` and ask how they'd like to see it: a Claude Whiteboard, a web page (the HTML view), or Miro, FigJam, Mural, or another connected tool, and offer to show rough examples first. Record the choice under **## Experience** as `- **Board:** Claude Whiteboard` (or `web page`, `Miro`…) and use it from then on. If they never chose (an older map file), use a Claude Whiteboard when available, otherwise the web page, and mention once that they can switch.
+**Which kind of board is their choice.** In the opening (core principles §5), introduce the board with `images/evidence-board.webp` and ask how they'd like to see it: a web page (the HTML view, recommended), or Miro, FigJam, Mural, or another connected tool, and offer to show rough examples first. Record the choice under **## Experience** as `- **Board:** web page` (or `Miro`…) and use it from then on. If they never chose (an older map file), use the web page. **The Claude Whiteboard view is retired for now** (Route 1): a map that says `Board: Claude Whiteboard` switches to the web page, with one line saying so (core principles §5).
 
 ## The house style — every board, every route
 
@@ -54,9 +54,11 @@ python3 ../../shared/scripts/render_map.py <file> --whiteboard [--draft <draftfi
 python3 ../../shared/scripts/render_map.py <file> --json                 # the parsed file, for exports
 ```
 
-Pieces: `frame`, `canvas`, `hypothesis`, `users`, `journey`, `map`, `releases`, `dev`, `built`, `risks`, `measures`, `discussions`, `confidence`, `narrative`, `all`.
+Pieces: `frame`, `canvas`, `hypothesis`, `users`, `journey`, `map`, `releases`, `dev`, `built`, `risks`, `measures`, `discussions`, `confidence`, `narrative`, `all`. Add `--view orientation` to open the map in the orientation view.
 
-## Route 1 — a Claude Whiteboard (when they choose it)
+## Route 1 — a Claude Whiteboard (retired for now, v0.16.0)
+
+*Not offered. The web board (Route 3) does much more: editing, card backs, folding slices, the orientation view. Kept here, with `--whiteboard` in the script, so it can come back when the Whiteboard catches up.*
 
 If they chose a Claude Whiteboard and this session can create artifacts from the **Whiteboard** type (check the artifact tool's list of types, quickly and silently), the evidence board is a Claude Whiteboard. It's one shared space where people see changes live and can rearrange things themselves. If the type isn't available here, say so in a line and use the web page.
 
@@ -89,7 +91,15 @@ When the Design type is available, use it for **design comics, UI screens, story
 
 ## Route 3 — the HTML evidence board (the web page; always available)
 
-When they chose a web page, or when Whiteboard isn't available, the full HTML view (`render_map.py <file> --draft <draftfile>`) *is* the evidence board. Regenerate it after every confirmed change *and every time you suggest something* (with `--draft`), write it next to their map file (on their computer, if connected), and show it. It highlights what changed and scrolls to it by itself; add `--focus <part>` to open it at the part you're talking about. Use `--only <piece>` to show just the piece being worked on. If the session can publish an HTML page as an artifact, publish the script's output — never a hand-made version.
+The full HTML view (`render_map.py <file> --draft <draftfile>`) *is* the evidence board. Regenerate it after every confirmed change *and every time you suggest something* (with `--draft`), write it next to their map file (on their computer, if connected), and show it. It highlights what changed and scrolls to it by itself; add `--focus <part>` to open it at the part you're talking about. Use `--only <piece>` to show just the piece being worked on. If the session can publish an HTML page as an artifact, publish the script's output — never a hand-made version.
+
+**What the web board does on its own** (v0.16.0):
+- **The back of the card.** Every map card has a folded corner, top right: dark with a count when its back holds something, pale when it's empty. Click it to flip the card, enlarged over the map, to its back (why, looks like, build notes, risks & questions, sketches, metrics, what we learned, notes, Claude's notes). Every section can be edited there; changes come back like any board edit. The tags on a card (metrics, assumptions, discussions, who it's for, build status) show on the back with their full text.
+- **Fold release slices.** Each release name has a twistie. A closed slice is one bar across the map: "34 cards hidden · 34 of 34 built · **55 changes from learning**". A bar above the map offers **Close built releases** · **Open all** · **Close all**. Which slices are closed is saved like other board changes (`- **Closed slices:** R1, R2` under **## Experience**).
+- **What we learned.** A released release shows its What we learned lines under its release metrics, linked to the **What we learned** panel after Impact in the release strategy.
+- **Learned cards.** Cards tagged `[learned]` get the learned color (teal) and a small "learned" mark; the lane shows "N changes from learning."
+- **Orientation map.** A toggle above the map, **Full map** · **Orientation map**: just the backbone, activities with their steps hanging below, faint dots per step for its cards (filled when built) and the releases they're in. Good for big maps and first looks. The choice is saved (`- **Map view:** orientation`).
+- **Counting.** The page saves card-back flips, reads and edits, view switches and folded slices with the other board changes (as `card_back` and `board_view` rows), so Claude can relay them as counts (core principles §11g). Counts only, never words.
 
 **People can change the map on the web page** (core principles §8b): drag cards between release lanes or up and down a column, click a card to edit it, + add a card, edit step and activity names, and drag user cards to reorder them. The page keeps a list of their changes and shows a **Send changes to Claude** button that copies them for pasting into the chat. After 30 idle minutes it shows *"Done for the day? Tell Claude."*
 

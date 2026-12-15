@@ -34,7 +34,7 @@ Buttons: **Learn a bit about stories and story mapping** · **Take a tour of wha
 
 Follow core principles §5 exactly, one step per turn, with buttons:
 1. **Introduce the evidence board** exactly as core principles §5 step 1 says: the detective-movie line first, then `../../shared/images/evidence-board.webp` at half size (inline and left-aligned, from `https://cdn.jsdelivr.net/gh/mrjeffpatton/Story-Mapping-Plugin-Resources@main/inline-images/evidence-board.webp`), then the "sync our brains" description from `explanations.md`.
-2. **Ask how they'd like to see it:** Claude Whiteboard, a web page, Miro/FigJam/Mural, or "show me examples first". Examples are rough and blurry, with no map shock. Record the choice under **## Experience**.
+2. **Ask how they'd like to see it:** a web page (recommended), Miro/FigJam/Mural, or "show me examples first". Examples are rough and blurry, with no map shock. Record the choice under **## Experience**.
 3. **Describe the basic flow:** frame the idea, dig deeper into users, then map how users will experience it.
 4. **Offer ways to begin:** "Ask me questions" (one at a time), "Prime the pump with what I have" (a document, notes, or a small existing web app; say what you got out of it before asking anything), or "Actually, I don't have an idea yet" (the idea finder in `references/tour.md`).
 
@@ -53,7 +53,7 @@ Calibrate: if they're experienced, skip the teaching and go to step 4. If they'r
 
 Use "Stories and story mapping" in `../../shared/explanations.md`, and present it the way core principles §4b describes.
 
-**Thread the pictures through the explanation.** Never put a stack of pictures at the end. Jeff's pictures are in `../../shared/images/`. In the conversation, show the whole explanation as **one inline visual** with each picture right under the short paragraph it illustrates, left-aligned, loading the inline-ready copies from the Story-Mapping-Plugin-Resources repo by web address (core principles §4b). On a Claude Whiteboard or Design canvas, place each picture beside those words.
+**Thread the pictures through the explanation.** Never put a stack of pictures at the end. Jeff's pictures are in `../../shared/images/`. In the conversation, show the whole explanation as **one inline visual** with each picture right under the short paragraph it illustrates, left-aligned, loading the inline-ready copies from the Story-Mapping-Plugin-Resources repo by web address (core principles §4b). On a Design canvas, place each picture beside those words.
 1. **A conversation at a wall.** A sentence or two, then `team-at-the-wall-sketch.png`.
 2. **The shape of a map.** The big story above; Beginning, then steps left to right, to End; activities over groups of steps; details below. Then `shape-of-a-map.png`.
 3. **Slicing.** Horizontal slices through the details, each aimed at a target outcome. Then `release-slices.png`.
@@ -65,6 +65,9 @@ Pick what they need. Keep each to a few sentences plus an example, and check und
 
 - **Why we map:** shared understanding — we say the same thing and mean the same thing. Shared documents aren't shared understanding; documents are vacation photos.
 - **Stories are about outcomes:** we tell how people will use what we make to get value, and use that to decide what to build.
+- **Why map, when Claude can just build it?** (often the first question). Claude will build your idea as fast as you like, but won't check you're solving someone's problem, or that you'll measure whether anybody used it. Thinking it through takes minutes, not months. Use "Why map, when Claude can just build it?" in `explanations.md`.
+- **Outcome and impact pull against each other:** customers don't want what you want (`explanations.md`).
+- **FUBU:** many great products start "for us, by us"; they succeed when people who aren't "us" love them too (`explanations.md`).
 - **Stories are like rocks:** big stories break into smaller ones by telling them. Break them just in time (Asteroids).
 - **The shape of a map:** the big story and users above; a beginning and an end; short verb phrases; activities and steps as the backbone; details, options, and what-goes-wrong below; release slices.
 - **Release strategy vs. development strategy:** what goes to people and what we expect to happen, vs. what we build and review first (the Mona Lisa; the walking skeleton).

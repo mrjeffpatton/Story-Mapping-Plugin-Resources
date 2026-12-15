@@ -52,7 +52,7 @@ When solution ideas come up, capture them as `idea:` details — acknowledged, p
 
 ## Show and confirm
 
-Play back the journey compactly — activities, steps underneath, and the pains/joys/context under each step — and confirm. Then show it as a map (see `../../shared/visuals.md`): a Today's Journey section on their Whiteboard if available, otherwise the HTML view with `--only journey`.
+Play back the journey compactly — activities, steps underneath, and the pains/joys/context under each step — and confirm. Then show it as a map (see `../../shared/visuals.md`): the web board with `--only journey` (and their Miro board, if they use one).
 
 ## Record
 

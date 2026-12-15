@@ -35,7 +35,7 @@ Render the whole board as a web page, and show it for the whole tour:
 python3 shared/scripts/render_map.py shared/examples/clinic-booking.storymap.md -o <working folder>/clinic-booking-tour.html --focus progress --no-glow
 ```
 
-Publish it as an artifact where the session can (it's a page they'll look around), otherwise send or open the HTML file. Never on a Whiteboard, and never ask which board they want: that question belongs to their own idea. The tour **never creates a map file** and never writes to the sample.
+Publish it as an artifact where the session can (it's a page they'll look around), otherwise send or open the HTML file. Never on Miro or another board, and never ask which board they want: that question belongs to their own idea. The tour **never creates a map file** and never writes to the sample.
 
 **Keep the board in step with what you're saying, at every stop, starting with the first.** Before you describe a stop, move the board to it: render the page with `--focus <part>` (below) and update the published page, or open the new file, so it opens right at that section. Then talk. This still applies after they've scrolled around on their own, and Back, Next and Jump to the end move the board too. **Never ask them to check the display** ("Does the Users section show up now?"). If the board truly can't be moved on this surface, say so once, and at each stop name the section to look at ("scroll down to **Users**").
 

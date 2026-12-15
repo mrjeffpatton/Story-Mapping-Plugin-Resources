@@ -130,6 +130,10 @@ Goal level: functional
 - No reason fits — leave a note for the nurse [recover] [R1] [S2]
 #### Step: Pick a time
 - See next available slots [R1] [M1] [D2] [built 2026-11-27 09:40]
+  - why: parents want a slot that fits before work [F1]
+  - looks like: the R1 slot screen in the design comic, panel 2
+  - build: availability comes from the scheduling system's feed [A6]
+  - claude (2026-11-27): the feed spike (T1) hasn't run yet, so "real slots" is still an assumption
 - Show a slot is taken while you look [R1] [recover] [added 2026-11-27]
 - Filter by preferred doctor [R2]
 - No slots this week — join a waitlist [recover] [R2]
@@ -140,6 +144,8 @@ Goal level: functional
 ### Activity: Prepare for the visit — Dana
 #### Step: Get reminded
 - Get a text the day before [R1] [M2] [built 2026-11-27 09:40]
+  - why: no-shows cost the clinic a slot someone else needed
+  - build: the scheduling system already sends texts; reuse its template
 - Reschedule from the reminder [R2]
 
 ### Activity: Send reminders — Clinic Scheduling System
@@ -265,7 +271,7 @@ Goal level: functional
 It's 6:50 on a Tuesday and Dana's son Leo wakes up with a fever and a cough. She has to be at work by 8. Last time she spent twenty minutes on hold and gave up. This time she opens the clinic app, taps Leo's name, picks "fever" and sees a 9:15 slot at Riverside. Her partner can take him. She confirms, gets a text the night before the next visit, and the front desk sees the booking in the schedule they already use. Nobody waited on hold.
 
 ## Experience
-- **Board:** Claude Whiteboard
+- **Board:** web page
 - **Evidence board:** (this preview)
 - Design comic (R1, manga): [Clinic Booking — design comic](https://claude.ai/artifact/WRGD6kVUeUXMNY1gkt7UTo)
 - UI screens (R1): `clinic-booking.screens.html`

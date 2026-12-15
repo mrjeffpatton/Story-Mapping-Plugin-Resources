@@ -64,8 +64,8 @@ Then the fuller description:
 
 > **The board always shows what we know right now.**
 
-**You pick how to see it.** A Claude Whiteboard you can rearrange and edit yourself, a web page, or Miro, FigJam or Mural.
-*Pictures (only when they ask for examples): `images/example-board-whole.png` (the whole board, rough, every section labeled), then the same board as `images/example-board-whiteboard.png`, `images/example-board-webpage.png` and `images/example-board-miro.png`. Rough on purpose; core principles §5.*
+**You pick how to see it.** A web page you can edit yourself (recommended), or Miro, FigJam or Mural.
+*Pictures (only when they ask for examples): `images/example-board-whole.png` (the whole board, rough, every section labeled), then the same board as `images/example-board-webpage.png` and `images/example-board-miro.png`. Rough on purpose; core principles §5.*
 
 **Colors mean something.** The color key next to the map says what each one means.
 
@@ -220,6 +220,20 @@ A first release often goes to a small group of early adopters who have the probl
 When Claude can build a working release in an afternoon, slices sized to a sprint matter much less. Slice by what each release will teach you, and by real deadlines like a holiday, a demo, or a season. And expect the plan to change: no release survives real use unchanged.
 </details>
 
+<details><summary>Why not release it to everyone at once?</summary>
+
+Jeff tells this story (without the company's name): a product with 2.65 million daily users had a big new service to fold in. The teams said it couldn't be done by year end; leadership said yes it can, and an outside firm built it fast with AI. They released it to everyone, and people hated it. As Jeff puts it: **AI lets us do dumb things faster.** A small first release would have taught them the same thing, quietly.
+</details>
+
+<details><summary>Even the waterfall paper said: release, then learn</summary>
+
+Winston Royce's 1970 paper is where the waterfall picture comes from. Right under that picture, Royce says it's risky and invites failure. The pages after it add feedback loops between every stage, including from release back to requirements: you don't know whether what you built works until you see it work. Agile's foundation is the same: build a little, then learn from it.
+</details>
+
+**Releases to learn are iterated until awesome.** After a release to learn come lots of small changes. They go on the map in the same slice, tagged as learned, and the slice keeps score: "R1 release to learn → 12 changes from learning." **Changes come from learning, not from getting it wrong the first time.** Once a release is out, its slice also shows **What we learned**, so the learning stays visible.
+
+**Fold away what you're not working on.** Every release slice has a twistie. A closed slice becomes one thin bar that still tells its story: how many cards, how many built, how many changes from learning.
+
 ## The development strategy
 
 *Sources: "Don't Know What I Want, But I Know How to Get It"; User Story Mapping (ch. 3, the Mona Lisa and the walking skeleton); "The New Backlog" (build order).*
@@ -303,6 +317,88 @@ Herbert Simon, the economist and Nobel prize winner, used "satisficing" to descr
 *Picture: `images/placeholders/measures.png`*
 
 > **Output is what we ship. Outcome is what people do. Impact is what that means for us.**
+
+**Start with the plainest question: did anybody use it?** Jeff walks into teams proud of what they just shipped, asks "Did anybody use it? How do they like it?" and gets a blank stare. Teams measure market share, revenue and retention, but not whether the last thing they built made a difference. So every release gets at least one "did anybody use it?" measure.
+
+**See it, try it, use it, keep using it, say good things.** Jeff's way of saying acquisition, activation, retention, referral. It's a handy way to walk through what to measure.
+
+<details><summary>The SOAP note: numbers and feelings, together</summary>
+
+Every doctor learns the SOAP note. Gather **subjective** information (talk with people, watch them, notice how they feel) and **objective** information (test results, what you can clearly observe). Combine them in an **assessment**, then make a **plan**, which has a cycle time: you loop back and see what happened.
+
+Relying on either one alone is considered malpractice. Same for products: instrumented numbers are the objective half; observation and spot checks are the subjective half. Pair the one metric that matters with at least one spot check.
+
+And a summary of a thousand reviews, from Claude or any other tool, is a fine input, but it isn't the same as you watching someone struggle with your product. As Jeff puts it: Claude doesn't feel as strongly as you do when you watch a customer struggle. Your judgment has to be in there somewhere.
+</details>
+
+> **Relying only on the numbers, or only on the anecdotes, is product malpractice.**
+
+---
+
+## Outcome and impact pull against each other
+
+*Sources: User Story Mapping (output, outcome, impact); Jeff on Lenny's Podcast, 2026-12-02.*
+
+**Outcome is the benefit people using your product get. Impact is the benefit your organization gets as a consequence.** Some people split outcome into "user outcome" and "business outcome." Jeff keeps them apart as outcome and impact, so the tension between them stays visible.
+
+**Customers don't want what you want.** They don't want your market share to go up, or your NPS, or the time they spend in your app. Your company does. Your organization succeeds when you build something that helps other people succeed. Focus only on your own success and you forget that.
+
+> **Customers don't want what you want.**
+
+**Impact lags.** It comes as a consequence of helping people, and it takes many people using the product. So when an "outcome" is really something only the company wants, call it impact and ask: *what do they want? What will they get out of it?*
+
+---
+
+## FUBU: for us, by us
+
+*Sources: Jeff, 2026-12-15. FUBU's history: The Root; Rolling Stone; NBC News; WWD via Yahoo.*
+
+**Many great products start FUBU.** FUBU is the clothing company four friends from Hollis, Queens, started in 1992 (Daymond John, J. Alexander Martin, Keith Perrin and Carl Brown) to make the hip-hop clothes they wanted to wear. "For us, by us." Lots of good products start that way: founders solving their own problem, based on what they like. Sometimes the first persona is the person who had the idea.
+
+**But success needs people who aren't "us."** For a product to succeed, lots of people need to like it, including people who aren't like the founders. It has to become a leveraged investment that helps many people. So the riskiest assumption is often: *people who aren't like us have this problem, and want it solved our way.*
+
+> **Great products often start FUBU: for us, by us. They succeed when people who aren't "us" love them too.**
+
+<details><summary>From the founders</summary>
+
+Keith Perrin said that once they were wearing their own clothes, that's all they wanted to wear: the "us" part. By 2004, Daymond John (later one of the original investors on ABC's *Shark Tank*) was saying the brand wasn't just for their own generation anymore: the "lots of people" part.
+
+Jeff's own example: this plugin is FUBU, built on his values and experience. Few people use it yet. That's a problem for Jeff, not for them.
+</details>
+
+---
+
+## Why map, when Claude can just build it?
+
+*Sources: Jeff on Lenny's Podcast, 2026-12-02.*
+
+**Claude will build your idea as fast as you like.** It won't check that you're solving someone's problem, or that you'll measure whether anybody used it. Shipped on that amazement, it's what Alan Cooper called **dancing bearware**: you're not amazed the bear dances well, you're amazed it dances at all.
+
+**Thinking it through doesn't take six to nine months. It takes a few minutes.** Jeff wrote this plugin by telling Claude the story of how people would use it. A friend who'd vibe-coded several products mapped one and found things he'd forgotten, implications he hadn't seen, and better ways to do it.
+
+> **Thinking things through only needs to take a few minutes.**
+
+---
+
+## The back of the card
+
+**Every card tells a small story; the back holds what's behind it.** The front stays a short verb phrase. Flip a card (the folded corner, top right; dark with a count when there's something there) to see:
+- **Why** they'd want to do it
+- **Looks like:** a sketch or screen, and once built, what it really looks like
+- **Build notes** for whoever builds it
+- **Risks & questions**
+- **Sketches** from discussions
+- **Metrics** captured at this step
+- **What we learned** once it's out
+- **Notes**, and **Claude's notes**: Claude's own observations from your conversations, labeled and dated
+
+Most of it fills itself in as you work. Over time most cards get a back, especially once they're built or sent to Jira.
+
+---
+
+## The orientation map
+
+**A whole product's map gets big.** Big maps cause map shock. One click shows the **orientation map**: just the backbone, activities across the top with their steps hanging below. No details, no releases. Faint dots under each step show how many cards are there (filled when built). One more click brings the whole map back.
 
 ## Making it real
 
