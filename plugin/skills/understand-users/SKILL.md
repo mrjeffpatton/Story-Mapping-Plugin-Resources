@@ -87,4 +87,6 @@ Write each user they've kept to **## Users**, in the board's order (most importa
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've confirmed their user types. Wins to watch for: `changed-mind` when a user is added, split or dropped; `found-hole` when nobody could say who something was for.
+
 Summarize, list key assumptions about users, and suggest what's next. **Started with a problem (no solution yet):** today's journey (**map-todays-journey**), then **explore-possible-solutions**. **Came with a solution:** offer once, kindly, to consider alternatives (core principles, *Question the assignment, kindly*); otherwise **build-the-backbone** — a high-level map of the story. If how users cope today is uncertain and today's journey isn't already a waiting discussion, suggest **map-todays-journey** — without pushing; if they skip it, record it as a skipped discussion.

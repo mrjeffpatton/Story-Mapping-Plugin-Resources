@@ -53,7 +53,7 @@ Claude's suggestions that haven't been kept yet go in `<name>.draft.md` beside t
 ## Build History
 ## Claude's Suggestions
 ## Where We Stopped      (only when they've taken a break — core principles §11b)
-## Activity Log         (time and satisficing per step, for the usage note — core principles §11e)
+## Activity Log         (time and satisficing per step, for the person's usage dashboard — core principles §11e)
 ## Change Log
 ```
 
@@ -269,7 +269,7 @@ What's behind a card goes on its **back**: indented lines under the card, so the
 ```
 
 - Sections: `why`, `looks like`, `build`, `risk` (or `question`), `sketch`, `metrics` (rarely needed: `[M#]` tags already show there), `learned`, `note`, `claude (<date>)` for Claude's notes, `ticket`. Several lines of one kind are fine. The board shows the card's tags on the back too, with their full text.
-- **Who wrote it:** Claude writes only `claude (<date>)` lines unasked; the rest are the person's, or Claude's suggestions they kept (logged in **Claude's Suggestions** as usual). The usage snapshot counts the two apart (core principles §11g).
+- **Who wrote it:** Claude writes only `claude (<date>)` lines unasked; the rest are the person's, or Claude's suggestions they kept (logged in **Claude's Suggestions** as usual). The usage snapshot counts the two apart (core principles §11h).
 - Edits on the back made on the web board come back like any board change (§8b).
 - Older files have no backs; that's fine.
 
@@ -445,7 +445,7 @@ Only when they take a break (core principles §11b). One short note, replaced ea
 
 ## Activity Log
 
-One line per event, with a real time from the system clock (core principles §11e). Steps use the progress map's names. Nothing about the idea goes here. `usage_note.py` turns it into minutes and satisfice counts per step (a gap over 30 minutes is a break).
+One line per event, with a real time from the system clock (core principles §11e). Steps use the progress map's names. Nothing about the idea goes here. `tracker.py` and `usage_note.py` turn it into minutes and satisfice counts (a gap over 30 minutes is a break).
 
 ```markdown
 ## Activity Log
@@ -460,7 +460,7 @@ One line per event, with a real time from the system clock (core principles §11
 ## Narrative · Experience · Delivery · Build History · Claude's Suggestions · Change Log
 
 - **Narrative:** the story text, or a link to `<name>.narrative.md`.
-- **Experience:** (shown on the board as **Envision the experience**) `- **Board:** <what they chose: web page, Miro…>` (an older `Claude Whiteboard` switches to `web page`, core principles §5) and `- **Evidence board:** <link>` first; `- **Web board:** <link>` when the HTML board is published as an artifact that saves people's changes (core principles §8b). Then links to the comic, screens, storyboard, prototype, and any Miro, FigJam or Mural boards. Add `[needs refresh]` to any of them that a later change has made out of date (the board shows "Needs a refresh"). Two housekeeping lines for usage counting (core principles §11g) also live here and are never shown on the board: `- **Counting note shown:** <version>` and, if they asked not to be counted, `- **Usage counting:** off`. Board preferences live here too, also not shown: `- **Pace:** get-going` or `think-it-through` (core principles §3), `- **Closed slices:** R1, R2` and `- **Map view:** orientation` (`visuals.md`).
+- **Experience:** (shown on the board as **Envision the experience**) `- **Board:** <what they chose: web page, Miro…>` (an older `Claude Whiteboard` switches to `web page`, core principles §5) and `- **Evidence board:** <link>` first; `- **Web board:** <link>` when the HTML board is published as an artifact that saves people's changes (core principles §8b). Then links to the comic, screens, storyboard, prototype, and any Miro, FigJam or Mural boards. Add `[needs refresh]` to any of them that a later change has made out of date (the board shows "Needs a refresh"). Two housekeeping lines for usage counting (core principles §11h) also live here and are never shown on the board: `- **Counting note shown:** <version>` and, if they asked not to be counted, `- **Usage counting:** off`. Board preferences live here too, also not shown: `- **Pace:** get-going` or `think-it-through` (core principles §3), `- **Closed slices:** R1, R2` and `- **Map view:** orientation` (`visuals.md`).
 - **Delivery:** what was sent where and when (when a team builds it).
 - **Build History:** one `###` per slice or release that went live, newest at the top, with what it included. Used when Claude builds it (core principles §12):
 

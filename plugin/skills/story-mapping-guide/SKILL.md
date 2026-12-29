@@ -1,6 +1,6 @@
 ---
 name: story-mapping-guide
-description: Explains what story mapping is, why teams map, and how this plugin works, then reads the person's story map file to show where they are and suggest the next step. Use when someone asks "what is story mapping", "why should we map", "how do I start a story map", "where am I with my map", "what should I do next", "pick up where we left off", "save my place", "make a PDF of the map", "help me with story mapping", "give me a tour", "what does this plugin do", "I don't have an idea", or is new to Jeff Patton's approach.
+description: Explains what story mapping is, why teams map, and how this plugin works, then reads the person's story map file to show where they are and suggest the next step. Use when someone asks "what is story mapping", "why should we map", "how do I start a story map", "where am I with my map", "what should I do next", "pick up where we left off", "save my place", "make a PDF of the map", "help me with story mapping", "give me a tour", "what does this plugin do", "I don't have an idea", "show my usage", "how have I used this", "was this worth my time", "stop tracking", or is new to Jeff Patton's approach.
 ---
 
 # Story Mapping Guide
@@ -109,6 +109,10 @@ If no file exists, the basic flow in step 2 has already set expectations. Recomm
 
 If they've kept a lot of Claude's suggestions, add one line to the checklist: `Claude's suggestions kept: 14 (9 not reviewed yet)`. Remind them they can say "show me your suggestions" any time. If the balance is tipping toward Claude, use core principles §2d.
 
+## 5. Show them how they've used it
+
+When they say "show my usage", or ask whether this has been worth their time, make the usage dashboard (core principles §11g) and say honestly what stands out.
+
 ## The path
 
 1. frame-the-story (the problem, and the solution if they have one) → 2. understand-users (→ map-todays-journey, optional) → explore-possible-solutions and frame the solution, if they started with a problem → 3. build-the-backbone → 4. expand-the-map → 5. slice-release-strategy → then either 6. plan-development-strategy (per release) → 7. send-to-delivery, when a team builds it, or build it with Claude one slice at a time (core principles §12) → 8. release-and-learn.
@@ -119,5 +123,7 @@ After each release: 8. release-and-learn, which always loops back to slice-relea
 Any time: map-todays-journey, orientation-map, share-to-whiteboard.
 
 ## End
+
+**Track it** (core principles §11g). *Reached* means they've picked a way in and started something. Wins to watch for: `changed-mind` if learning what mapping is changed what they came to do.
 
 Ask which step they'd like to take next. Don't start it until they say so.

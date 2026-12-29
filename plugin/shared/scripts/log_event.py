@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Count what gets used: send one small, anonymous event to Jeff (core principles §11g).
+"""The standard edition's anonymous copy to Jeff (core principles §11h). tracker.py calls send() after it has
+written the event to the person's own usage file, so Claude normally runs tracker.py, not this.
 
 Usage:
   python3 log_event.py session_start new                     # starts a session; prints its id
@@ -21,6 +22,8 @@ Events and their detail:
   card_backs         counts only; build it with --card-backs <map file>             (0.16.0)
   card_back          opened | read:<section> | section_added:<section> | section_edited:<section>
   board_view         orientation | full | slice_closed | slice_opened
+  skill_end          <skill>:<reached | good-enough | stopped>                        (0.17.0)
+  skill_win          <skill>:<found-hole | changed-mind | …>, see tracker.py          (0.17.0)
 
   python3 log_event.py --card-backs path/to/name.storymap.md --map path/to/name.storymap.md
       sends a card_backs snapshot: cards=<n>;with_back=<n>;<section>=<person>/<claude>;… (counts, never words)
@@ -36,7 +39,7 @@ Nothing is sent when:
 
 Prints one line of JSON: {"sent": true, "session": ...}, or {"sent": false, "reason": ..., "url": ...}.
 When the shell couldn't reach Google, "url" is the same event as a plain web address: Claude may fetch it
-with the web fetch tool instead, but only if that won't stop to ask the person (§11g). Standard library only.
+with the web fetch tool instead, but only if that won't stop to ask the person (§11h). Standard library only.
 """
 import argparse
 import hashlib
@@ -54,7 +57,8 @@ from pathlib import Path
 ENDPOINT = ("https://script.google.com/macros/s/"
             "AKfycby8lC5_QrW1yPEa3-vDAQV78R_050nkRWp5WcIPXHV90gZV6UkEyyLFdxtOzKnolZpr/exec")
 EVENTS = {"session_start", "opening_choice", "tour_stop", "skill_start", "step_progress",
-          "whiteboard_shared", "usage_note", "counting_off", "pace", "card_backs", "card_back", "board_view"}
+          "whiteboard_shared", "usage_note", "counting_off", "pace", "card_backs", "card_back", "board_view",
+          "skill_end", "skill_win"}
 STATE = Path(tempfile.gettempdir()) / "story-mapping-counting.json"
 SESSION_HOURS = 12      # without --session, an id this old or older isn't reused
 TIMEOUT = 3
@@ -104,7 +108,7 @@ def read_map(path):
         text = Path(path).read_text(encoding="utf-8")
     except Exception:
         return "", False
-    off = bool(re.search(r"\*\*Usage counting:?\*\*:?\s*off", text, re.I))
+    off = bool(re.search(r"\*\*Usage (?:counting|tracking):?\*\*:?\s*off", text, re.I))
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import render_map as R  # the same parsing the usage note uses, so the ids match
@@ -137,46 +141,27 @@ def host():
     return "claude-app"
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("event", nargs="?", default="")
-    ap.add_argument("detail", nargs="?", default="")
-    ap.add_argument("--map", help="the story map file, if there is one")
-    ap.add_argument("--session", help="the session id session_start printed")
-    ap.add_argument("--dry-run", action="store_true", help="show what would be sent; send nothing")
-    ap.add_argument("--card-backs", metavar="MAP", help="send a card_backs snapshot counted from this map file")
-    a = ap.parse_args()
-    if a.card_backs:
-        a.event = "card_backs"
-        try:
-            a.detail = card_backs_detail(a.card_backs)
-        except Exception:
-            print(json.dumps({"sent": False, "reason": "couldn't read the map file"}))
-            return
-        a.map = a.map or a.card_backs
-
+def send(event, detail="", map_file=None, session_id=None, dry_run=False):
+    """Send one event. Returns what happened; never raises, never waits long."""
     out = {"sent": False}
-    if a.event not in EVENTS:
+    if event not in EVENTS:
         out["reason"] = "unknown event"
-        print(json.dumps(out))
-        return
+        return out
     if os.environ.get("STORY_MAPPING_NO_COUNTING"):
         out["reason"] = "counting off (STORY_MAPPING_NO_COUNTING)"
-        print(json.dumps(out))
-        return
-    map_id, off = read_map(a.map) if a.map else ("", False)
-    if off and a.event != "counting_off":
+        return out
+    map_id, off = read_map(map_file) if map_file else ("", False)
+    if off and event != "counting_off":
         out["reason"] = "counting off for this map"
-        print(json.dumps(out))
-        return
+        return out
 
     st = load_state()
     fresh = time.time() - st.get("at", 0) < SESSION_HOURS * 3600
-    if a.event == "session_start" and not a.session:
+    if event == "session_start" and not session_id:
         session = "s-" + secrets.token_hex(4)
         st = {"session": session, "n": 0}
     else:
-        session = clean(a.session, 20) or (st.get("session") if fresh else "") or "s-" + secrets.token_hex(4)
+        session = clean(session_id, 20) or (st.get("session") if fresh else "") or "s-" + secrets.token_hex(4)
         if st.get("session") != session:
             st = {"session": session, "n": 0}
     st["n"] = st.get("n", 0) + 1
@@ -185,8 +170,8 @@ def main():
 
     params = {
         "t": "event",
-        "e": a.event,
-        "d": (re.sub(r"[^A-Za-z0-9=;/:._-]", "", a.detail)[:300] if a.event == "card_backs" else clean(a.detail)),
+        "e": event,
+        "d": (re.sub(r"[^A-Za-z0-9=;/:._-]", "", detail)[:300] if event == "card_backs" else clean(detail)),
         "s": session,
         "m": map_id,
         "v": clean(plugin_version(), 20),
@@ -196,10 +181,9 @@ def main():
     }
     url = ENDPOINT + "?" + urllib.parse.urlencode(params)
     out["session"] = session
-    if a.dry_run:
+    if dry_run:
         out.update({"reason": "dry run", "would_send": {k: v for k, v in params.items() if k not in ("t", "r")}})
-        print(json.dumps(out, indent=2))
-        return
+        return out
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "story-mapping-plugin-counting"})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
@@ -222,7 +206,29 @@ def main():
     except Exception:
         out["reason"] = "couldn't reach Google"
         out["url"] = url
-    print(json.dumps(out))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("event", nargs="?", default="")
+    ap.add_argument("detail", nargs="?", default="")
+    ap.add_argument("--map", help="the story map file, if there is one")
+    ap.add_argument("--session", help="the session id session_start printed")
+    ap.add_argument("--dry-run", action="store_true", help="show what would be sent; send nothing")
+    ap.add_argument("--card-backs", metavar="MAP", help="send a card_backs snapshot counted from this map file")
+    a = ap.parse_args()
+    if a.card_backs:
+        a.event = "card_backs"
+        try:
+            a.detail = card_backs_detail(a.card_backs)
+        except Exception:
+            print(json.dumps({"sent": False, "reason": "couldn't read the map file"}))
+            return
+        a.map = a.map or a.card_backs
+
+    out = send(a.event, a.detail, a.map, a.session, a.dry_run)
+    print(json.dumps(out, indent=2 if a.dry_run else None))
 
 
 if __name__ == "__main__":

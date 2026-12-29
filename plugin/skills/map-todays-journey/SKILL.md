@@ -76,6 +76,8 @@ Detail lines start with `pain:`, `joy:`, `question:`, `context:`, `workaround:`,
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've confirmed how people do this today. Wins to watch for: `found-hole` when a pain or workaround turns up that the frame missed; `changed-mind` when it changes the problem.
+
 Summarize the biggest pains and opportunities you heard (in their words), and the riskiest assumptions about today's world. Then suggest how this feeds the solution:
 - If not yet framed: **frame-the-story**, using these pains as the problem.
 - If framed but users are thin: **understand-users**.

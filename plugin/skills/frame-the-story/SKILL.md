@@ -105,6 +105,8 @@ Before the first write, title the evidence board (core principles §8): say you'
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've confirmed the canvas (or its problem side) and the hypothesis. Wins to watch for: `changed-mind` when a challenge changes the problem, the users or the solution; `dropped-idea` when framing shows it isn't worth building.
+
 Summarize, list discussions and assumptions, and ask the end-of-step question: *"Is this good enough for now?"* (core principles §11). People often rework the hypothesis a couple of times after it's first kept, so don't rush this. Only after a yes, ask once if they're ready to step more deeply into their users (**understand-users**); if they go back to the frame instead, stay there with them. Suggest — don't force — looking at how people do this today (**map-todays-journey**) before building the map; it's an easy one to have later, so if they'd rather move on, record it as a skipped discussion (Where: Today's Journey). Mention that **test-risky-assumptions** can already be used at this level if the frame feels shaky.
 
 **Came with a solution?** Frame it as before, but after they've gone deeper into users and today's journey, come back to it once, kindly (core principles, *Question the assignment, kindly*): *"You may have been handed this idea, and that's normal. Want to spend ten minutes seeing what else might solve the problem? If your idea still wins, you'll know why."* Buttons: **Let's look at alternatives** (→ *explore-possible-solutions*; their idea goes on the stack as card #1) · **Keep going with this one**. Record either answer as a decision.

@@ -55,4 +55,6 @@ Add the prototype under **## Experience**. Link it to any test in **## Risks & T
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've clicked through a prototype and agreed it tells the story. Wins to watch for: `tested` when someone else tries it; `changed-mind` when that changes the map.
+
 Offer: **test-risky-assumptions** (to plan the test, or record results), **identify-metrics**, or **send-to-delivery** once they're confident.

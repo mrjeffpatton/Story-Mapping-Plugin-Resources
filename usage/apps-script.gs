@@ -1,6 +1,6 @@
 /**
  * Story Mapping Plugin — usage notes and usage counts → Google Sheet.
- * Plugin version: 0.16.0 (update this line with every release)
+ * Plugin version: 0.17.0 (update this line with every release)
  *
  * Usage counts (plugin v0.15.0): the plugin sends small anonymous events (shared/scripts/log_event.py) as
  * GET requests with t=event. Each one becomes a row on the "Events" tab. refreshSummary() rebuilds the
@@ -144,7 +144,8 @@ const EVENTS_TAB = 'Events';
 const SUMMARY_TAB = 'Summary';
 const EVENT_NAMES = ['session_start', 'opening_choice', 'tour_stop', 'skill_start', 'step_progress',
   'whiteboard_shared', 'usage_note', 'counting_off',
-  'pace', 'card_backs', 'card_back', 'board_view'];   // 0.16.0
+  'pace', 'card_backs', 'card_back', 'board_view',   // 0.16.0
+  'skill_end', 'skill_win'];                          // 0.17.0: did it work?
 const EVENT_HEADERS = ['Received', 'Event', 'Detail', 'Session', 'Map id', 'Plugin version', 'Where'];
 const GAP_MINUTES = 30;   // a longer gap is a break, not time in a skill
 
@@ -278,6 +279,24 @@ function refreshSummary() {
       const x = skill[k];
       return [k, x.starts, Object.keys(x.sessions).length, Object.keys(x.maps).length, median(x.mins), x.mins.length];
     }).sort(function (a, b) { return b[1] - a[1]; }));
+
+  // 0.17.0: did it work? How skills ended, and what they changed
+  const outcome = {};
+  rows.forEach(function (r) {
+    if (r.e !== 'skill_end' && r.e !== 'skill_win') return;
+    const p = r.d.split(':'), k = outcome[p[0]] = outcome[p[0]] || { reached: 0, good: 0, stopped: 0, wins: 0 };
+    if (r.e === 'skill_win') k.wins++;
+    else if (p[1] === 'reached') k.reached++;
+    else if (p[1] === 'good-enough') k.good++;
+    else k.stopped++;
+  });
+  block('Did it work? By skill', ['Skill', 'Reached its goal', 'Good enough for now', 'Stopped early', 'Times it changed something'],
+    Object.keys(outcome).map(function (k) { const x = outcome[k]; return [k, x.reached, x.good, x.stopped, x.wins]; })
+      .sort(function (a, b) { return b[4] - a[4] || b[1] - a[1]; }));
+  const wins = {};
+  rows.filter(isE('skill_win')).forEach(function (r) { const w = r.d.split(':')[1] || ''; wins[w] = wins[w] || { n: 0, maps: {} }; wins[w].n++; wins[w].maps[r.m || r.s] = 1; });
+  block('What it changed', ['Win', 'Times', 'Maps'],
+    Object.keys(wins).map(function (w) { return [w, wins[w].n, Object.keys(wins[w].maps).length]; }).sort(function (a, b) { return b[1] - a[1]; }));
 
   // how far maps get: the latest status of each step, per map
   const latest = {};

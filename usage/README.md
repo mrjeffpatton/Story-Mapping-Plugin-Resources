@@ -41,6 +41,12 @@ Until step 2 is done, events are accepted and thrown away: nothing breaks.
 
 **Minutes per skill** run from a `skill_start` to the next skill (or the session's last event). A gap over 30 minutes is a break and stops the clock. Medians, not averages, so one forgotten tab doesn't skew things. The last skill of a session that ends with nothing after it isn't timed.
 
+## Did it work? (v0.17.0)
+
+Two more events arrive from v0.17.0: `skill_end` (`<skill>:reached`, `good-enough` or `stopped`) and `skill_win` (`<skill>:found-hole`, `changed-mind`, `dropped-idea`, `made-smaller`, `tested`, `measured` or `real-use`). The Summary tab gets two new tables: **Did it work? By skill** and **What it changed**.
+
+The sheet ignores both events until the new `apps-script.gs` is pasted in and deployed (steps above: **Manage deployments → Edit → New version**, not a new deployment). People's own dashboards work either way. The secure edition sends nothing, so it never shows up here.
+
 ## A dashboard in Looker Studio (once)
 
 Looker Studio is free and reads both this sheet and Google Analytics, so downloads and plugin use sit on one page.

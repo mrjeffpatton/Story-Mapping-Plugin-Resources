@@ -59,6 +59,8 @@ Under each `#### Step:` in **## Story Map**, add detail lines (short verb phrase
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means every activity has the details that matter, and they've looked at what goes wrong. Wins to watch for: `found-hole` for each real gap: a missing step, or a problem nobody had a way to recover from.
+
 Ask the confidence question again (after expanding) (core principles §5b), with buttons: **5 — completely** · **4** · **3** · **1–2 — not very** (or the bet). A fist-of-five in a group. Record it in **## Confidence Log**, and if it moved a lot, ask what changed. If most of the cards on the map came from your suggestions, this is a good moment for the gentle check-in in core principles §2d, before slicing.
 
 Summarize the most important holes found, new assumptions, and the options that matter most. Then offer to **make it real** with the richer map, or move on:

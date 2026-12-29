@@ -66,6 +66,8 @@ Write to **## Development Strategy** a `### R1 — development strategy` block: 
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've confirmed the walking skeleton and what comes first. Wins to watch for: `found-hole` when a risk or dependency turns up; `made-smaller` when the opening gets thinner.
+
 Summarize the skeleton and the order of attack. Offer: **send-to-delivery** (send the parts in build order), **test-risky-assumptions** (for risks a quick experiment could settle before building), or **prototype-a-release**. Once it's built and in real users' hands: **release-and-learn**.
 
 *Jeff will add more to this skill. Keep to this intent: decompose one release just in time, skeleton first, risks and dependencies first, then build up in layers — no new cards in end game.*

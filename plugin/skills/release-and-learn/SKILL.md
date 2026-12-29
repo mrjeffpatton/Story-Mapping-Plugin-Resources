@@ -81,6 +81,8 @@ Confirm on the evidence board: the release lane with its results, the measures b
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've recorded what happened with real people. Wins to watch for: `real-use` for each thing learned; `measured` for each result; `changed-mind` when it changes the next release.
+
 Update **## Progress** (core principles §11c): "Release and learn" is *done* for this release once results are recorded and the release strategy has been revisited. Move "now" back to "Create your release strategy", and mark that step *open* until the next release is re-planned.
 
 Offer the usage note for Jeff, once per idea (core principles §11d).

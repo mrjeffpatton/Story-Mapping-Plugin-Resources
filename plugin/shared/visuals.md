@@ -99,7 +99,7 @@ The full HTML view (`render_map.py <file> --draft <draftfile>`) *is* the evidenc
 - **What we learned.** A released release shows its What we learned lines under its release metrics, linked to the **What we learned** panel after Impact in the release strategy.
 - **Learned cards.** Cards tagged `[learned]` get the learned color (teal) and a small "learned" mark; the lane shows "N changes from learning."
 - **Orientation map.** A toggle above the map, **Full map** · **Orientation map**: just the backbone, activities with their steps hanging below, faint dots per step for its cards (filled when built) and the releases they're in. Good for big maps and first looks. The choice is saved (`- **Map view:** orientation`).
-- **Counting.** The page saves card-back flips, reads and edits, view switches and folded slices with the other board changes (as `card_back` and `board_view` rows), so Claude can relay them as counts (core principles §11g). Counts only, never words.
+- **Counting.** The page saves card-back flips, reads and edits, view switches and folded slices with the other board changes (as `card_back` and `board_view` rows), so Claude can relay them as counts (core principles §11h). Counts only, never words.
 
 **People can change the map on the web page** (core principles §8b): drag cards between release lanes or up and down a column, click a card to edit it, + add a card, edit step and activity names, and drag user cards to reorder them. The page keeps a list of their changes and shows a **Send changes to Claude** button that copies them for pasting into the chat. After 30 idle minutes it shows *"Done for the day? Tell Claude."*
 

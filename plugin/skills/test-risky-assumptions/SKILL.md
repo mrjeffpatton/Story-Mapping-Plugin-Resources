@@ -109,6 +109,8 @@ Confirm by looking at the panel: "Does this look right? What have I got wrong?" 
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've named their riskiest assumption and the next best test for it. Wins to watch for: `tested` when a result comes back, good or bad; `dropped-idea` when it saves them from building the wrong thing.
+
 Update **## Progress** (core principles §11c): "Test confidence & find your next best test" is *done* once every low rating has a planned test, *open* while tests are unplanned or results are pending.
 
 Summarize the top risks and planned tests. Offer:

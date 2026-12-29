@@ -29,7 +29,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
    - Before creating anything, say what you'll create and where (new board or existing; board name) and get a yes.
    - Lay out the map using the standard layout below.
    - Share the board link and say what was created.
-5. **Record** under **## Experience** (or a "Boards" line): tool, board link, date, what was included. Change Log line. Then log `whiteboard_shared` with the tool (core principles §11g).
+5. **Record** under **## Experience** (or a "Boards" line): tool, board link, date, what was included. Change Log line. Then record `whiteboard_shared` with the tool (core principles §11g).
 
 ## Standard layout
 
@@ -62,5 +62,7 @@ Use the exact colors in `PALETTE` in `render_map.py`. Everything in a card or bo
 - **Card size:** index-card proportions (5:3), about 200×120 px, 20 px gaps, a column per step — keeps the map from getting too wide.
 
 ## End
+
+**Track it** (core principles §11g). *Reached* means the board is where they wanted it. Wins to watch for: `changed-mind` or `found-hole` when changes come back from other people.
 
 Remind them the file is still the master copy, and that if they change the board you can help bring changes back into the file with them. Ask what they'd like to do next on the path.

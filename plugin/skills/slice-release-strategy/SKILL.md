@@ -99,6 +99,8 @@ Then show it (see `../../shared/visuals.md`): the web board (and their Miro boar
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've confirmed at least a first release with target users, an outcome and a metric. Wins to watch for: `made-smaller` when the first release shrinks; `dropped-idea` when something is cut for good.
+
 **Ask the confidence question again.** A lot of decisions were just made, so this one matters (core principles §5b). Use buttons: **5 — completely** · **4** · **3** · **1–2 — not very**, or the bet. A fist-of-five in a group. Record it in **## Confidence Log**, and if it moved a lot, ask what changed. If it's 3 or below, offer **test-risky-assumptions** before anything gets built.
 
 If most of what the releases rest on came from your suggestions, do the gentle check-in in core principles §2d now, before anything gets built.

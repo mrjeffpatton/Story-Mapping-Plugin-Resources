@@ -92,6 +92,8 @@ Ask only what's missing, one at a time:
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've reviewed a narrative, a comic or screens. Wins to watch for: `found-hole` or `changed-mind` when seeing it changes the map.
+
 Offer what's next:
 - The next level of fidelity (narrative → comic → screens), or aiming it at a release.
 - **expand-the-map**, if it exposed holes.

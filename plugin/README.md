@@ -63,6 +63,12 @@ Some steps depend on others. You must frame the story, then understand users, th
 
 Building it with Claude? Skip steps 6 and 7: Claude builds one slice at a time, straight from the map (see core principles §12).
 
+## See how you've used it
+
+Every skill keeps track of whether it got used, how long it took, whether it reached its goal, and whether it changed anything: a hole found, a mind changed, an idea dropped before you built it. Say **"show my usage"** and Claude makes you a dashboard. You really should see how you've used the plugin, so you can best judge whether it was worth your time or not.
+
+The record is yours: `story-mapping-usage.jsonl`, a plain file beside your story maps, with nothing in it about your idea except the map's file name. Say "stop tracking" to turn it off, or ask for a copy to share: it leaves out the names of your ideas, and you decide who gets it.
+
 ## Alone or as a group
 
 The plugin works for one person, or for a group with Claude projected on the wall. With a group, Claude writes for the wall, checks that everyone means the same thing, keeps disagreements visible as discussions instead of picking a winner, and uses fist-of-five and time-boxes.
@@ -95,9 +101,17 @@ shared/examples/clinic-booking.comic.html    — its design comic's panels, show
 skills/story-mapping-guide/references/tour.md — the opening, the tour, the idea finder, starting in the middle
 skills/explore-possible-solutions/references/ideation.md — brainstorming, sketching, Crazy 8s, design studio, compare and contrast
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
+shared/scripts/tracker.py         — your usage record and dashboard
 ```
 
-Version 0.16.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.17.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.17.0
+*Jeff keeps telling people to measure outcomes. The plugin now shows you yours.*
+- **Your own usage dashboard.** Say "show my usage" to see where the time went, which skills reached their goal, and what they changed. If the answer is "not much," it says that too.
+- **Every skill knows what success looks like.** Finishing a step isn't the same as it being worth doing, so each skill now watches for real wins: holes found, minds changed, ideas dropped, tests that came back.
+- **A secure version.** For organizations that can't have a plugin calling out. It makes no network calls of its own, and your usage stays with you.
+- **What Jeff gets has grown a little:** how skills turned out, as well as which ones ran. Still anonymous, still nothing about your idea, and Claude tells you once.
 
 ### What's new in 0.16.0
 *Jeff went on a podcast, came back with notes, and then got very interested in the backs of cards.*
@@ -234,13 +248,13 @@ From Jeff's ideas and Pete's test run (a vinyl collection app, built and shipped
 
 ## What gets counted
 
-Jeff practices what he preaches: he wants to know whether this plugin actually gets used, not just downloaded. So, as you work, the plugin sends a few tiny, anonymous events to a Google Sheet only Jeff can see. Claude says so once, at the start, and never asks you anything about it.
+Jeff practices what he preaches: he wants to know whether this plugin actually gets used, not just downloaded. So, as you work, the plugin sends an anonymous copy of the events in your own usage record to a Google Sheet only Jeff can see. Claude says so once, at the start, and never asks you anything about it.
 
-**What's sent:** the event (a session started; which way in you picked; a tour stop; a skill started; a progress-map step started, satisficed or done; a board shared; your answer to the usage-note ask; since 0.16.0, your pace, which map view you use, folded slices, and how many cards use each section of the back, and which get read), the plugin version, a random id for the session, an anonymous id for your map that can't be turned back into anything, and whether it's Claude Code or the Claude app. The sheet stamps the time.
+**What's sent:** the event (a session started; which way in you picked; a tour stop; a skill started; how it ended and what it changed, from a short fixed list; a progress-map step started, satisficed or done; a board shared; your answer to the usage-note ask; since 0.16.0, your pace, which map view you use, folded slices, and how many cards use each section of the back, and which get read), the plugin version, a random id for the session, an anonymous id for your map that can't be turned back into anything, and whether it's Claude Code or the Claude app. The sheet stamps the time.
 
 **What's never sent:** your name, email, company, titles, cards, users, notes, file names, or anything you typed. No IP address either: the sheet never sees one.
 
-**Turning it off:** say "don't count me" (any words will do) and Claude stops, and remembers it for that map. To never be counted anywhere, set the environment variable `STORY_MAPPING_NO_COUNTING=1`. The code that sends events is `shared/scripts/log_event.py`; read it, it's short.
+**Turning it off:** say "don't count me" (any words will do) and nothing more goes to Jeff from that folder. You keep your own dashboard. To never be counted anywhere, set the environment variable `STORY_MAPPING_NO_COUNTING=1`. The code that sends events is `shared/scripts/log_event.py`; read it, it's short.
 
 ## A usage note for Jeff (opt-in)
 

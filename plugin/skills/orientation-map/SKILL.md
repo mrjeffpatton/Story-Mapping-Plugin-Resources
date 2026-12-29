@@ -54,4 +54,6 @@ Front matter `type: orientation`. **## Big Story** — a short product descripti
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've confirmed the map of the whole product. Wins to watch for: `found-hole` when they see something the new feature touches that nobody had considered.
+
 Summarize. Offer: **share-to-whiteboard** (orientation maps are great on a team wall), or starting a feature's story with **frame-the-story**.

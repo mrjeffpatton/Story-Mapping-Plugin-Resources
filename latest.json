@@ -1,7 +1,7 @@
 {
-  "version": "0.16.0",
-  "date": "2026-12-15",
-  "whats_new": "Jeff went on Lenny's Podcast, said \"AI lets us do dumb things faster,\" and then spent an afternoon making sure this plugin isn't one of them.\n\nCards now have backs (flip the little corner), release slices fold away, released slices show what you learned, and a big map shrinks to an orientation map with one click. Claude also tries to notice whether you want to keep moving or take your time, and coaches to match.\n\nThe Claude Whiteboard view is retired for now: the web page simply does more. And yes, Jeff is counting which parts of the card backs people actually read. He's annoyingly consistent like that.",
+  "version": "0.17.0",
+  "date": "2026-12-29",
+  "whats_new": "Jeff tells everyone to measure outcomes. Someone finally asked where his users could see theirs. Awkward.\n\nSo now you can say \"show my usage\" and get a dashboard: where your time went, which skills did their job, and what they actually changed. You really should see how you've used the plugin, so you can best judge whether it was worth your time or not. If it wasn't, the dashboard will tell you. Jeff will be brave about it.\n\nThere's also a secure version now, for people whose security team reads this sort of thing for fun.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

@@ -83,4 +83,6 @@ The board shows the problem side, the problem hypothesis, the pains from today's
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they compared at least three solutions and chose one. Wins to watch for: `changed-mind` when the one they chose isn't the one they came in with; `dropped-idea` when a favorite is set aside.
+
 Summarize: how many ideas, which one goes forward, why. Then frame the solution (**frame-the-story**). After that the path continues on the line: **build-the-backbone**.

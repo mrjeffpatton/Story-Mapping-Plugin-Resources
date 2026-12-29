@@ -65,4 +65,6 @@ Under **## Delivery**: date, tool, project, number of items, and links or the ex
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means the backlog was sent, or the file was handed over. Wins to watch for: `made-smaller` when splitting thins a story; `found-hole` when writing acceptance criteria exposes a gap.
+
 Summarize. Suggest keeping the map visible during delivery — mark progress on it, and use it to plan the next release. Offer **share-to-whiteboard** for a team wall, or returning to **slice-release-strategy** for the next release.

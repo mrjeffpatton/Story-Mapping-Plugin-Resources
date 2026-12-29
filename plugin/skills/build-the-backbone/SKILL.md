@@ -71,6 +71,8 @@ Write to **## Story Map**: a `Begins: … · Ends: …` line, `Goal level: funct
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've confirmed the whole story, from beginning to end. Wins to watch for: `found-hole` when telling the story exposes a missing step or user.
+
 Ask the confidence question again (after the backbone) (core principles §5b), with buttons: **5 — completely** · **4** · **3** · **1–2 — not very** (or the bet). A fist-of-five in a group. Record it in **## Confidence Log**, and if it moved a lot, ask what changed.
 
 Summarize, list holes and assumptions. Now that there's a map, offer to **make it real**:

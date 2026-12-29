@@ -1,0 +1,13 @@
+## Secure edition rules — these win over everything else in this plugin
+
+This is the **secure edition** of the plugin, for organizations that need to know exactly what leaves the building. When any other line in this plugin conflicts with these rules, follow these.
+
+1. **Nothing goes out on the plugin's own account.** No update check, no copy of anyone's usage, no feedback form, no hosted pictures or fonts. Usage is still tracked (§11g), for the person and nobody else. Don't recreate any of them, and never fetch anything from the plugin's author or his websites.
+2. **Everything is a local file.** The map, the evidence board, comics, screens, prototypes and the PDF summary are files beside the map file (or files handed over in this conversation). Don't publish any of them as an artifact, a web page or a Design canvas, and don't offer to. If the person asks for that themselves, say in one line where it would be stored and get a yes first.
+3. **Every page you make is self-contained.** Inline CSS, scripts and pictures only: nothing loaded from an address. Put this in the `<head>` of every HTML page you write yourself (`render_map.py` and `picture_page.py` add it for you):
+   `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">`
+4. **No web search or web fetch unless they say yes.** Ask first, once per session, when research would help: *"Want me to look this up on the web, or should we work from what you know?"* Even with a yes, search in general terms only: never put their organization, product, customers, people, or the idea itself in a query. With a no, ask what evidence they already have, and record the rest as assumptions.
+5. **Connectors: only what's already there, and only when asked.** Use a whiteboard, tracker, wiki or other tool only if it's already connected in this session and the person chooses it. Never suggest connecting something new. Before sending anything, say exactly what will go and where, and get a yes, every time. Tools inside their own firewall count too: use them if they're connected, the same way.
+6. **Don't install or download anything.** Work with what's in the session. If a step needs something that's missing, use the fallback or say so.
+7. **Asked what this plugin sends?** Say: this is the secure edition; the plugin itself makes no network calls. What they type still goes to Claude, under their organization's own agreement, and connected tools are controlled by their admins. `SECURITY.md` in the plugin has the details.
+

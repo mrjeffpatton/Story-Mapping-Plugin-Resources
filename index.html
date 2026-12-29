@@ -97,11 +97,20 @@ ul.plain li{margin-bottom:8px}
 .copy{flex:none;min-width:64px;min-height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer;border-radius:4px}
 .copy:hover{background:var(--panel)}
 .quote{font:700 clamp(22px,2.6vw,30px)/1.25 Kalam,cursive;border-left:7px solid var(--act);padding:4px 0 4px 18px;margin:0 0 16px}
+.vlede{font-size:19px;max-width:44em;margin-bottom:20px}
+.box.v{border-left:7px solid var(--e);display:flex;flex-direction:column}.box.v p{margin:8px 0 0}.box.v .vbtn{margin-top:auto;padding-top:16px}
+.vh{margin:36px 0 10px;font-size:22px}
+.lose{border-collapse:collapse;width:100%;min-width:680px;font-size:16px;background:var(--bg)}
+.lose th,.lose td{text-align:left;vertical-align:top;padding:11px 16px;border-bottom:1px solid var(--rule)}.lose thead th{color:var(--soft);font-size:14px}
+.lose tbody th{width:24%;font-weight:800}.lose td{width:38%}
+.usage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 40px;align-items:center;margin-top:36px}.usage p{margin-top:10px}
 footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
 .rnotes{margin:4px 0 14px;max-width:62ch;font-size:15px}.rnotes summary{cursor:pointer;color:var(--soft);font-weight:600;width:fit-content}.rnotes summary span{font-weight:400}
 .rnotes[open] summary{color:var(--ink)}.rnotes ul{margin:8px 0;padding-left:20px}.rnotes li{margin:4px 0}.rnotes p{margin:8px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:860px){.top,.two,.install{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.top,.two,.install,.usage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.lose{min-width:0}.lose thead{display:none}.lose tr{display:block;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.lose tbody th,.lose td{display:block;width:auto;border:0;padding:2px 0}.lose td::before{content:attr(data-v) ": ";font-weight:600;color:var(--soft)}}
 @media(max-width:600px){.lede{font-size:17px}.btn{width:100%;justify-content:center}.photo img{max-height:240px}}
 @media(prefers-reduced-motion:no-preference){.map .card{animation:pin .5s ease-out both;animation-delay:calc(var(--i,0)*40ms)}@keyframes pin{from{opacity:0;transform:translateY(-6px) rotate(-1.5deg)}}}
 </style>
@@ -113,9 +122,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div>
       <h1>Story map your idea, with Claude as your coach</h1>
       <p class="lede">A Claude plugin that helps you use a story map the way I would: to explore your idea, find the holes in your thinking, spot the risks worth testing, decide what to measure, and release it as a series of small wins.</p>
-      <p class="by">By Jeff Patton, author of <i>User Story Mapping</i> · Early release, v0.16.0</p>
-      <details class="rnotes"><summary>What's new in v0.16.0 <span>(Dec 15, 2026)</span></summary>
-        <p>Jeff went on Lenny's Podcast, said "AI lets us do dumb things faster," and then spent an afternoon making sure this plugin isn't one of them.</p>
+      <p class="by">By Jeff Patton, author of <i>User Story Mapping</i> · Early release, v0.17.0</p>
+      <details class="rnotes"><summary>What's new in v0.17.0 <span>(Dec 29, 2026)</span></summary>
+        <p>Jeff tells everyone to measure outcomes. Someone finally asked where his users could see theirs. Awkward.</p>
+        <ul>
+          <li><b>Your own usage dashboard.</b> Say "show my usage" to see where your time went, which skills did their job, and what they changed.</li>
+          <li><b>Every skill knows what success looks like:</b> holes found, minds changed, ideas dropped before you built them.</li>
+          <li><b>A secure version,</b> for organizations that can't have a plugin calling out.</li>
+        </ul>
+        <p><b>In v0.16.0</b> (Dec 15, 2026)</p>
         <ul>
           <li><b>The back of the card.</b> Flip any card's little corner to see why people want it, what it looks like, build notes, risks, metrics, what you learned, and Claude's notes.</li>
           <li><b>Fold release slices away,</b> and see <b>what you learned</b> from each release, with a count of the changes it led to.</li>
@@ -130,9 +145,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </details>
       <div class="cta">
         <a class="btn" href="download/story-mapping-claude-plugin.zip" data-track="top button">Download the plugin</a>
-        <a class="btn alt" href="#install">How to install it</a>
+        <a class="btn alt" href="#versions">Need the secure version?</a>
       </div>
-      <p class="small">Works in the Claude app and in Claude Code.</p>
+      <p class="small">Works in the Claude app and in Claude Code. <a href="#install">How to install it</a></p>
     </div>
     <figure class="photo"><img src="high-five.jpg" width="1100" height="733" alt="A woman high-fives a robot in front of a story map on a whiteboard"></figure>
   </div>
@@ -169,7 +184,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <h2>It helps you map. It doesn't map for you.</h2>
       <p>Claude asks questions one at a time, shows back what it heard, and confirms you mean the same thing before moving on. It makes lots of suggestions. It also asks "Are you sure? How do you know?" when you state something about people or technology that you haven't actually seen. You'll still do the thinking. Sorry about that.</p>
       <ul class="plain">
-        <li><b>An evidence board</b>, like the ones in detective movies, that grows as you work. View it as a web page, a Claude Whiteboard, or in Miro, FigJam or Mural.</li>
+        <li><b>An evidence board</b>, like the ones in detective movies, that grows as you work. View it as a web page, or in Miro, FigJam or Mural.</li>
         <li><b>Your map stays yours.</b> It's a plain Markdown file on your own drive that you can read and edit.</li>
         <li><b>Pick up where you left off.</b> A progress map shows where you are, even days later.</li>
         <li><b>On your own or with a room full of people.</b> Built for both.</li>
@@ -184,20 +199,64 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="band alt-bg" id="install">
+<section class="band alt-bg" id="versions">
+  <div class="wrap">
+    <h2>Two versions. Same coaching.</h2>
+    <p class="vlede">Most people want the standard version. If your organization can't have a plugin calling out to the internet, get the secure one. It teaches, asks, challenges and maps the same way.</p>
+    <div class="install">
+      <div class="box v s">
+        <h3>Standard</h3>
+        <p>Everything the plugin can do. It checks for new versions, and shares anonymous usage with me so I can learn what helps.</p>
+        <p class="vbtn"><a class="btn" href="download/story-mapping-claude-plugin.zip" data-track="versions: standard">Download standard</a></p>
+      </div>
+      <div class="box v b">
+        <h3>Secure</h3>
+        <p>Makes no network calls of its own. Your maps, boards and usage stay in files you control, and nothing comes back to me. Here are <a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/blob/main/download/SECURITY.md">security notes</a> for whoever has to approve it.</p>
+        <p class="vbtn"><a class="btn" href="download/story-mapping-claude-plugin-secure.zip" data-track="versions: secure">Download secure</a></p>
+      </div>
+    </div>
+
+    <h3 class="vh">What you give up with the secure version</h3>
+    <div class="scroll"><table class="lose">
+      <thead><tr><th></th><th>Standard</th><th>Secure</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">New versions</th><td data-v="Standard">Claude tells you when there's one</td><td data-v="Secure">You'll need to check this page. It changes a lot right now.</td></tr>
+        <tr><th scope="row">Checking your assumptions</th><td data-v="Standard">Claude looks things up on the web as you frame your idea</td><td data-v="Secure">Claude asks first, and searches only in general terms. Say no, and you'll have to bring the evidence.</td></tr>
+        <tr><th scope="row">Reading your story aloud</th><td data-v="Standard">The most natural voice your browser has, including online ones</td><td data-v="Secure">Only voices installed on your computer. Some sound like a 1980s robot.</td></tr>
+        <tr><th scope="row">Changes you make on the board</th><td data-v="Standard">Can save themselves for Claude to pick up</td><td data-v="Secure">You press a button and paste them into the chat</td></tr>
+        <tr><th scope="row">Boards, comics and prototypes</th><td data-v="Standard">Can be shared with a link</td><td data-v="Secure">Files on your computer. You send them yourself.</td></tr>
+        <tr><th scope="row">Miro, Jira and other tools</th><td data-v="Standard">Claude suggests connecting them when they'd help</td><td data-v="Secure">Only what your organization has already connected, and Claude asks every time. Otherwise, a spreadsheet file.</td></tr>
+        <tr><th scope="row">Comic lettering</th><td data-v="Standard">Proper comic book fonts</td><td data-v="Secure">Whatever's on your computer</td></tr>
+        <tr><th scope="row">Telling me how it went</th><td data-v="Standard">A usage note you can choose to send</td><td data-v="Secure">Not built in. I'd still love an email.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">What you type still goes to Claude in both versions, under your own or your organization's agreement with Anthropic.</p>
+
+    <div class="usage">
+      <div>
+        <h3>I still practice what I preach</h3>
+        <p>Outcomes matter, so <b>both versions measure how you use the plugin</b>: which skills you used, how long they took, and whether they changed anything. Say <b>"show my usage"</b> and Claude makes you a dashboard.</p>
+        <p>In the secure version, that data isn't shared with anyone. Not me, and not your organization. If you'd like your organization to see it, that's your choice: Claude will make you a copy to share.</p>
+      </div>
+      <p class="quote">You really should see how you've used the plugin, so you can best judge whether it was worth your time or not.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
   <div class="wrap">
     <h2>Install it</h2>
     <div class="install">
       <div class="box">
         <h3>In the Claude app</h3>
         <ol>
-          <li><a href="download/story-mapping-claude-plugin.zip" data-track="install steps">Download the plugin file</a> (story-mapping-claude-plugin.zip).</li>
+          <li>Download the <a href="download/story-mapping-claude-plugin.zip" data-track="install steps: standard">standard</a> or <a href="download/story-mapping-claude-plugin-secure.zip" data-track="install steps: secure">secure</a> version. Install just one: they're the same plugin.</li>
           <li>In the Claude desktop app, open your plugins and upload the file.</li>
           <li>Start a new chat and say <b>"Help me story map my idea."</b></li>
         </ol>
       </div>
       <div class="box">
-        <h3>In Claude Code</h3>
+        <h3>In Claude Code (standard version)</h3>
         <ol>
           <li>Add the marketplace:
             <div class="cmd"><code id="c1">/plugin marketplace add mrjeffpatton/Story-Mapping-Plugin-Resources</code><button class="copy" data-for="c1">Copy</button></div></li>
@@ -210,12 +269,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="band">
+<section class="band alt-bg">
   <div class="wrap two">
     <div>
       <h2>It's early. Tell me how it goes.</h2>
-      <p>This is a soft release. I'm testing it with people like you before it goes anywhere public. When you finish a release or save your place, the plugin will offer to send me an anonymous note about how you used it. It's opt-in, and it never includes anything about your idea.</p>
-      <p>I also practice what I preach, so the plugin counts whether it actually gets used: tiny, anonymous events like "a session started" or "a skill started." No personal data and nothing about your idea. Claude mentions it once; say "don't count me" and it stops. <a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/blob/main/plugin/README.md#what-gets-counted">What gets counted</a></p>
+      <p>This is a soft release. I'm testing it with people like you before it goes anywhere public. When you finish a release or save your place, the standard version will offer to send me an anonymous note about how you used it. It's opt-in, and it never includes anything about your idea.</p>
+      <p>The standard version also sends me an anonymous copy of your usage: which skills ran, when, and how they turned out. No personal data and nothing about your idea. Claude mentions it once; say "don't count me" and it stops. The secure version sends me nothing. <a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/blob/main/plugin/README.md#what-gets-counted">What gets counted</a></p>
       <p><a href="https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/usage/">Send a note</a> · <a href="https://github.com/mrjeffpatton/Story-Mapping-Plugin-Resources/issues">Report a problem</a></p>
     </div>
     <div>
@@ -259,7 +318,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   const track = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, Object.assign({transport_type: 'beacon'}, params)); } catch (e) {} };
   document.querySelectorAll('a[data-track]').forEach(a => a.addEventListener('click', () =>
-    track('plugin_download', {link_location: a.dataset.track, file_name: 'story-mapping-claude-plugin.zip'})));
+    track('plugin_download', {link_location: a.dataset.track, file_name: a.getAttribute('href').split('/').pop()})));
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () =>
     track('claude_code_copy', {command: b.dataset.for === 'c1' ? 'marketplace add' : 'plugin install'})));
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {

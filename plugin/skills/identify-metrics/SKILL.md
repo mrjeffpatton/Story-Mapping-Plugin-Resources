@@ -122,6 +122,8 @@ Confirm by looking at the measures board, not a table: "Here's what we'd measure
 
 ## End
 
+**Track it** (core principles §11g). *Reached* means they've chosen the one metric that matters and how to capture it. Wins to watch for: `measured` when a real number comes in; `found-hole` when nobody could say what success looks like.
+
 Update **## Progress** (core principles §11c): "Identify metrics" is *done* once the release being built has its one metric that matters, a direction, and a way to capture it; *open* while it has only candidates.
 
 Offer one of these:
