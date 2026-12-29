@@ -153,6 +153,8 @@ Say it once or twice, lightly: when someone asks what story mapping is or what t
 
 Split users only when the difference changes what they do or need: how often, how expert, what they're trying to get done, what worries them. Systems and AI agents can be users too. They get a droid.
 
+Sometimes the difference is where people work, not who they are. If security comes first at their company, the same person needs something different. That's an **organization type**: a building instead of a stick figure, and a short note about what matters. Size and industry might matter, or might not. Ask: *does knowing this change what they need, and what our product should do in response?* If so, it's relevant.
+
 The map is a good test. When two kinds of user do the same activity, their cards sit side by side above it. Then ask: what's different about how each of them does it? If nothing is, if they don't need different things, they probably aren't different users.
 </details>
 

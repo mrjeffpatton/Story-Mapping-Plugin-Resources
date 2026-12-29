@@ -32,7 +32,7 @@ A big story (often called an **epic**) breaks into smaller stories, just as a bi
 
 **Above the map** hang:
 1. **The big story** — what frames the whole map: an opportunity/epic canvas, a hypothesis statement, or a short brief.
-2. **User models** — who (or what system) the story is about: actors, user types, profiles, or lightweight personas.
+2. **User models** — who (or what system) the story is about: actors, user types, profiles, or lightweight personas, and the kinds of organizations they work for when that changes what they need.
 3. **Other relevant information** — product principles, constraints, dependencies, anything people need to discuss.
 
 **Left to right: narrative flow.** The map tells a story from a **beginning** to an **end**. Decide where the story starts and ends first. (Jeff's example: the story of creating this plugin began when he sat down with Claude and said he wanted to build it; it ends when the plugin is built and used. He could later start it earlier, when he got the idea, or end it later, when someone else succeeds with it.)

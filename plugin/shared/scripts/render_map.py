@@ -326,21 +326,25 @@ def parse_users(body):
         if not kind:
             t = (field(fields, "Type") + " " + title).lower()
             kind = "agent" if "agent" in t else "system" if "system" in t else "person"
+        if kind in ("org", "organisation", "company"):
+            kind = "organization"
+        if kind == "organization" and card == "persona":     # organizations stop at a profile
+            card = "profile"
         users.append({
             "title": title, "name": persona_name, "type": type_name, "card": card,
-            "kind": kind if kind in ("person", "system", "agent") else "person",
+            "kind": kind if kind in ("person", "system", "agent", "organization") else "person",
             "picture": field(fields, "Picture"), "droid": field(fields, "Droid").lower(), "figure": field(fields, "Figure"),
             "description": field(fields, "Description", "Type", "Why different"),
             "why": field(fields, "Why different"),
             "about": field(fields, "About", "General"),
             "behavior": field(fields, "Behavior", "Behaviors", "Behaviour", "Behaviours", "Activities/Jobs", "Activities"),
             "motivations": field(fields, "Motivations", "Pains/Rewards/Motivations", "Pains"),
-            "legacy_persona": legacy_persona,
+            "legacy_persona": legacy_persona, "works_at": field(fields, "Works at"),
             "other": [(l, v) for l, v in fields if l.lower() not in (
                 "card", "kind", "picture", "droid", "figure", "description", "type", "why different", "about", "general",
                 "activities/jobs", "activities", "behavior", "behaviors", "behaviour", "behaviours",
                 "pains/rewards/motivations", "motivations",
-                "pains", "persona")] + [("", x) for x in loose],
+                "pains", "persona", "works at")] + [("", x) for x in loose],
         })
     return users
 
@@ -713,6 +717,8 @@ def pen_figure(user, kind=None):
     if JF is None:
         return None
     kw = figure_kwargs(user)
+    if user.get("kind") == "organization":          # a building that reflects the organization's size
+        return JF.building_pen(user["title"], size=kw.get("building") or kw.get("size") or "mixed")
     kind = kind or ("stick" if user["card"] == "type" else "face")
     try:
         if kind == "stick":
@@ -977,6 +983,12 @@ def render_hypothesis(h):
 
 USER_CARD_BG = "#fafafa"   # user cards: almost white
 USER_KIND_LABELS = {"type": "User type", "profile": "User profile", "persona": "Proto-persona"}
+ORG_KIND_LABELS = {"type": "Organization type", "profile": "Organization profile"}
+
+
+def kind_name(u):
+    """The small label above a user card."""
+    return (ORG_KIND_LABELS if u["kind"] == "organization" else USER_KIND_LABELS).get(u["card"], "User")
 
 
 def render_solutions(sols):
@@ -1019,9 +1031,9 @@ def narrow_list(val):
 def render_user_card(u, base_dir):
     """A user card with a small label above it saying what kind of card it is (and whether it's a draft)."""
     isd = bool(u.get("draft"))
-    label = (f'<div class="ukind">{E(USER_KIND_LABELS.get(u["card"], "User"))}'
+    label = (f'<div class="ukind">{E(kind_name(u))}'
              f'{(" " + DRAFT_BADGE) if isd else ""}</div>')
-    kind_label = {"person": "", "system": "system", "agent": "AI agent"}[u["kind"]]
+    kind_label = {"person": "", "system": "system", "agent": "AI agent", "organization": ""}[u["kind"]]
     dc = " draft" if isd else ""
     if u["card"] == "type":
         pic = picture_html(u, base_dir, 64 if u["kind"] != "person" or u.get("picture") else 150)
@@ -1042,9 +1054,16 @@ def render_user_card(u, base_dir):
                 f'<p>{narrow_list(val) if val else "<span class=empty>—</span>"}</p></div>')
 
     about = u["about"]
+    if u["works_at"]:
+        about = (about + "\n" if about else "") + "*works at:* " + u["works_at"]
     if u["why"] and u["card"] in ("profile", "persona"):
         about = (about + "\n" if about else "") + "*different because:* " + u["why"]   # its own line, never " · "
     others = "".join(f"<li>{('<strong>' + E(l) + ':</strong> ') if l else ''}{inline_md(v)}</li>" for l, v in u["other"])
+    if u["kind"] == "organization":      # just a building and About, until we know what else belongs here
+        body = (f'<div class="ucard uprofile uorg{dc}"><div class="uhead">{head}</div><div class="ugrid">'
+                f'<div class="uq upic">{picture_html(u, base_dir, 130)}</div>{quad("About", about)}</div>'
+                f'{("<ul class=uother>" + others + "</ul>") if others else ""}</div>')
+        return f'<div class="uwrap" data-user="{E(u["title"])}">{label}{body}</div>'
     legacy = f'<p class="upersona">{inline_md(u["legacy_persona"])}</p>' if u["legacy_persona"] else ""
     body = (f'<div class="ucard uprofile{dc}"><div class="uhead">{head}</div><div class="ugrid">'
             f'<div class="uq upic">{picture_html(u, base_dir, 130)}</div>'
@@ -2056,7 +2075,7 @@ def whiteboard_elements(doc):
         shape(X0, UY, 640, 120, pending_text("Users"), "#fafafa", "rect", "body", False, "left")
     for (u, w, hh, extra), x, y in placed:
         isd = bool(u.get("draft"))
-        label = USER_KIND_LABELS.get(u["card"], "User")
+        label = kind_name(u)
         add({"type": "text", "x": x, "y": y, "text": f"**{label}**", "size": "small"})
         cy = y + 30
         stroke = DRAFT_STROKE if isd else "ink"
@@ -2069,7 +2088,7 @@ def whiteboard_elements(doc):
         if u["card"] == "persona":
             head = f"{(u['name'] or u['title']).upper()} — {u['type']}"
         else:
-            kl = {"person": "", "system": "system", "agent": "AI agent"}[u["kind"]]
+            kl = {"person": "", "system": "system", "agent": "AI agent", "organization": "organization"}[u["kind"]]
             head = u["type"].upper() + (f" — {kl}" if kl else "")
         el = shape(x, cy, PW, 56, f"**{head}**", "#fafafa", "rect", "body", False, "left")
         els[el]["stroke"] = stroke
@@ -2085,11 +2104,13 @@ def whiteboard_elements(doc):
                  "src": _svg_for_board(droid_svg(u.get("droid", ""), u["title"], 120))})
         elif u.get("picture"):
             notes.append(f"Upload {u['picture']} and place it at x={x + 20}, y={cy + 76}, {half - 40}×{hq - 40} for user '{u['title']}'.")
-        elif u["kind"] == "person" and JF is not None:
+        elif u["kind"] in ("person", "organization") and JF is not None:
             top_pad = 40 if u["card"] == "persona" else 14
             pen_picture(x + 14, cy + 56 + top_pad, half - 28, hq - top_pad - 14, u, "face")
         for (t, v), (qx, qy) in zip([("About", u["about"]), ("Behavior", u["behavior"]), ("Motivations", u["motivations"])],
                                      [(x + half, cy + 56), (x, cy + 56 + hq), (x + half, cy + 56 + hq)]):
+            if u["kind"] == "organization" and t != "About":
+                continue
             el = shape(qx, qy, half, hq, f"**{t}**\n{v or '—'}", "#fafafa", "rect", "small", False, "left")
             els[el]["stroke"] = stroke
 
@@ -3356,7 +3377,8 @@ PROGRESS_CSS = """
 /* 2026-11-29: playing-card user cards, way-finder headings, real lists, lighter stop sign, envision, progress map */
 .uprofile{width:500px}.uprofile .ugrid{grid-template-rows:minmax(190px,auto) minmax(220px,auto)}
 .uprofile .upic{justify-content:flex-start;align-items:flex-start}.uprofile .upic svg{width:110px;height:auto}
-.uprofile .uq p{font-size:.78rem}.utype{width:200px;min-height:280px}.utype .utype-body{flex-direction:column;align-items:flex-start}
+.uprofile.uorg .ugrid{grid-template-rows:minmax(170px,auto)}.uprofile.uorg .ugrid .uq:nth-child(1),.uprofile.uorg .ugrid .uq:nth-child(2){border-bottom:0}
+.uprofile.uorg .upic svg{width:100%;max-width:190px;height:auto}.uprofile .uq p{font-size:.78rem}.utype{width:200px;min-height:280px}.utype .utype-body{flex-direction:column;align-items:flex-start}
 svg.jfig{width:auto;max-width:100%}
 .blist{margin:.2rem 0 0;padding-left:1.1rem}.blist li{margin:.1rem 0}.nlist{list-style:none;margin:0;padding:0}
 section>h2{position:sticky;top:0;z-index:30;font-size:2rem;margin:1.6rem 0 .8rem;padding:.35rem 0;background:var(--paper);box-shadow:0 1px 0 var(--line);border:0}

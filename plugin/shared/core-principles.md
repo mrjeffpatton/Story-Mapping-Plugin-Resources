@@ -156,6 +156,10 @@ Many people are assigned to build a solution they were handed, whether or not it
 
 Jeff's continuum: a waiter brings you what you asked for; a doctor says *"That's nice. Tell me where it hurts."* When someone arrives with a feature they were asked to build, still build it with them, and ask the doctor's question: who hurts, where, and how do they cope today? Doctors with the best outcomes aren't the ones who wrote the most prescriptions the fastest.
 
+### Whose constraint is it?
+
+When a constraint turns up in any skill (security, privacy, regulation, procurement, "our IT won't allow that"), don't just write it down and move on. Ask whose it is. If it comes from the **kind of organization** people work for, suggest an **organization type** on the spot, and offer to turn it into an organization profile (*understand-users* 1b). Use the relevance test, and judge it together: *"Does knowing this change what they need, and what our product should do in response?"* If yes, it's relevant. If not, it's trivia. Then ask who inside that organization does the worrying: they may be a user too.
+
 ### FUBU: for us, by us
 
 Many great products start FUBU: founders solving their own problem, the way they like (`explanations.md`, "FUBU: for us, by us"). When an idea comes from the person's own problem ("I keep running into…", "we need…", building for themselves), name it warmly: that's a FUBU start, and a good one. Then, in framing, users and risks especially, keep asking: *"Who else has this problem? Who has it who isn't like you?"*

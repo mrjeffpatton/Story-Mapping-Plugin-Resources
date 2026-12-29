@@ -21,7 +21,7 @@ Identify types by differences in how they'd use the solution:
 - responsibilities or job role
 - place and time they use the solution
 - collaborators
-- organization size and type they work for
+- organization size and type they work for (if this is the difference that matters, see *Organization types and profiles*)
 
 What differences in users' goals and behavior would change how they choose to buy and use the product? A user with different needs is likely a different type of user.
 
@@ -49,6 +49,20 @@ On the card, General information → **About**, Behavior → **Behavior**, Motiv
 
 **Relevancy test:** *Would knowing this change the way we design or build this solution?* If "not likely," discard it.
 
+## Organization types and profiles
+
+*Jeff, 2026-12-29.*
+
+Sometimes what makes people different is the kind of organization they work for. People at a security-first organization may have the same job and goals as everyone else, but someone inside is wringing their hands about what Claude might share with the outside world. That changes what they need, so it changes the product.
+
+- **Organization type:** a name, a short description, and a building that reflects its size.
+- **Organization profile:** the type, plus what we know, in one **About** box. It takes the type's place. No Behavior or Motivations box for now: Jeff hasn't settled what would belong there.
+- **Key characteristics** might be size or industry. Whether they matter is a judgment, made with the relevance test: *Does knowing this information change what they need, and what your product should do in response?* If so, it's relevant.
+- **Where they come from:** usually a constraint someone mentions.
+- **Look inside:** the person who does the worrying may be a user type too.
+
+**Example, from this plugin:** a few people asked for a version with no outside links. The difference wasn't the people, or how big their companies were. It was that security comes first where they work. The response was a separate, secure version of the plugin, and notes for whoever has to approve it.
+
 ## Personas, persona hypotheses, proto-personas
 
 - Personas built from assumptions and anecdotal experience are hypotheses. A **proto-persona** or **persona hypothesis** is one built on what we believe today, not necessarily research.
@@ -71,9 +85,11 @@ Jeff draws user models as hand-drawn cards. The visual view does the same:
 |---|---|---|---|
 | **type** | the type | a short description | none for people; a droid for systems/agents |
 | **profile** | the type | 2×2 grid: Picture (upper left) · About (upper right) · Behavior (lower left) · Motivations (lower right) | house-style picture (or their picture) |
+| **organization type** | the type | a short description | a building that reflects its size |
+| **organization profile** | the type | Picture · About (nothing else for now) | the same building |
 | **persona** | Name — Type | same grid | house-style picture with a little more detail (or their picture) |
 
-Every card has a small label above it saying what kind it is — **User type**, **User profile**, or **Proto-persona** — so people can see at a glance what they have. A suggestion that hasn't been kept yet has a dashed outline. There's no tag, and never the word "draft". Types stay small: a title and a short description. The bigger profile canvas appears only once a type gets a profile or proto-persona, and then it takes the type card's place.
+Every card has a small label above it saying what kind it is — **User type**, **User profile**, **Proto-persona**, **Organization type** or **Organization profile** — so people can see at a glance what they have. A suggestion that hasn't been kept yet has a dashed outline. There's no tag, and never the word "draft". Types stay small: a title and a short description. The bigger profile canvas appears only once a type gets a profile or proto-persona, and then it takes the type card's place.
 
 ## The droid cast (for systems and AI agents)
 
@@ -122,4 +138,11 @@ Never draw droids or characters from films or other franchises.
 - **Kind:** system
 - **Droid:** sentinel
 - **Description:** holds availability; sends reminders
+
+### Security-first organization
+- **Card:** profile
+- **Kind:** organization
+- **Figure:** building: mixed
+- **Why different:** nothing may leave the building without someone's say-so
+- **About:** any size; someone inside worries what an AI might share outside [A9]
 ```

@@ -1794,6 +1794,81 @@ def everything():
             ("Likeness from descriptions (A/B side by side when unsure)", tests), ("Optional alternative: X2 mid-century flat", x2)]
 
 
+# ---------------------------------------------------------------- organizations: a building that reflects their size
+BUILDING_SIZES = ("small", "medium", "large", "mixed")
+BUILDING_STYLES = ("outline", "windows", "shaded")
+BASE = 104             # where the ground is
+
+
+def _block(p, x, w, h, cols, rows, style, door=True, roof=None):
+    """One building standing on the ground: x = left edge, w x h, a grid of windows, maybe a door and a roof."""
+    top = BASE - h
+    box = [(x, BASE), (x, top), (x + w, top), (x + w, BASE)]
+    p.knock(poly=box + [box[0]])
+    if style == "shaded":                       # a side wall in loose grey scribble
+        d = min(12, w * .3)
+        side = [(x + w, BASE), (x + w, top), (x + w + d, top - d * .55), (x + w + d, BASE - 2)]
+        p.knock(poly=side + [side[0]])
+        p.shade(side + [side[0]], gap=3.4)
+        p.line(side[1:], w=2.2, smooth=False, wob=.5)
+        p.line([(x, top), (x + d, top - d * .55), (x + w + d, top - d * .55)], w=2.2, smooth=False, wob=.5)
+    p.line(box, w=2.9, smooth=False, wob=.7)
+    if roof == "awning":
+        y = top + 8
+        p.line([(x - 4, y + 9), (x + 1, y), (x + w - 1, y), (x + w + 4, y + 9)], w=2.4, smooth=False, wob=.4)
+        n = max(3, int(w // 11)); step = (w + 8) / n
+        for i in range(n):
+            a = x - 4 + i * step
+            p.line([(a, y + 9), (a + step / 2, y + 14), (a + step, y + 9)], w=2.2, wob=.2)
+    elif roof == "antenna":
+        p.line([(x + w * .35, top), (x + w * .35, top - 13)], w=2.4, wob=.4)
+        p.dot(x + w * .35, top - 14, 1.9, 1.9)
+    elif roof == "step":
+        p.line([(x + w * .22, top), (x + w * .22, top - 8), (x + w * .78, top - 8), (x + w * .78, top)], w=2.5, smooth=False, wob=.5)
+    dh = min(20, h * .3) if door else 0
+    y0, y1 = top + (32 if roof == "awning" else 8), BASE - dh - 6
+    if cols and rows:
+        cw, rh = (w - 10) / cols, (y1 - y0) / rows
+        ww, wh = min(8.5, cw * .62), min(9.5, rh * .62)
+        for r in range(rows):
+            for c in range(cols):
+                cx, cy = x + 5 + cw * (c + .5) + p.r.uniform(-.5, .5), y0 + rh * (r + .5) + p.r.uniform(-.5, .5)
+                q = [(cx - ww / 2, cy - wh / 2), (cx + ww / 2, cy - wh / 2), (cx + ww / 2, cy + wh / 2), (cx - ww / 2, cy + wh / 2)]
+                if style == "windows" and p.r.random() > .16:          # a light left on here and there
+                    p.fill(q, smooth=False, wob=.5)
+                else:
+                    p.line(q, w=1.7, smooth=False, closed=True, overlap=.04, wob=.3)
+    if door:
+        dw = min(12, w * .3); cx = x + w / 2
+        dp = [(cx - dw / 2, BASE), (cx - dw / 2, BASE - dh), (cx + dw / 2, BASE - dh), (cx + dw / 2, BASE)]
+        if style == "windows":
+            p.fill(dp, smooth=False, wob=.3)
+        else:
+            p.line(dp, w=2.1, smooth=False, wob=.4)
+            p.dot(cx + dw / 2 - 2.8, BASE - dh * .45, 1, 1)
+
+
+def building_pen(name, size="medium", style="outline", seed=None):
+    """An organization, drawn as a building. size: small (a shopfront) | medium (an office) | large (a tower) |
+    mixed (all three: organizations of any size). Returns the Pen."""
+    size = size if size in BUILDING_SIZES else "medium"
+    style = style if style in BUILDING_STYLES else "outline"
+    p = Pen((146 if style == "shaded" else 134) if size == "mixed" else 110, 112, seed=seed_of(name) if seed is None else seed, wob=WOB_OUTLINE)
+    if size == "small":
+        _block(p, 30, 46, 48, 0, 0, style, roof="awning")
+    elif size == "medium":
+        _block(p, 25, 54, 70, 4, 3, style, roof="step")
+    elif size == "large":
+        _block(p, 60, 32, 52, 3, 3, style, door=False)
+        _block(p, 22, 44, 86, 4, 6, style, roof="antenna")
+    else:
+        _block(p, 9, 29, 42, 0, 0, style, roof="awning")
+        _block(p, 45, 32, 58, 3, 3, style)
+        _block(p, 84, 32, 86, 3, 6, style, roof="antenna")
+    p.line([(2, BASE), (p.w * .5, BASE + .8), (p.w - 2, BASE)], w=2.2, wob=.5)
+    return p
+
+
 # ------------------------------------------------------------------ contact sheets
 def sheet_html(items, title="", cols=6, cell=200, notes=None):
     """items: list of (label, svg). Returns an HTML page."""

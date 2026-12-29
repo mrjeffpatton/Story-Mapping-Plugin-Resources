@@ -168,7 +168,7 @@ The hypothesis is always these five lines, with the filled-in parts in square br
 
 ## Users
 
-One `###` per user type, **most important first**: the order here is the order on every board. Claude's first guess puts proto-personas, then profiles, then types (within each, the ones that most need to succeed; systems and agents after people). When people reorder them (on the web page, or by telling Claude), rewrite the sections in their order. The **Card** field decides how it's drawn. A type, its profile and its persona are the same user in rising detail, so each user type has **one** card: a profile replaces its type card, and a persona replaces its profile (and can step back down to a profile). Never keep a profile and a persona of the same type.
+One `###` per user type, **most important first**: the order here is the order on every board. Claude's first guess puts proto-personas, then profiles, then types (within each, the ones that most need to succeed; organizations after people, then systems and agents). When people reorder them (on the web page, or by telling Claude), rewrite the sections in their order. The **Card** field decides how it's drawn. A type, its profile and its persona are the same user in rising detail, so each user type has **one** card: a profile replaces its type card, and a persona replaces its profile (and can step back down to a profile). Never keep a profile and a persona of the same type.
 
 ```markdown
 ### Front Desk Staff
@@ -195,11 +195,20 @@ One `###` per user type, **most important first**: the order here is the order o
 
 ### Clinic Scheduling System
 - **Card:** type
-- **Kind:** system          # person | system | agent
+- **Kind:** system          # person | organization | system | agent
 - **Droid:** sentinel       # optional: sentinel | scrapper | worrier | tinker
 - **Description:** holds availability; sends reminders
+
+### Security-first organization
+- **Card:** profile              # type or profile; an organization has no persona
+- **Kind:** organization
+- **Figure:** building: mixed    # small | medium | large | mixed
+- **Why different:** nothing may leave the building without someone's say-so
+- **About:** any size; someone inside worries what an AI might share outside [A9]
 ```
 
+- **Organizations** (`Kind: organization`): a kind of organization whose constraints change what's needed. A `type` has a Description; a `profile` has **About** only, no Behavior or Motivations. The label above the card says **Organization type** or **Organization profile**, and the picture is a building. Never put one after the `—` on an activity (people and systems do the work); tag the cards that exist because of it: `[for: Security-first organization]`.
+- **Works at:** optional, on a person's card: the organization type they belong to. Shown in About.
 - **Card:** `type` (name + description), `profile` (type at the top; a 2×2 below — Picture upper left, About upper right, Behavior lower left, Motivations lower right), or `persona` (heading `Name — Type`, name and user type at the top, same 2×2). Older files that use **Activities/Jobs** and **Pains/Rewards/Motivations** still work: they're read as Behavior and Motivations.
 - **Picture:** optional path (relative to the map file) or URL to an image they chose. Without one, profiles and personas get a drawn picture in the plugin's house art style (`shared/art-style.md`), and systems/agents a robot.
 - **Droid:** for systems and agents, which of the plugin's original droids to draw (see understand-users). Optional; the view picks one if omitted.
