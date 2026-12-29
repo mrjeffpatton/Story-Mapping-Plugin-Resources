@@ -29,6 +29,8 @@ Agree on how they'll get it, and how you'll stay in touch. **Talk with someone u
 
 **Before it goes out, one question (not a gate):** *"Have you used it yourself, for real? Any evidence it solves the problem for someone?"* If not, mention dancing bearware lightly (`explanations.md`, "Why map, when Claude can just build it?"): being amazed it works isn't the same as it working for someone.
 
+**If there's a date coming, offer a report card** (book, ch. 18). Walk the release's backbone and ask, one activity at a time: *"If we had to release today, what grade would you give this part?"* **A** · **B** · **C** · **D or worse**. In a group, everyone grades at once and you talk about the gaps. Read it back in order, left to right ("A, A, B, D, B"). The lowest grade on something these users can't do without is where the remaining time goes; polishing an A can wait. As and Bs are good enough to go, for most releases. Record it as `Readiness:` on the release, with the date.
+
 **If the idea is FUBU** (core principles §3), make sure some of the first people aren't "us," and plan to count their results separately.
 
 ## 2. What we're watching for

@@ -1,6 +1,6 @@
 # Exposing and Testing Risk — Jeff Patton's approach
 
-Sources: Jeff's Product Opportunity Evaluation workshop handouts ("Expose and Test Your Risks," "Discover"), the opportunity canvas page, and the Story Mapping Workshop Guide.
+Sources: Jeff's Product Opportunity Evaluation workshop handouts ("Expose and Test Your Risks," "Discover"), the opportunity canvas page, the Story Mapping Workshop Guide, and *User Story Mapping* chapters 3, 13 and 15.
 
 ## You're probably wrong
 
@@ -43,6 +43,14 @@ The answer is usually a learning activity — a test. What comes out is informat
 Really think about the *fastest* way. You could spend weeks building a great functional prototype, recruit ideal users, and spend days testing — or spend an afternoon on a paper prototype and put it in front of people in your organization who know users well enough to pretend to be them.
 
 The heartbeat of discovery is the **validated learning loop**: make sense of what you understand → expose risks and build a test → test → make sense of what you learned. (Lean Startup's build-measure-learn.)
+
+## Two tests from the book
+
+**Show them a comic** (ch. 15). The people behind JSTOR, the library of scholarly articles, had an idea for students and a few beliefs about their problem. Before writing any software they drew a short comic of a student with the problem and their solution. They interviewed students about how things work today first, then walked them through the comic. Within days they'd learned that some students didn't have the problem at all. If the person has a design comic from **envision-the-experience**, it's already a test they could run this week. Ask about today *before* showing it. It won't tell you whether the thing is easy to use.
+
+**Rehearse it** (ch. 13, from Erin Beierwaltes and Aaron White). When a team is sure its map is right, give a few people a persona and a goal, but no instructions, and let them act it out with whatever exists. Others watch without helping. Then have the actors map what they *actually* did, before they see the original. The differences between the two maps are the holes. It takes an afternoon.
+
+**Watch, don't demo.** Showing it off and asking "would you use this?" gets you politeness. Give people something real to get done, and keep quiet. "That's great" teaches you nothing. "Now that I'm using it, I wish it…" is what you came for.
 
 ## Test ideas by question (examples to offer, not a menu to impose)
 

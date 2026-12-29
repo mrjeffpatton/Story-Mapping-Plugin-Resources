@@ -52,7 +52,7 @@ When solution ideas come up, capture them as `idea:` details — acknowledged, p
 
 ## Show and confirm
 
-Play back the journey compactly — activities, steps underneath, and the pains/joys/context under each step — and confirm. Then show it as a map (see `../../shared/visuals.md`): the web board with `--only journey` (and their Miro board, if they use one).
+Play back the journey compactly — activities, steps underneath, and the pains/joys/context under each step — and confirm. **Point out the hot spots:** the steps where pains and workarounds pile up, especially ones people go through often. Those are where a solution could matter most. Point out the **rewards** too, the moments that make the rest worth it: a solution can take pain away or make a joy bigger, and it had better not ruin one. Then show it as a map (see `../../shared/visuals.md`): the web board with `--only journey` (and their Miro board, if they use one).
 
 ## Record
 

@@ -19,7 +19,7 @@ Do the **standard start** in `../../shared/core-principles.md` (§0; paths are r
 
 One sentence: you'll help them tell their users' story, step by step, and turn it into the backbone of a map, mile wide and inch deep. Remind them that the frame and user models will sit above the map. **Offer to explain first** (core principles §2): **Explain it first** · **I know it — let's go** ("The backbone" in `../../shared/explanations.md`).
 
-If they have an existing backlog, feature list, or spec, read it as a "parts bin" — useful for prompting the story, not a source of truth. Don't convert features into cards; ask what people would *do*.
+If they have an existing backlog, feature list, or spec, read it as a "parts bin" — useful for prompting the story, not a source of truth. Don't convert features into cards; ask what people would *do*. A backlog of hundreds of small items needs clustering first: group what seems to belong together, give each group one honest title, and bring the groups to the story, not the items ("Rocks can go back together" in the concepts file).
 
 ## 0. Start from Claude's suggestions
 
@@ -33,7 +33,7 @@ Make keeping fast (core principles §1). Then ask them to **tell the story back*
 
 - Which user type's story are we telling first? (Usually the primary user from **## Users**.)
 - **Suggest** where the story begins and ends, based on the frame, and ask them to confirm or change it. Explain the choice briefly — e.g., "starting when the parent realizes the child is sick, ending when they've seen the doctor and know what to do." Mention the trade-off: starting earlier or ending later tells a bigger story.
-- If this is a **new feature in an existing product**, map only the feature's story: from when people first encounter it to when they successfully use it and get value. Don't map the whole product (common mistake #4). If they want to see where else it touches the product, suggest **orientation-map**.
+- If this is a **new feature in an existing product**, map only the feature's story: from when people first encounter it to when they successfully use it and get value. Start a step or two before the feature and end a step or two after, so it has somewhere to live. Don't map the whole product (common mistake #4). If they want to see where else it touches the product, suggest **orientation-map**.
 - If they mapped today's journey, show how it can inform this — but this map is about the solution.
 - On the map, the beginning shows as a **green circle** at the left of the steps and the end as a **red stop sign** at the right, with the words inside. On the web board, Miro, or a Design canvas, they can edit the words right there; read the change back and update the `Begins: … · Ends: …` line.
 
@@ -43,6 +43,8 @@ Ask them to tell it: "The parent opens the app, then…?" Capture each step as a
 
 As they talk:
 - Turn nouns into verbs. If they say "calendar," ask what the person does with it ("choose a time"). If every card is a noun, explain they're making a feature list, not a story.
+- **Listen for the joining words.** "And then they…" is the next step, to the right. "Or they might…" is an option or a detail, and goes underneath (**expand-the-map** picks it up). Read the row back with "and then" between the cards: if it sounds odd, something's missing or misplaced.
+- **Use the words their users use.** If the people doing it say "delivery" and the team says "class," the card says "delivery." When two people in the room use different words for one thing, stop and settle it. That's a hole you just found.
 - Reject vague verbs — "manage," "process," "handle," "use." Ask what the person is really trying to do.
 - Keep steps at **roughly the same goal level** (functional: things you start and finish before doing something else). If one step is "book an appointment" and the next is "tap the blue button," point it out and ask which altitude they want.
 - Don't argue flow. Use the order they'd naturally tell the story. Note variations ("some people skip this") for conversation, not branches.

@@ -28,6 +28,12 @@ A big story (often called an **epic**) breaks into smaller stories, just as a bi
 
 **The Asteroids lesson** (book ch. 17): in the old Asteroids video game, shooting a big rock breaks it into smaller, faster rocks. If you shatter every big rock at once, the screen fills with small fast rocks and you die. Same with backlogs: break big stories down **just in time**, a chunk at a time, for the conversation you need to have now. Leave the rest big.
 
+**Rocks can go back together** (ch. 17). Asteroids can't be un-shot, but stories can. When there are too many tiny cards, or a backlog of hundreds, cluster the ones that seem to belong together, give each cluster one title that says what it's really about ("improve entering and editing comments," not "UI improvements"), and list the small ones inside it.
+
+**Bake cupcakes, not layers** (ch. 10). Split a big thing into small whole things you can taste, never into the front end first and the database last. As Jeff's friend Luke Hohmann puts it, deliver half a baked cake, not a half-baked cake.
+
+**The right size depends on who's talking** (ch. 11). For users, a story is the size of a need. For the business, it's the size of an outcome. For the people building it, it's a few days' work. None of them is wrong, so don't tell someone their story is "too big"; break it down with them when you need to.
+
 ## The shape of a map
 
 **Above the map** hang:

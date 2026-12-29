@@ -45,18 +45,19 @@ Say it in a line: *"Since building this will be quick, let's slice by what each 
 
 Work through these one question at a time (core principles §2c):
 
-1. **Where will you play?** Which users (and which situations or jobs) does this release focus on? Who's deliberately *not* included? The sharper the focus, the smaller the release. To make a release smaller, pick fewer users or fewer problems.
+1. **Where will you play?** Which users (and which situations or jobs) does this release focus on? Who's deliberately *not* included? The sharper the focus, the smaller the release. To make a release smaller, pick fewer users or fewer problems. If they can't choose: *"If we could thrill just one of these, who would it be?"* If they still can't, put them in an order you doubt and ask what's wrong with it; people are better at correcting a list than making one.
 2. **How will you win?** What will be better for those users than what they do today?
 3. **Target outcome.** In a sentence or two, what benefit will these users get, and how will they do things differently? (If the answer is something only the company wants, like more sign-ups or time in the app, that's impact: ask what *they* get out of it.) Faster? Better? Something they couldn't do before? For a release to learn, the outcome is mostly about *learning* (what we'll find out), not adoption or growth.
 4. **Metrics.** A few measures that would show they really are doing that — reuse measures already in **## Measures** where they fit. (Refine later in **identify-metrics**.)
 5. **Impact.** Start from the epic canvas's Business Impact and tailor it to this release: "For this release, with these users, what part of that impact do you expect to see?" A release to learn usually has a small or learning-focused impact — say so rather than copying the canvas.
-6. **Walk the map left to right.** For each step, ask: what do *these* users need here to reach *that* outcome? Choose from the details and good/better/best options. **Ruthlessly remove** everything they won't need for this release.
+6. **Walk the map left to right.** For each step, ask: what do *these* users need here to reach *that* outcome? Choose from the details and good/better/best options. **Ruthlessly remove** everything they won't need for this release. Keep the question plain: is it **in or out**? Would we refuse to release without it? Must, should and could let everything creep back in.
 7. **Split and thin.** For each card left in the slice: what's the minimum that lets the user succeed? What can wait? Good enough now; better and best later.
 8. **Check the slice is whole.** It should let the target users get from the beginning of the story to the end and get value — no "car without brakes." Every activity in scope needs something. Gaps are holes to resolve.
 
 **Everyone at once?** If release 1 goes to everyone, tell Jeff's big-bang story (`explanations.md`, "Why not release it to everyone at once?"): 2.65 million daily users, a big change built fast with AI, released to everyone, and people hated it. Then suggest a small first group. **If the idea is FUBU** (core principles §3), a first release to "us" is fine, but the next one must reach people who aren't like us.
 
 Challenge throughout:
+- **"Which feature is more important?"** Nobody can answer that yet. Go back up: which outcome, for which people, doing what? Once those are chosen, the features mostly choose themselves. Prioritize features last.
 - "Will these users really be successful with just this?" "How do you know?"
 - Scope creep: "Do *these* users need that, for *this* outcome?"
 - Releases sized to capacity rather than to an outcome.

@@ -1,6 +1,6 @@
 # Simple User Models — Jeff Patton's approach
 
-Source: Jeff's workshop handouts and *User Story Mapping* chapters 13–14.
+Source: Jeff's workshop handouts and *User Story Mapping* chapters 1 and 14.
 
 ## Types → profiles → personas
 
@@ -51,7 +51,7 @@ On the card, General information → **About**, Behavior → **Behavior**, Motiv
 
 ## Organization types and profiles
 
-*Jeff, 2026-12-29.*
+*Jeff, 2026-12-29, and User Story Mapping ch. 14, where he credits his friend Lane Halley with the idea. For fun, she called them "orgzonas."*
 
 Sometimes what makes people different is the kind of organization they work for. People at a security-first organization may have the same job and goals as everyone else, but someone inside is wringing their hands about what Claude might share with the outside world. That changes what they need, so it changes the product.
 
@@ -68,6 +68,7 @@ Sometimes what makes people different is the kind of organization they work for.
 - Personas built from assumptions and anecdotal experience are hypotheses. A **proto-persona** or **persona hypothesis** is one built on what we believe today, not necessarily research.
 - In practice, a persona is never pure fact or pure hypothesis — teams start with a mix.
 - Sketch personas collaboratively with people who have experience with users.
+- When it's done, have an honest talk about how much of it is a guess. A beautiful persona poster nobody helped make is mostly decoration.
 - After creating a persona, identify which information is hypothesis, which hypotheses are riskiest, and what research would validate them. **Don't make important, expensive decisions based on guesses.**
 - Use personas as **design targets**: delight this person and similar users will be happy too. A shared target prevents arguments caused by team members imagining different users.
 - Personify when the user group is large and diverse, or churns. With a few users you know by name and talk to often, stop at the profile.

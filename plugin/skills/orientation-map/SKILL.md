@@ -46,6 +46,15 @@ Show it compactly — users across the top, activities beneath — and walk it: 
 
 Ask them to describe the feature in a sentence. Then walk the orientation map together and ask, activity by activity: does the feature live here? Does it touch this — setup, configuration, permissions, notifications, dashboards, reports, billing, support, admin? Mark touchpoints as detail lines like `- touches: new report needed for leadership [D1]` (with D1 added as a discussion). Then suggest mapping the feature's own story with the main path (**frame-the-story** → … → **build-the-backbone**), from when people first encounter the feature to when they get value — not the whole product.
 
+## 5. If they're deciding what to work on next
+
+A map of the product today is a good place to spread out a pile of ideas and complaints (book, ch. 13). Ask for the ones they already have, and hang each under the activity it belongs to: `- idea: …`, `- pain: …`, and `- joy: …` for what people love. Then look for **hot spots** with them:
+- Where do ideas and pains pile up?
+- Which of those activities happen most often, and matter most to the people who most need to succeed?
+- Where's there plenty of pain and nobody has suggested anything?
+
+Don't pick for them, and don't plan here. Ask which one looks most worth understanding, then take that one to **frame-the-story**. The rest stay on the map.
+
 ## Record
 
 Front matter `type: orientation`. **## Big Story** — a short product description. **## Users**. **## Story Map** with `Goal level: summary`, activities as `### Activity: … — <who>` and optional high-level `#### Step:` lines. Add assumptions, discussions, Change Log. Show it (see `../../shared/visuals.md`): the web board with `--only map` — it shows as an orientation map (and their Miro board, if they use one).

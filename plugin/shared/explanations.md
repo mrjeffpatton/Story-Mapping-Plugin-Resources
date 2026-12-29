@@ -23,7 +23,7 @@ Keep it short. Tell it in your own words, in Jeff's warm, plain, slightly self-d
 
 ## Stories and story mapping
 
-*Sources: User Story Mapping (ch. 1–2); "The New User Story Backlog Is a Map"; "5 Story Mapping Mistakes".*
+*Sources: User Story Mapping (Read This First; ch. 1, 5 and 6); "The New User Story Backlog Is a Map"; "5 Story Mapping Mistakes".*
 
 **It's simple.** A story map tells the story of someone using what we're making. Steps go left to right in the order you'd tell them. Details hang underneath.
 *Picture: `images/team-at-the-wall-sketch.png`*
@@ -71,7 +71,7 @@ Then the fuller description:
 
 ## The opportunity/epic canvas
 
-*Sources: "Opportunity Canvas" (jpattonassociates.com/opportunity-canvas); User Story Mapping (ch. 7, "Frame Your Idea").*
+*Sources: "Opportunity Canvas" (jpattonassociates.com/opportunity-canvas); User Story Mapping (ch. 1, "Frame Your Idea"; ch. 13, the opportunity canvas).*
 
 **Why are you adding that feature?** Teams get asked to build things all the time, and often nobody can say who it's for or what problem it solves. The canvas is one page that answers that before we spend a dime.
 *Picture: `images/opportunity-epic-canvas.png`, titled **Opportunity, now Epic, canvas** (Jeff's annotated canvas)*
@@ -134,7 +134,7 @@ Say it once or twice, lightly: when someone asks what story mapping is or what t
 
 ## Users: types, profiles, and proto-personas
 
-*Sources: "Pragmatic Personas" (StickyMinds); User Story Mapping (ch. 7).*
+*Sources: "Pragmatic Personas" (StickyMinds); User Story Mapping (ch. 1; ch. 14, which credits Lane Halley with organizational profiles).*
 
 **You are not your user.** It's easy to design for yourself, or for whoever spoke loudest last week. Writing down who the users really are keeps us honest.
 
@@ -160,7 +160,7 @@ The map is a good test. When two kinds of user do the same activity, their cards
 
 ## Today's journey
 
-*Sources: User Story Mapping (journey maps and "today" stories); Jeff's workshop handouts.*
+*Sources: User Story Mapping (ch. 5, now maps; ch. 13–14, journey maps and hot spots); Jeff's workshop handouts.*
 
 **First, how do people do it now?** Map the steps people take today. Under each step, put the pains, the joys, the questions, and the workarounds.
 *Picture: `images/placeholders/journey.png` (consider replacing with a journey map photo from a workshop wall)*
@@ -182,12 +182,13 @@ If they have no workaround at all, ask whether the problem is really that big.
 
 ## Expanding the map
 
-*Sources: User Story Mapping (ch. 2, "Explore Details and Options"; ch. 17, the Asteroids lesson); "5 Story Mapping Mistakes" (#2 and #3).*
+*Sources: User Story Mapping (ch. 1, "Explore Details and Options"; ch. 14, checking the story is complete; ch. 17, the Asteroids lesson); "5 Story Mapping Mistakes" (#2 and #3).*
 
 **Under each step: details, options, and what goes wrong.**
 - What people do, see, and decide.
 - What's a good-enough way to do it? Better? Best?
 - What could go wrong, and how would they recover?
+- What are the dull bits in between? Films skip them. Software can't.
 *Picture: `images/placeholders/expanded-step.png`*
 
 > **Options aren't requirements. Nothing's a requirement until you decide it is.**
@@ -198,12 +199,14 @@ If they have no workaround at all, ask whether the problem is really that big.
 
 In the old Asteroids game, shoot a big rock and it breaks into smaller, faster rocks. Shoot them all at once and the screen fills up and you die. Break stories down just in time, for the conversation you need now.
 
+Shattered too many already? Unlike asteroids, stories go back together. Put the ones that belong together on one card, with one good title.
+
 And don't turn the map into a flowchart. Keep one typical storyline left to right, and talk through the variations as you tell it. No one understood those flowcharts anyway.
 </details>
 
 ## The release strategy
 
-*Sources: "5 Story Mapping Mistakes" (#5); User Story Mapping (ch. 2–3); this plugin's notes from Pete's build.*
+*Sources: "5 Story Mapping Mistakes" (#5); User Story Mapping (ch. 2–3; ch. 14, the secret to prioritization); this plugin's notes from Pete's build.*
 
 **Don't fill releases to capacity. Aim them at an outcome.** For each release:
 - pick the people it's for
@@ -238,7 +241,7 @@ Winston Royce's 1970 paper is where the waterfall picture comes from. Right unde
 
 ## The development strategy
 
-*Sources: "Don't Know What I Want, But I Know How to Get It"; User Story Mapping (ch. 3, the Mona Lisa and the walking skeleton); "The New Backlog" (build order).*
+*Sources: "Don't Know What I Want, But I Know How to Get It"; User Story Mapping (ch. 4, the Mona Lisa and the walking skeleton); "The New Backlog" (build order).*
 
 **Within one release: what to build first, next, and last.** Building piece by piece, like bricks in a wall, only works if you get it right the first time. Painters don't work that way. They sketch the whole picture, then add color and form, then refine. In chess terms, that's the opening game, the mid game, and the end game.
 *Picture: `images/placeholders/mona-lisa.png` (replace with Jeff's own Mona Lisa drawings)*

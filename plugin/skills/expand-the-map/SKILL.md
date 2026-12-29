@@ -25,10 +25,11 @@ Work one step at a time (or one activity at a time if steps are small). For each
 
 1. **Details.** Treat the step as a big story and tell it in smaller steps. What does the person do, see, decide? What does the system do? UI ideas, business rules, and data are fine here.
 2. **Good, better, best.** What's a good-enough way to do this? What would be better? Best? Impossibly good? Not great but acceptable? Play "wouldn't it be cool if…". Encourage blue-sky thinking — scope comes later.
-3. **What goes wrong.** What could go wrong at this step — for the person, for the system (slow, offline, bad data), for the business? What would people do to recover? What would the system say or do to help? Map the recovery steps.
+3. **What goes wrong.** What could go wrong at this step — for the person, for the system (slow, offline, bad data), for the business? What would people do to recover? What would the system say or do to help? Map the recovery steps. This is the **What-About game** (David Hussman's name for it). Play it on purpose, for a few minutes, then stop: it never runs out by itself.
 4. **Other users.** Does anyone else show up here?
 5. **Speak in examples.** Obvious, typical, complicated, terrible-day, and happy-day examples help find what's missing.
 6. **Every user on a shared activity.** When several user cards sit above one activity, check the details for each of them. Warn them if the details only cover one user's needs, and ask what's different for the others. If nothing is, ask whether they're really different users ("differences that make a difference").
+7. **The dull bits in between.** People imagine the car chase and forget how the hero got the car. Once per activity, ask: what has to be set up before this works? What changes afterward, in reports, notifications or someone else's work? Who has to administer it, approve it or keep an eye on it? The answers are usually missing cards, and sometimes missing users.
 
 **Offer suggestions — don't wait to be asked.** For each step, first ask what they already have in mind. Then add your own suggestions to the evidence board: details, **good / better / best** options, and **recover** steps for when things go wrong. Each one shows in its color, with a dashed outline until it's kept. No labels, and never the word "draft". Ask: "Here's what I'd add under this step. What's missing, and what's wrong?" Keep the number per step sensible (map shock). Make keeping fast, with buttons: **Keep them all for now** · **Let's go through them** · **Throw them away**. "Keep all the recover cards" or "drop the best ones for now" also work. Only kept cards are recorded, and your suggestions are logged in **Claude's Suggestions**, with an `[S#]` tag on the card.
 
@@ -63,7 +64,7 @@ Under each `#### Step:` in **## Story Map**, add detail lines (short verb phrase
 
 Ask the confidence question again (after expanding) (core principles §5b), with buttons: **5 — completely** · **4** · **3** · **1–2 — not very** (or the bet). A fist-of-five in a group. Record it in **## Confidence Log**, and if it moved a lot, ask what changed. If most of the cards on the map came from your suggestions, this is a good moment for the gentle check-in in core principles §2d, before slicing.
 
-Summarize the most important holes found, new assumptions, and the options that matter most. Then offer to **make it real** with the richer map, or move on:
+Summarize the most important holes found, new assumptions, and the options that matter most. If a team will build this, and nobody who'd build it has seen the map yet, suggest showing them now, before anything gets sliced: *"Walk someone technical through it. They'll spot what's harder than it looks, and what could be done a cheaper way."* Record what they say as facts, risks or options. Then offer to **make it real** with the richer map, or move on:
 - **hear a narrative** — the story told start to finish (**envision-the-experience**)
 - **visualize it** — a design comic or UI screens (**envision-the-experience**)
 - **create a storyboard** — narrative and visuals combined (**envision-the-experience**)

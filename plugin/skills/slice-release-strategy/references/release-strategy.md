@@ -1,6 +1,6 @@
 # Release Strategy — Jeff Patton's approach
 
-Sources: Jeff's plugin notes, *User Story Mapping* (chapters 2–4, 11), the Story Mapping Workshop Guide, the Product Opportunity Evaluation workshop handouts, the Story Map Quick Reference, and "5 Story Mapping Mistakes." Jeff will extend this.
+Sources: Jeff's plugin notes, *User Story Mapping* (chapters 2–4, 11, 14), the Story Mapping Workshop Guide, the Product Opportunity Evaluation workshop handouts, the Story Map Quick Reference, and "5 Story Mapping Mistakes." Jeff will extend this.
 
 ## The core idea
 
@@ -15,6 +15,17 @@ There's always more to build than time and money allow. You and your customers c
 - The smallest set of steps that lets target users reach their goal is a viable release.
 - Note the target outcomes for each slice beside it.
 - Don't prioritize backbone activities against each other; they're all essential. Prioritize the options and details beneath them.
+- **Read down the left edge.** Each slice is named for its outcome, so the left edge is a roadmap made of benefits, not features. If it reads like a feature list, rename the slices.
+
+## What each piece is for (when a group can't agree)
+
+From a story in the book (ch. 2) about a credit union building online banking. The group labeled every card with why it was there, then talked about the disagreements:
+- **Differentiator:** sets us apart from the competition
+- **Spoiler:** takes away someone else's differentiator
+- **Cost reducer:** makes it cheaper for us to operate
+- **Table stakes:** we need it just to be in the game
+
+One person's differentiator is often another's table stakes. That argument is the point, so have it before slicing. Offer this only when a group is stuck on what matters; it doesn't replace starting from an outcome.
 
 ## Anchor every release to an outcome (mistake #5 fix)
 

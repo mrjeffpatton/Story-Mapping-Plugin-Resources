@@ -29,6 +29,8 @@ Fold a sheet into eight panels. Eight rough ideas in eight minutes, one minute e
 
 Communicate the goals and context, then let everyone sketch their own solution ideas for a short time. Present, then critique against the goals (not "I like it"). Iterate: sketch again, borrowing the best elements from others. Synthesize the best elements into a better design. The whole team ends up with a shared understanding of the problem.
 
+From Jeff's own recipe (book, ch. 14): eight to twelve people whose ideas and support you'll need. Explain the problem, the people and today's journey well, but **go easy on your own solution**, or you'll get it back with small changes. About 15 minutes to sketch alone, then share in groups of about four, then each group combines its best ideas into one sketch, which is the hard part. Someone still makes the final call: involving a community isn't the same as designing by committee.
+
 ## Choosing: compare and contrast (Teresa Torres; Chip and Dan Heath, *Decisive*)
 
 Avoid "whether or not" decisions ("is this idea good?"). "Good" is relative. Set up "compare and contrast" decisions instead: "which of these looks most promising?" Generate several solutions for one problem, then compare them, the way you'd look at more than one house before choosing where to live. Teresa Torres's opportunity solution tree (an outcome, the opportunities under it, the solutions under each opportunity) shaped Jeff's split canvas: one problem, many solutions.

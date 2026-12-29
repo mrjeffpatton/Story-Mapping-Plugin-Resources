@@ -48,7 +48,7 @@ From the release's slice (or its development strategy):
 
 ## 3. Split and thin (optional, recommended)
 
-Stories in a map are usually still too big to build in a few days. (A development strategy already does much of this.) Offer to help them split and thin, using the reference: good-better-best within a story, and Meszaros's four buckets (bare necessity; capability and flexibility; safety; usability, performance, and appeal). Remind them that the best splitting happens in a story workshop with someone who understands users, someone who'll build it, and someone who'll test it — this pass prepares for that conversation, it doesn't replace it.
+Stories in a map are usually still too big to build in a few days. (A development strategy already does much of this.) Offer to help them split and thin, using the reference: good-better-best within a story, and Meszaros's four buckets (bare necessity; capability and flexibility; safety; usability, performance, and appeal). Remind them that the best splitting happens in a story workshop with someone who understands users, someone who'll build it, and someone who'll test it — this pass prepares for that conversation, it doesn't replace it. Split into small whole things people can try, not into front end, logic and database.
 
 Offer acceptance criteria, suggested from what's in the map and confirmed with them, using the three questions:
 1. What will we check to confirm this story is done?
@@ -67,4 +67,6 @@ Under **## Delivery**: date, tool, project, number of items, and links or the ex
 
 **Track it** (core principles §11g). *Reached* means the backlog was sent, or the file was handed over. Wins to watch for: `made-smaller` when splitting thins a story; `found-hole` when writing acceptance criteria exposes a gap.
 
-Summarize. Suggest keeping the map visible during delivery — mark progress on it, and use it to plan the next release. Offer **share-to-whiteboard** for a team wall, or returning to **slice-release-strategy** for the next release.
+Summarize. Suggest keeping the map visible during delivery — mark progress on it, and use it to plan the next release.
+
+**Don't just hand it over.** The tickets are *your* vacation photos: they remind you of conversations the builders weren't in. If the people building it weren't part of the mapping, say so, and offer to help them tell the story: a five-minute walk along the release's slice, left to right, saying who it's for, what they're trying to do, and what's still a guess. Suggest who should hear it, and that they ask questions and write on it, so it becomes their story too. Offer **share-to-whiteboard** for a team wall, or returning to **slice-release-strategy** for the next release.

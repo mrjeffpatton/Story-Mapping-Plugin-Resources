@@ -1,6 +1,6 @@
 # Getting Stories Ready for Delivery
 
-Sources: Jeff Patton's Story Mapping Workshop Guide (sections 3, 9, 10), "The New Backlog," and *User Story Mapping* chapters 4, 11, 15–17.
+Sources: Jeff Patton's Story Mapping Workshop Guide (sections 3, 9, 10), "The New Backlog," and *User Story Mapping* chapters 4, 6–12, 16 and 17.
 
 ## Keep the map during delivery
 
@@ -24,6 +24,19 @@ Sources: Jeff Patton's Story Mapping Workshop Guide (sections 3, 9, 10), "The Ne
 - Discuss and visualize how it works *before* writing acceptance criteria; then use acceptance criteria to confirm shared understanding.
 - Talk about technical details; estimate — it confirms shared understanding and can change what you build.
 - Split stories into the smallest testable parts possible.
+- **Let people opt in.** Bigger groups don't work better. If more people want to be there, try a **fishbowl**: three to five people work at the board while the others watch quietly; to join in, someone steps in and someone else steps out.
+
+### What to talk about
+
+A checklist for a good story conversation (book, ch. 7). Use it to see what's thin on a card before it's sent, and put what's missing on the card's back or in its discussions:
+- **Who**, by name or type, never "the user". Who else touches it? Who chooses it or pays for it?
+- **What** they're trying to do. For something behind the scenes, who cares that it works?
+- **Why** they care, then why that matters, then why the business does
+- **What's going on around them:** where they are, how often, who else is there
+- **What goes wrong,** and how they'd manage without it
+- **What we're assuming,** about them and about the technology
+- **A better idea:** is there a cheaper way to solve the same problem?
+- **How** we'd build it, roughly, and **how long** it might take compared with something we've already built. An estimate, not a promise.
 
 ## Splitting and thinning
 
@@ -36,6 +49,8 @@ Sources: Jeff Patton's Story Mapping Workshop Guide (sections 3, 9, 10), "The Ne
 4. **Usability, performance, appeal** — easier, faster, more desirable to use. *Auto-completion, attractive visual design, shortcut keys.*
 
 Write each thing the software could do on its own card; some become acceptance criteria, others smaller stories.
+
+**Acceptance criteria are a splitting tool.** Read down the list of things you'd check. Each one, or a couple together, can often be a smaller story of its own.
 
 ## Acceptance criteria
 

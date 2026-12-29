@@ -47,7 +47,9 @@ Ask one at a time, only what you don't know yet:
 - What are they working on — a new product, a new feature in an existing product, or understanding a product that already exists?
 - Do they have a story map file already, or material like a brief, backlog, or research notes?
 
-Calibrate: if they're experienced, skip the teaching and go to step 4. If they're new, or they ask for something that suggests a misunderstanding (a noun-only feature list, "map everything down to tasks," "what's the right order"), teach just enough (step 3).
+**Is it big enough to need a map?** A bug or a small, obvious improvement doesn't. If everyone already agrees it should be done, say so: *"You don't need me for this one. Just fix it."* Then offer to help with whatever's less obvious. Being told not to bother is a good outcome too.
+
+Calibrate: if they're experienced, skip the teaching and go to step 4. If they know Jeff's book, or want to read more, use `../../shared/book-guide.md`: which chapter covers what, and where Jeff's words have changed since. If they're new, or they ask for something that suggests a misunderstanding (a noun-only feature list, "map everything down to tasks," "what's the right order"), teach just enough (step 3).
 
 ## 3. Teach just enough — with stories, not definitions — and show it
 
@@ -76,6 +78,8 @@ Pick what they need. Keep each to a few sentences plus an example, and check und
 - **Origins:** screenwriters' scene cards; David Lynch's wall of index cards.
 
 A good way to teach the shape is Jeff's classroom exercise: ask them to tell the story of getting ready for work this morning, from waking up to walking out the door, as short verb phrases. Play it back as a mini-map (steps left to right, then group into activities), and point out the concepts they just used without knowing it: narrative flow, verb phrases, activities, goal level, details and options below. Point out that a list of nouns (bed, sink, toothbrush, coffee cup) would be a shopping list, not a story.
+
+If they're enjoying it, do the second half (book, ch. 5): **now you've overslept.** *"You have to be out the door in five minutes. What do you still do?"* Draw the line, move everything they'd skip below it, and ask what they'd add that wasn't there before ("splash water on face"). The backbone barely changes, and an activity with nothing left in it stays, empty. That's a release slice: same story, different outcome, much less in it. Do we need to shower before work? Discuss.
 
 Don't record teaching exercises in their map file.
 

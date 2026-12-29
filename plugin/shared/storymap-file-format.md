@@ -303,6 +303,7 @@ In **Today's Journey**, detail lines start with `pain:`, `joy:`, `question:`, `c
 - **Output** isn't written here: the view builds it from the description and the cards tagged with this release.
 - **Metrics** can be measure IDs from **## Measures** or short phrases.
 - **Impact** starts from the canvas's Business Impact, tailored to this release.
+- Before a release goes out, *release-and-learn* may add `Readiness:` — a grade for each activity, left to right, with the date (`2027-01-14 — Find a time A · Book it B · Fix a mistake D`).
 - Once a release is out, *release-and-learn* adds `Released`, `Results`, `How it felt`, `Surprises`, **`What we learned`** and `Decision`. What we learned is two or three lines; the board shows it under the release's metrics on the map and as a panel after Impact in the release strategy. The count of changes from learning comes from the `[learned]` cards in the slice.
 
 ## Development Strategy

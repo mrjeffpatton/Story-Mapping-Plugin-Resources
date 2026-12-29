@@ -1,6 +1,6 @@
 # Development Strategy — Jeff Patton's approach
 
-Sources: Jeff's "Don't Know What I Want, But I Know How to Get It" (the Mona Lisa), *User Story Mapping* (chapters on planning to build less and to finish on time), and Jeff's notes for this plugin. Jeff will add more.
+Sources: Jeff's "Don't Know What I Want, But I Know How to Get It" (the Mona Lisa), *User Story Mapping* (ch. 4, planning to finish on time; also ch. 9, 10, 16 and 18), and Jeff's notes for this plugin. Jeff will add more.
 
 ## Release strategy vs. development strategy
 
@@ -31,14 +31,39 @@ For each card in the release:
 
 Some cards aren't played until mid game. Ideally **no new story cards get played in end game** — only refinements to things already done. That's how we can be confident we're releasing the best thing we can, in time. Don't build "a car without brakes": every major part should exist early, even if crude.
 
+The same goes for good, better, best: get to good everywhere before going for better anywhere.
+
 ## Front-load risk and dependencies
 
 - **Risk:** the parts we're least sure we can build, integrate, or make perform — and the parts we're least sure users will accept. Do them early, while there's time to change course.
 - **Dependencies:** what must exist before other work can start — access to outside systems, data, environments, decisions. Example: connecting to outside resources before doing a big job.
+- **Put what you don't know on the map.** In the book (ch. 4), a team at SEP added "risk stories": cards for what they still had to learn. The map finally showed how big the job really was, and as risks got settled, the customer could see progress even when few features were finished.
+
+## Treat the estimate as a budget
+
+Before building, the people who'll build it estimate it, because they understand it best. From then on it's a budget to spend, not a promise to defend. Every small piece shows what things really cost. Halfway through the money and a third of the way through the work is worth knowing in week three, not week ten. Then borrow from somewhere: thin a card, or drop one from better to good enough.
 
 ## Review points
 
 Stop and look at the whole thing working — after the skeleton, after mid game — with the team, stakeholders, and sometimes customer development partners. Adjust the plan at each review.
+
+## Looking at what you built
+
+**The people who built it look first,** without an audience, so they can be honest. Grade three things from 1 to 5, out loud, because the grading starts the useful arguments:
+- **How it feels to use:** straightforward? As good as we hoped?
+- **How well it works:** is it solid, or are more bugs lurking?
+- **How well it's made:** easy to build on, or did we just write next year's mess?
+
+**Then two questions, kept apart:**
+1. Did we build what we agreed to build? If so, well done. Say it.
+2. Now that we can see it, is it what we need? Often not quite, and that's normal. Each change becomes a card.
+
+Alistair Cockburn told Jeff that for every story you write, you should plan on three: the story, the fix, and the fix for the fix. Leave room for it.
+
+**Then everyone else, once there's enough for them.** One small piece rarely means anything outside the team:
+- **Users:** enough to finish something they really want to do. Watch them do it; don't demo it.
+- **Customers:** enough to see why it's worth paying for.
+- **Stakeholders:** progress toward the release, not a list of small parts. Start by reminding them who it's for and the outcome, and tell them why it looks like a sketch.
 
 ## In the story map file
 

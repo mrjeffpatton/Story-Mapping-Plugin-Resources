@@ -94,6 +94,7 @@ shared/explanations.md            — what each step makes and why (candidates f
 shared/art-style.md               — the house art style for pictures and design comics
 shared/images/                    — Jeff's pictures for explaining story mapping
 shared/story-mapping-concepts.md  — Jeff's vocabulary and lessons
+shared/book-guide.md              — which chapter of the book covers what, and what's changed since
 shared/storymap-file-format.md    — the story map file
 shared/templates/storymap-template.md
 shared/examples/clinic-booking.storymap.md   — the sample the tour uses
@@ -104,7 +105,18 @@ shared/scripts/render_map.py      — HTML view and JSON export (Python 3, stand
 shared/scripts/tracker.py         — your usage record and dashboard
 ```
 
-Version 0.18.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.19.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.19.0
+*Claude finally read the book. All of it, in order, like nobody does.*
+- **Fewer stories, better kept.** Got a backlog of hundreds of tiny items? Claude helps you bundle them back into a few worth talking about. And if something's just a small obvious fix, it'll tell you to skip the map and go fix it.
+- **Overslept?** The morning exercise has its second half: you have five minutes to get out the door, so what do you still do? That's slicing, learned before coffee.
+- **The dull bits in between.** Expanding the map now asks about setup, reports, approvals and the people who look after things: the parts everyone forgets while imagining the car chase.
+- **A report card before you release.** Grade each activity as if you had to ship today, then spend the time you have left on the D, not on polishing the A.
+- **New ways to test.** Your design comic doubles as an interview prop, and a "rehearsal" lets people act out the solution before you build it.
+- **Better reviews and handoffs.** "Did we build what we agreed?" and "what would we change?" are separate questions now. Tickets go out with a story to tell, not just a link.
+- **Hot spots.** Today's journey and orientation maps point out where the pain piles up.
+- **Where to read more.** Claude can point you to the right chapter, and tell you where Jeff's words have changed since 2014.
 
 ### What's new in 0.18.0
 *It turns out some users come with a building attached.*

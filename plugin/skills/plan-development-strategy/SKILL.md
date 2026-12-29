@@ -32,6 +32,7 @@ Otherwise ask which release (default R1), and read back its target users, target
 Ask one question at a time (core principles §2c):
 - **What's risky?** What are we least sure we can build, integrate, or make perform? What are we least sure users will understand or accept? Look at assumptions tagged on the release's cards (especially technology).
 - **What depends on what?** What has to exist before other work can start — access to outside systems, data, accounts, infrastructure, a decision from someone? (Like connecting Claude to outside resources before starting a big job.)
+- **What don't we know yet?** Finding something out is work too, and it takes time. Offer to put the big ones on the plan beside the features, so the plan shows its real size and learning counts as progress.
 
 Challenge optimism: "Has anyone connected to that system before? How do you know it'll take a day?" Record risks and dependencies; unconfirmed claims become assumptions.
 
@@ -54,7 +55,9 @@ Keep it at a useful size: small, buildable parts, but not a task list. Remind th
 
 ## 4. Review points
 
-Agree where they'll stop and look at the whole thing working — at least after the skeleton and after mid game — and with whom (the team, stakeholders, a few customer development partners). Each review is a chance to adjust the plan; "it's not iterating if you do it only once."
+Agree where they'll stop and look at the whole thing working — at least after the skeleton and after mid game — and with whom (the team, stakeholders, a few customer development partners). Each review is a chance to adjust the plan; "it's not iterating if you do it only once." Two things make reviews go better (see *Looking at what you built* in the reference): the people who built it look first, on their own; and "did we build what we agreed?" gets answered before "now that we see it, what would we change?"
+
+**Leave room for what you'll learn.** Ask what's set aside for changes. If the answer is nothing, the plan assumes they'll be right the first time, and they won't be. If there's a deadline, treat the estimate as a **budget**: at each review, compare how much is spent with how much is built, while there's still time to do something about it.
 
 ## Show and confirm
 

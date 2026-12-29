@@ -53,7 +53,7 @@ In a team, Jeff uses a fist-of-five: everyone shows fingers at once. Big differe
 
 If they're stuck, **suggest tests**. You know a lot about this, so offer two or three that fit the question:
 - **Understand users:** a few interviews, watching people do it today, a diary study, a look at existing data or support tickets.
-- **Want to try it:** a fake-door or landing page, a concierge version done by hand, showing a paper or clickable prototype, a pre-order or sign-up list.
+- **Want to try it:** a fake-door or landing page, a concierge version done by hand, **the design comic** (**envision-the-experience**) as an interview prop, showing a paper or clickable prototype, a pre-order or sign-up list.
 - **Easy to learn:** a five-person hallway usability test with a clickable prototype (**prototype-a-release**), first-click tests.
 - **Can build it:** a technical spike, a walking skeleton, a call to someone who's integrated with that system before, a vendor sandbox.
 - **Keep using it:** a release to learn with a handful of early adopters, a Wizard-of-Oz version run for a few weeks, usage measures (**identify-metrics**).
