@@ -1,7 +1,7 @@
 {
-  "version": "0.17.0",
+  "version": "0.18.0",
   "date": "2026-12-29",
-  "whats_new": "Jeff tells everyone to measure outcomes. Someone finally asked where his users could see theirs. Awkward.\n\nSo now you can say \"show my usage\" and get a dashboard: where your time went, which skills did their job, and what they actually changed. You really should see how you've used the plugin, so you can best judge whether it was worth your time or not. If it wasn't, the dashboard will tell you. Jeff will be brave about it.\n\nThere's also a secure version now, for people whose security team reads this sort of thing for fun.",
+  "whats_new": "Some users come with a building attached. If someone says \"security will never allow that,\" the difference isn't the person. It's where they work.\n\nSo now there are organization types and organization profiles, with little buildings Jeff's pen would be proud of. Claude will suggest one when it hears a constraint, then ask the annoying question: does knowing this change what you'd build? If not, it's trivia. Interesting trivia, maybe. Still trivia.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

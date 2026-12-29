@@ -1845,15 +1845,18 @@ def _block(p, x, w, h, cols, rows, style, door=True, roof=None):
             p.fill(dp, smooth=False, wob=.3)
         else:
             p.line(dp, w=2.1, smooth=False, wob=.4)
-            p.dot(cx + dw / 2 - 2.8, BASE - dh * .45, 1, 1)
+            p.knobs.append((cx + dw / 2 - 2.8, BASE - dh * .45))      # drawn last: solid dots would hide later shading
 
 
 def building_pen(name, size="medium", style="outline", seed=None):
     """An organization, drawn as a building. size: small (a shopfront) | medium (an office) | large (a tower) |
-    mixed (all three: organizations of any size). Returns the Pen."""
+    mixed (all three: organizations of any size). style: outline for an organization type, shaded for an
+    organization profile (Jeff, 2026-12-29: the more sophisticated picture shows you've made the transition);
+    windows is an alternative. Returns the Pen."""
     size = size if size in BUILDING_SIZES else "medium"
     style = style if style in BUILDING_STYLES else "outline"
     p = Pen((146 if style == "shaded" else 134) if size == "mixed" else 110, 112, seed=seed_of(name) if seed is None else seed, wob=WOB_OUTLINE)
+    p.knobs = []
     if size == "small":
         _block(p, 30, 46, 48, 0, 0, style, roof="awning")
     elif size == "medium":
@@ -1865,6 +1868,8 @@ def building_pen(name, size="medium", style="outline", seed=None):
         _block(p, 9, 29, 42, 0, 0, style, roof="awning")
         _block(p, 45, 32, 58, 3, 3, style)
         _block(p, 84, 32, 86, 3, 6, style, roof="antenna")
+    for x, y in p.knobs:
+        p.dot(x, y, 1, 1)
     p.line([(2, BASE), (p.w * .5, BASE + .8), (p.w - 2, BASE)], w=2.2, wob=.5)
     return p
 

@@ -55,8 +55,8 @@ On the card, General information → **About**, Behavior → **Behavior**, Motiv
 
 Sometimes what makes people different is the kind of organization they work for. People at a security-first organization may have the same job and goals as everyone else, but someone inside is wringing their hands about what Claude might share with the outside world. That changes what they need, so it changes the product.
 
-- **Organization type:** a name, a short description, and a building that reflects its size.
-- **Organization profile:** the type, plus what we know, in one **About** box. It takes the type's place. No Behavior or Motivations box for now: Jeff hasn't settled what would belong there.
+- **Organization type:** a simple name, maybe a one-sentence description, and an outline of a building that reflects its size.
+- **Organization profile:** the type, plus a lot more of what we know, in one **About** box. It takes the type's place, and its building is more finished, with a shaded side. The more sophisticated picture lets people know they've made the transition. No Behavior or Motivations box for now: Jeff hasn't settled what would belong there.
 - **Key characteristics** might be size or industry. Whether they matter is a judgment, made with the relevance test: *Does knowing this information change what they need, and what your product should do in response?* If so, it's relevant.
 - **Where they come from:** usually a constraint someone mentions.
 - **Look inside:** the person who does the worrying may be a user type too.
@@ -85,8 +85,8 @@ Jeff draws user models as hand-drawn cards. The visual view does the same:
 |---|---|---|---|
 | **type** | the type | a short description | none for people; a droid for systems/agents |
 | **profile** | the type | 2×2 grid: Picture (upper left) · About (upper right) · Behavior (lower left) · Motivations (lower right) | house-style picture (or their picture) |
-| **organization type** | the type | a short description | a building that reflects its size |
-| **organization profile** | the type | Picture · About (nothing else for now) | the same building |
+| **organization type** | the type | maybe one sentence | an outlined building that reflects its size |
+| **organization profile** | the type | Picture · About (nothing else for now) | the same building with a shaded side |
 | **persona** | Name — Type | same grid | house-style picture with a little more detail (or their picture) |
 
 Every card has a small label above it saying what kind it is — **User type**, **User profile**, **Proto-persona**, **Organization type** or **Organization profile** — so people can see at a glance what they have. A suggestion that hasn't been kept yet has a dashed outline. There's no tag, and never the word "draft". Types stay small: a title and a short description. The bigger profile canvas appears only once a type gets a profile or proto-persona, and then it takes the type card's place.

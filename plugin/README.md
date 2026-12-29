@@ -104,7 +104,13 @@ shared/scripts/render_map.py      — HTML view and JSON export (Python 3, stand
 shared/scripts/tracker.py         — your usage record and dashboard
 ```
 
-Version 0.17.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.18.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.18.0
+*It turns out some users come with a building attached.*
+- **Organization types and profiles.** Sometimes the difference that makes a difference is where people work, not who they are. When you mention a constraint like "security has to approve it," Claude asks whose it is and suggests an organization type. Add what you know, and it becomes an organization profile.
+- **Buildings, in Jeff's pen style.** A simple outline for a type, and a more finished one for a profile, sized to match.
+- **The relevance test, out loud.** Does knowing this change what they need, and what your product should do in response? If not, it's trivia, even if it's their industry.
 
 ### What's new in 0.17.0
 *Jeff keeps telling people to measure outcomes. The plugin now shows you yours.*

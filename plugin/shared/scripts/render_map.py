@@ -718,7 +718,8 @@ def pen_figure(user, kind=None):
         return None
     kw = figure_kwargs(user)
     if user.get("kind") == "organization":          # a building that reflects the organization's size
-        return JF.building_pen(user["title"], size=kw.get("building") or kw.get("size") or "mixed")
+        return JF.building_pen(user["title"], size=kw.get("building") or kw.get("size") or "mixed",
+                               style="outline" if user["card"] == "type" or kind == "small" else "shaded")
     kind = kind or ("stick" if user["card"] == "type" else "face")
     try:
         if kind == "stick":
@@ -758,6 +759,8 @@ def picture_html(user, base_dir, size=110):
         return droid_svg(user.get("droid", ""), user["title"], size)
     if user["card"] == "persona":
         return sketch_face(user["title"], size)          # proto-personas: manga house art (art-style.md)
+    if user["kind"] == "organization":               # a plain building at tag size, whatever the card
+        return pen_svg(user, size, "small" if size <= 40 else None) or ""
     return pen_svg(user, size) or cartoon_face(user["title"], size)   # types and profiles: Jeff's pen style
 
 
@@ -1036,7 +1039,7 @@ def render_user_card(u, base_dir):
     kind_label = {"person": "", "system": "system", "agent": "AI agent", "organization": ""}[u["kind"]]
     dc = " draft" if isd else ""
     if u["card"] == "type":
-        pic = picture_html(u, base_dir, 64 if u["kind"] != "person" or u.get("picture") else 150)
+        pic = picture_html(u, base_dir, 64 if u["kind"] in ("system", "agent") or u.get("picture") else 150)
         body = (f'<div class="ucard utype{dc}"><div class="uhead"><span class="uname">{E(u["title"])}</span>'
                 f'<span class="urole">{E(kind_label)}</span></div>'
                 f'<div class="utype-body">{f"<div class=upic>{pic}</div>" if pic else ""}'
