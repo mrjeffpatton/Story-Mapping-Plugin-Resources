@@ -1874,6 +1874,65 @@ def building_pen(name, size="medium", style="outline", seed=None):
     return p
 
 
+SCENE_WALLS = (("#F4D9B8", "#D9B48C"), ("#E9CFC6", "#C9A498"), ("#D5DEE6", "#AEBBC7"), ("#E6E0C4", "#C5BC92"))
+SCENE_SIGNS = ("#BFDCCB", "#F2D59B", "#C9D3EA", "#EBC4BE")
+
+
+def building_scene(name, size="medium", seed=None):
+    """An example organization: one made-up place, in color, with its name on a sign, a tree and people outside
+    (Jeff, 2026-12-29: the third level, after the outline and the shaded building). Returns an SVG string."""
+    size = size if size in ("small", "medium", "large") else "medium"        # an example is one place, so never "mixed"
+    seed = seed_of(name) if seed is None else seed
+    p = building_pen(name, size=size, style="shaded", seed=seed)
+    B, W = BASE, WOB_OUTLINE
+    # a tree, and someone waving with a child
+    p.line([(-22, B), (-22, B - 22)], w=2.4, wob=.4)
+    crown = [(-22, B - 20), (-34, B - 30), (-30, B - 44), (-20, B - 50), (-10, B - 42), (-9, B - 30)]
+    p.line(crown + crown[:1], w=2.4, wob=.8)
+    stick_body(p, 114, B - 40, .44, arms=[[(113, B - 38), (107, B - 29), (104, B - 20)], [(115, B - 38), (125, B - 42), (128, B - 53)]],
+               legs=[[(113, B - 20), (111, B - 10), (109, B - 1)], [(115, B - 20), (118, B - 10), (120, B - 1)]])
+    stick_body(p, 132, B - 22, .27, arms=[[(131.5, B - 21), (126, B - 17), (122, B - 20)], [(132.5, B - 21), (137, B - 15), (139, B - 11)]],
+               legs=[[(131, B - 10), (130, B - 5), (129, B - 1)], [(133, B - 10), (134, B - 5), (135, B - 1)]])
+    p.line([(-41, B), (50, B + .6), (147, B)], w=2.2, wob=.5)
+    wall, side = SCENE_WALLS[seed % len(SCENE_WALLS)]
+    faces = {"small": [([(30, 56), (76, 56), (76, B), (30, B)], wall), ([(76, 56), (88, 49.4), (88, B - 2), (76, B)], side)],
+             "medium": [([(25, 34), (79, 34), (79, B), (25, B)], wall), ([(37, 26), (67, 26), (67, 34), (37, 34)], wall),
+                        ([(79, 34), (91, 27.4), (91, B - 2), (79, B)], side)],
+             "large": [([(22, 18), (66, 18), (66, B), (22, B)], wall), ([(66, 18), (78, 11.4), (78, B - 2), (66, B)], side),
+                       ([(78, 52), (92, 52), (92, B), (78, B)], wall), ([(92, 52), (101.6, 46.7), (101.6, B - 2), (92, B)], side)]}[size]
+    dx, dh = {"small": (53, 14.4), "medium": (52, 20), "large": (44, 20)}[size]
+    faces.append(([(dx - 6, B - dh), (dx + 6, B - dh), (dx + 6, B), (dx - 6, B)], "#D9A07E"))
+    top = -4 if size == "large" else 8
+    scene = [([(-44, top), (150, top), (150, B), (-44, B)], "#EAF3F6"), ([(-44, B), (150, B), (150, B + 8), (-44, B + 8)], "#D7DFC8"),
+             (crown, "#A9CDA0")] + faces
+    # the sign: one or two lines, always shrunk to fit
+    words, lines = name.split(), [name]
+    if len(name) > 20 and len(words) > 1:
+        k = min(range(1, len(words)), key=lambda i: max(len(" ".join(words[:i])), len(" ".join(words[i:]))))
+        lines = [" ".join(words[:k]), " ".join(words[k:])]
+    x0, x1 = {"small": (15, 91), "medium": (14, 90), "large": (6, 82)}[size]
+    y0 = {"small": 40, "medium": 40, "large": 28}[size] - (6 if len(lines) == 2 else 0)
+    y1 = y0 + (26 if len(lines) == 2 else 17)
+    sign, q = Pen(110, 112, seed=seed + 1, wob=W), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    sign.knock(poly=q + [q[0]])
+    sign.line(q, w=2.4, smooth=False, closed=True, wob=.4)
+    room = x1 - x0 - 9
+    fs = min(9.0, room / (.56 * max(len(l) for l in lines)))
+    text = "".join(
+        f'<text x="{(x0 + x1) / 2}" y="{(y0 + y1) / 2 + fs * .34 + (i - (len(lines) - 1) / 2) * 10.5:.1f}" text-anchor="middle" fill="{INK}" '
+        f'textLength="{min(room, .56 * fs * len(l)):.1f}" lengthAdjust="spacingAndGlyphs" '
+        f'style="font:700 {fs:.1f}px \'Comic Neue\',\'Chalkboard SE\',\'Comic Sans MS\',\'Marker Felt\',\'Trebuchet MS\',sans-serif">{html.escape(l)}</text>' for i, l in enumerate(lines))
+
+    def tint(pts, c):
+        return f'<path d="M{" L".join(f"{x},{y}" for x, y in pts)} Z" fill="{c}" style="mix-blend-mode:multiply"/>'
+
+    def inner(pen):
+        t = pen.svg()
+        return t[t.index(">") + 1:t.rindex("</svg>")]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-44 {top} 194 {B + 8 - top}" width="388" height="{2 * (B + 8 - top)}" style="isolation:isolate">'
+            f'{inner(p)}{"".join(tint(*x) for x in scene)}{tint(q, PAPER).replace('multiply', 'normal')}{inner(sign)}{tint(q, SCENE_SIGNS[seed // 7 % len(SCENE_SIGNS)])}{text}</svg>')
+
+
 # ------------------------------------------------------------------ contact sheets
 def sheet_html(items, title="", cols=6, cell=200, notes=None):
     """items: list of (label, svg). Returns an HTML page."""

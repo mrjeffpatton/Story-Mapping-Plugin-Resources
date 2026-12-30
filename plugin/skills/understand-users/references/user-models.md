@@ -6,7 +6,7 @@ Source: Jeff's workshop handouts and *User Story Mapping* chapters 1 and 14.
 
 1. **Types.** Segment the audience into types. For business software, types often follow job roles; for consumer software, the primary activities and goals people engage in.
 2. **Profiles.** Add what you understand today about each type.
-3. **Personas.** Create an example user (or customer, or "organizational persona" for a company) by choosing representative data from the profile. A profile is a pool of people; the persona is one good example from that pool. When asking the questions that build it, say that's why you're asking: to make this person more real and to pick the best example from the pool.
+3. **Personas.** Create an example user (or customer; for a company, see *example organization* below) by choosing representative data from the profile. A profile is a pool of people; the persona is one good example from that pool. When asking the questions that build it, say that's why you're asking: to make this person more real and to pick the best example from the pool.
 
 **Each step replaces the one before it.** A profile is a type with more detail, and a persona is a profile with more detail: the same user, at higher fidelity. So a profile *replaces* its type card, and a persona *replaces* its profile. You can also step back down, from a persona to a profile. Each kind of user has one card on the board: never a profile and a persona of the same type side by side.
 
@@ -21,7 +21,7 @@ Identify types by differences in how they'd use the solution:
 - responsibilities or job role
 - place and time they use the solution
 - collaborators
-- organization size and type they work for (if this is the difference that matters, see *Organization types and profiles*)
+- organization size and type they work for (if this is the difference that matters, see *Organization types, profiles and examples*)
 
 What differences in users' goals and behavior would change how they choose to buy and use the product? A user with different needs is likely a different type of user.
 
@@ -49,7 +49,7 @@ On the card, General information → **About**, Behavior → **Behavior**, Motiv
 
 **Relevancy test:** *Would knowing this change the way we design or build this solution?* If "not likely," discard it.
 
-## Organization types and profiles
+## Organization types, profiles and examples
 
 *Jeff, 2026-12-29. Organizational profiles are also in User Story Mapping (ch. 14), where Jeff credits Lane Halley for showing him how to write one as an example, the way you'd write a persona.*
 
@@ -57,6 +57,7 @@ Sometimes what makes people different is the kind of organization they work for.
 
 - **Organization type:** a simple name, maybe a one-sentence description, and an outline of a building that reflects its size.
 - **Organization profile:** the type, plus a lot more of what we know, in one **About** box. It takes the type's place, and its building is more finished, with a shaded side. The more sophisticated picture lets people know they've made the transition. No Behavior or Motivations box for now: Jeff hasn't settled what would belong there.
+- **Example organization:** one made-up but believable organization, picked from the profile the way a proto-persona is picked from a pool of people. It has a name, and specifics instead of ranges: "Riverside Clinics, six clinics, one IT person who also fixes the printers." It takes the profile's place, and its picture is in color, with its name on the sign. Never call it a persona: a company isn't a person.
 - **Key characteristics** might be size or industry. Whether they matter is a judgment, made with the relevance test: *Does knowing this information change what they need, and what your product should do in response?* If so, it's relevant.
 - **Where they come from:** usually a constraint someone mentions.
 - **Look inside:** the person who does the worrying may be a user type too.
@@ -88,9 +89,10 @@ Jeff draws user models as hand-drawn cards. The visual view does the same:
 | **profile** | the type | 2×2 grid: Picture (upper left) · About (upper right) · Behavior (lower left) · Motivations (lower right) | house-style picture (or their picture) |
 | **organization type** | the type | maybe one sentence | an outlined building that reflects its size |
 | **organization profile** | the type | Picture · About (nothing else for now) | the same building with a shaded side |
+| **example organization** | Name — Type | Picture · About | one place in color: its name on a sign, a tree, people outside |
 | **persona** | Name — Type | same grid | house-style picture with a little more detail (or their picture) |
 
-Every card has a small label above it saying what kind it is — **User type**, **User profile**, **Proto-persona**, **Organization type** or **Organization profile** — so people can see at a glance what they have. A suggestion that hasn't been kept yet has a dashed outline. There's no tag, and never the word "draft". Types stay small: a title and a short description. The bigger profile canvas appears only once a type gets a profile or proto-persona, and then it takes the type card's place.
+Every card has a small label above it saying what kind it is — **User type**, **User profile**, **Proto-persona**, **Organization type**, **Organization profile** or **Example organization** — so people can see at a glance what they have. A suggestion that hasn't been kept yet has a dashed outline. There's no tag, and never the word "draft". Types stay small: a title and a short description. The bigger profile canvas appears only once a type gets a profile or proto-persona, and then it takes the type card's place.
 
 ## The droid cast (for systems and AI agents)
 

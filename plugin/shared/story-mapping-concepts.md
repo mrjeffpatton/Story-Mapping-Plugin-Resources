@@ -75,7 +75,7 @@ Any step can be decomposed almost infinitely or rolled up into bigger summaries.
 
 1. **Losing the story** — mapping features left to right and breaking them down. Fix: people, a beginning and end, verb phrases.
 2. **Getting lost in the details** — hundreds of cards, **map shock**. Fix: "mile wide, inch deep"; get to the end before going deep; come back up.
-3. **Worrying too much about flow, branches, and "what-abouts"** — turning the map into a flowchart. Fix: typical flow; variations in conversation; keep it flat.
+3. **Worrying too much, too early, about flow, branches, and "what-abouts"** — turning the map into a flowchart. Fix: typical flow first, all the way to the end; variations in conversation; keep it flat. **What-abouts have a time and place:** once the story's whole, use them, with a fair bit of pessimism, to consider what might go wrong and to find alternatives.
 4. **Mapping the whole product to add a single feature.** Fix: map only that feature's story — from when people first meet it to when they get value. Optionally use a high-level backbone of the product to see where else it touches.
 5. **Not anchoring releases to an outcome** — arguing about what fits in release 1. Fix: pick target users, describe the outcome, choose metrics, ruthlessly remove what they won't need, then split and thin what's left.
 
@@ -89,7 +89,7 @@ Any step can be decomposed almost infinitely or rolled up into bigger summaries.
 
 **Where will you play? How will you win?** (Roger Martin's two strategy questions.) Make releases smaller by focusing on fewer users or fewer problems, then grow the users and problems solved over time. Releases can also move from good enough → better → best.
 
-**Build to learn vs. build to earn.** A *release to learn* goes to a small group of early-adopting **customer development partners** — people who have the problem, want it solved, and will tolerate rough edges. Hold back features they won't need, operational and go-to-market support, and scale. Measure, interview, and **iterate until it's successful — "nail it before you scale it."** Then *release to earn* to everyone.
+**Build to learn vs. build to earn.** A *release to learn* goes to a small group of early-adopting **customer development partners** — people who have the problem, want it solved, and will tolerate rough edges. Hold back features they won't need, operational and go-to-market support, and scale. Measure, interview, and **iterate until it's successful — "nail it before you scale it."** Then *release to earn* to everyone. The release to earn is the first truly viable product. The map usually builds **from** a release to learn **toward** it. Learning isn't a stage you finish; it's a goal of every release.
 
 ## Release strategy vs. development strategy
 

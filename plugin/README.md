@@ -105,7 +105,15 @@ shared/scripts/render_map.py      — HTML view and JSON export (Python 3, stand
 shared/scripts/tracker.py         — your usage record and dashboard
 ```
 
-Version 0.19.1. Feedback and additions welcome: jpattonassociates.com
+Version 0.20.0. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.20.0
+*"Yes, that's right" is the most dangerous sentence in product development.*
+- **Shared understanding, with you.** Claude plays things back as an example instead of repeating your words, because it's easy to nod at words. If the example's wrong, good. That was cheap.
+- **Claude admits it wasn't there.** Come back another day and it has your board, not the memory of making it. It tells you the story it sees, then asks what the board leaves out.
+- **Example organizations.** A third step up from organization type and profile: a made-up company with a name, a sign, and someone waving out front. In color.
+- **What-abouts get their moment.** Not while you're telling the story. Once it's whole, Claude turns pessimist on purpose, to find what might go wrong and what you could do instead.
+- **Better explanations** of vacation photos, and of what the canvas is really showing: red is now, green is later.
 
 ### What's new in 0.19.1
 *It turns out a book from 2014 was written in 2014.*

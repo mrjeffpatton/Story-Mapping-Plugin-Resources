@@ -200,14 +200,20 @@ One `###` per user type, **most important first**: the order here is the order o
 - **Description:** holds availability; sends reminders
 
 ### Security-first organization
-- **Card:** profile              # type or profile; an organization has no persona
+- **Card:** profile              # type, profile or example
 - **Kind:** organization
 - **Figure:** building: mixed    # small | medium | large | mixed
 - **Why different:** nothing may leave the building without someone's say-so
 - **About:** any size; someone inside worries what an AI might share outside [A9]
+
+### Riverside Clinics — Family clinic group
+- **Card:** example              # one made-up organization, headed Name — Type
+- **Kind:** organization
+- **Figure:** building: medium   # small | medium | large
+- **About:** six clinics, 90 people, one IT person who also fixes the printers [A11]
 ```
 
-- **Organizations** (`Kind: organization`): a kind of organization whose constraints change what's needed. A `type` has a name and maybe a one-sentence Description; a `profile` has **About** only, no Behavior or Motivations. The label above the card says **Organization type** or **Organization profile**, and the picture is a building (outlined for a type, with a shaded side for a profile). Never put one after the `—` on an activity (people and systems do the work); tag the cards that exist because of it: `[for: Security-first organization]`.
+- **Organizations** (`Kind: organization`): a kind of organization whose constraints change what's needed. A `type` has a name and maybe a one-sentence Description; a `profile` has **About** only, no Behavior or Motivations; an `example` is one made-up organization, headed `Name — Type`, also with **About** only, and it replaces the profile. The label above the card says **Organization type**, **Organization profile** or **Example organization**, and the picture is a building (outlined for a type, with a shaded side for a profile, in color with its name on a sign for an example). Never put one after the `—` on an activity (people and systems do the work); tag the cards that exist because of it: `[for: Security-first organization]`.
 - **Works at:** optional, on a person's card: the organization type they belong to. Shown in About.
 - **Card:** `type` (name + description), `profile` (type at the top; a 2×2 below — Picture upper left, About upper right, Behavior lower left, Motivations lower right), or `persona` (heading `Name — Type`, name and user type at the top, same 2×2). Older files that use **Activities/Jobs** and **Pains/Rewards/Motivations** still work: they're read as Behavior and Motivations.
 - **Picture:** optional path (relative to the map file) or URL to an image they chose. Without one, profiles and personas get a drawn picture in the plugin's house art style (`shared/art-style.md`), and systems/agents a robot.

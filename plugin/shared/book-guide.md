@@ -34,11 +34,12 @@ The book came out in 2014, and Jeff has kept refining his thinking since. **When
 | opportunity canvas | **opportunity/epic canvas** | Jeff now calls it the epic canvas. The boxes have moved a little too, and business impact has its own. |
 | now map, later map | **today's journey**, and the story map | The same two ideas. |
 | quick persona sketch | **proto-persona** | It says out loud that it's built on what we believe, not research. |
-| organizational profiles of the customers who might buy | **organization type**, then **organization profile** | Still useful for customers. Now also for noticing when where people work changes what they need. |
+| organizational profiles of the customers who might buy | **organization type**, then **organization profile**, then **example organization** | Still useful for customers. Now also for noticing when where people work changes what they need. |
 | "As a user, I want…" as a way to start learning | **who, what and why, in plain words** | The book calls it a learning technique. Now the plugin doesn't start there at all. |
 | outcome as what people do differently | outcome is **the benefit people get**; impact is **the benefit the organization gets** | It keeps the pull between the two visible: customers don't want what you want. |
 | "epic" as a word to be careful with | the **epic canvas** frames the big story | The book found the word awkward, and saw it used to scold people. Don't scold. |
+| find the smallest release that succeeds, then cut smaller experiments out of it | start with a **release to learn** and build toward a **release to earn**, the first truly viable one | The same two ideas, in the order people live them. |
 | the story map at the center | the map is **one ingredient** on a bigger evidence board | Like garlic. |
 | people building over weeks and sprints | slice by **what you'll learn** and real deadlines when AI builds it | A release can take an afternoon now. Learning from it still can't. |
 
-The book uses a playful nickname for a persona-like example of an organization. Don't use it, even if someone asks what the book says: it sounds like an insult in Hebrew. Say **organizational persona**.
+The book uses a playful nickname for a persona-like example of an organization. Don't use it, even if someone asks what the book says: it sounds like an insult in Hebrew. Say **example organization**. Not "organizational persona," either: it has "person" in it, and a company isn't one.

@@ -43,7 +43,13 @@ Keep it short. Tell it in your own words, in Jeff's warm, plain, slightly self-d
 
 <details><summary>Why we bother</summary>
 
-Shared documents aren't shared understanding. Two people can read the same words and picture different things, and nobody finds out until something's built. Telling the story together, out loud, at a wall, is how we find out where we disagree. A map is like a vacation photo: it means everything to the people who were there, and not much to anyone else. So retell the story whenever you share it.
+**Shared documents aren't shared understanding.** Two people read the same words, nod, and walk off with different pictures in their heads. Nobody lied, and nobody wrote it badly. They find out when something's been built. So don't hunt for the perfect document. There isn't one.
+
+**Get the pictures out where you can both see them.** Say it, sketch it, put it on a card. That's when somebody says "oh, that's not what I meant," which is the best thing that can happen, because it's still cheap. Then you put your ideas together, and usually end up with something better than either of you started with. Now you can use the same words and mean the same thing.
+
+**That goes for you and Claude, too.** It'll play things back as examples, and it wants to hear when the example is wrong.
+
+**So why write anything down? For the same reason you take vacation photos.** Show someone your picture of a beach and they'll say "nice beach." You remember the terrible road, the complaining kids, and why it was worth it. The photo doesn't hold the story. You do, and the photo brings it back. A story map works the same way. It's a great reminder for the people who were there, and just a nice beach to everyone else. So when you share the map, tell the story.
 </details>
 
 ## The evidence board
@@ -77,6 +83,8 @@ Then the fuller description:
 *Picture: `images/opportunity-epic-canvas.png`, titled **Opportunity, now Epic, canvas** (Jeff's annotated canvas)*
 
 **Red, then blue, then green.** The red problem side holds who has the problem, what it is, how they cope today, and why the business cares. The blue middle holds the solution idea and the budget. The green value side holds what people will do with it, how we'll know, how they'll find it, and what it means for the business.
+
+**Red is now. Green is later.** On the left are people as they are today, with a problem. On the right are the same people after your idea lands, doing something they couldn't do before. Your idea is only how you get from one to the other. If nothing changes for anyone, it doesn't matter how well you built it.
 
 > **The red side can be checked. Everything from the blue side on is a bet.**
 
@@ -153,7 +161,7 @@ Say it once or twice, lightly: when someone asks what story mapping is or what t
 
 Split users only when the difference changes what they do or need: how often, how expert, what they're trying to get done, what worries them. Systems and AI agents can be users too. They get a droid.
 
-Sometimes the difference is where people work, not who they are. If security comes first at their company, the same person needs something different. That's an **organization type**: a building instead of a stick figure, and a short note about what matters. Size and industry might matter, or might not. Ask: *does knowing this change what they need, and what our product should do in response?* If so, it's relevant.
+Sometimes the difference is where people work, not who they are. If security comes first at their company, the same person needs something different. That's an **organization type**: a building instead of a stick figure, and a short note about what matters. Size and industry might matter, or might not. Ask: *does knowing this change what they need, and what our product should do in response?* If so, it's relevant. If people keep picturing different companies, make one up and give it a name. That's an **example organization**.
 
 The map is a good test. When two kinds of user do the same activity, their cards sit side by side above it. Then ask: what's different about how each of them does it? If nothing is, if they don't need different things, they probably aren't different users.
 </details>
@@ -187,7 +195,7 @@ If they have no workaround at all, ask whether the problem is really that big.
 **Under each step: details, options, and what goes wrong.**
 - What people do, see, and decide.
 - What's a good-enough way to do it? Better? Best?
-- What could go wrong, and how would they recover?
+- What could go wrong, and how would they recover? Be a pessimist here, on purpose.
 - What are the dull bits in between? Films skip them. Software can't.
 *Picture: `images/placeholders/expanded-step.png`*
 

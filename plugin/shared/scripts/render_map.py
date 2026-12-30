@@ -328,8 +328,8 @@ def parse_users(body):
             kind = "agent" if "agent" in t else "system" if "system" in t else "person"
         if kind in ("org", "organisation", "company"):
             kind = "organization"
-        if kind == "organization" and card == "persona":     # organizations stop at a profile
-            card = "profile"
+        if kind == "organization" and card == "persona":     # an organization's third level is an example, never a "persona"
+            card = "example"
         users.append({
             "title": title, "name": persona_name, "type": type_name, "card": card,
             "kind": kind if kind in ("person", "system", "agent", "organization") else "person",
@@ -759,6 +759,10 @@ def picture_html(user, base_dir, size=110):
         return droid_svg(user.get("droid", ""), user["title"], size)
     if user["card"] == "persona":
         return sketch_face(user["title"], size)          # proto-personas: manga house art (art-style.md)
+    if user["kind"] == "organization" and user["card"] == "example" and size > 40 and JF is not None:   # one made-up place, in color
+        fig = figure_kwargs(user)
+        svg = JF.building_scene(user["name"] or user["title"], size=fig.get("building") or fig.get("size") or "medium")
+        return svg.replace("<svg ", '<svg class="jfig orgscene" ', 1)
     if user["kind"] == "organization":               # a plain building at tag size, whatever the card
         return pen_svg(user, size, "small" if size <= 40 else None) or ""
     return pen_svg(user, size) or cartoon_face(user["title"], size)   # types and profiles: Jeff's pen style
@@ -986,7 +990,7 @@ def render_hypothesis(h):
 
 USER_CARD_BG = "#fafafa"   # user cards: almost white
 USER_KIND_LABELS = {"type": "User type", "profile": "User profile", "persona": "Proto-persona"}
-ORG_KIND_LABELS = {"type": "Organization type", "profile": "Organization profile"}
+ORG_KIND_LABELS = {"type": "Organization type", "profile": "Organization profile", "example": "Example organization"}
 
 
 def kind_name(u):
@@ -1045,7 +1049,7 @@ def render_user_card(u, base_dir):
                 f'<div class="utype-body">{f"<div class=upic>{pic}</div>" if pic else ""}'
                 f'<p>{inline_md(u["description"])}</p></div></div>')
         return f'<div class="uwrap" data-user="{E(u["title"])}">{label}{body}</div>'
-    if u["card"] == "persona":
+    if u["card"] in ("persona", "example"):
         name, utype = (u["name"] or u["title"]), (u["type"] if u["name"] else kind_label)
     else:
         name, utype = u["type"], kind_label
@@ -1059,11 +1063,11 @@ def render_user_card(u, base_dir):
     about = u["about"]
     if u["works_at"]:
         about = (about + "\n" if about else "") + "*works at:* " + u["works_at"]
-    if u["why"] and u["card"] in ("profile", "persona"):
+    if u["why"] and u["card"] in ("profile", "persona", "example"):
         about = (about + "\n" if about else "") + "*different because:* " + u["why"]   # its own line, never " · "
     others = "".join(f"<li>{('<strong>' + E(l) + ':</strong> ') if l else ''}{inline_md(v)}</li>" for l, v in u["other"])
     if u["kind"] == "organization":      # just a building and About, until we know what else belongs here
-        body = (f'<div class="ucard uprofile uorg{dc}"><div class="uhead">{head}</div><div class="ugrid">'
+        body = (f'<div class="ucard uprofile uorg{" uexample" if u["card"] == "example" else ""}{dc}"><div class="uhead">{head}</div><div class="ugrid">'
                 f'<div class="uq upic">{picture_html(u, base_dir, 130)}</div>{quad("About", about)}</div>'
                 f'{("<ul class=uother>" + others + "</ul>") if others else ""}</div>')
         return f'<div class="uwrap" data-user="{E(u["title"])}">{label}{body}</div>'
@@ -2088,7 +2092,7 @@ def whiteboard_elements(doc):
             picture(x + TW - 82, cy + 10, 72, hh - 20, u, els[el]["groups"][0])
             continue
         hq = extra
-        if u["card"] == "persona":
+        if u["card"] in ("persona", "example"):
             head = f"{(u['name'] or u['title']).upper()} — {u['type']}"
         else:
             kl = {"person": "", "system": "system", "agent": "AI agent", "organization": "organization"}[u["kind"]]
@@ -3381,7 +3385,7 @@ PROGRESS_CSS = """
 .uprofile{width:500px}.uprofile .ugrid{grid-template-rows:minmax(190px,auto) minmax(220px,auto)}
 .uprofile .upic{justify-content:flex-start;align-items:flex-start}.uprofile .upic svg{width:110px;height:auto}
 .uprofile.uorg .ugrid{grid-template-rows:minmax(170px,auto)}.uprofile.uorg .ugrid .uq:nth-child(1),.uprofile.uorg .ugrid .uq:nth-child(2){border-bottom:0}
-.uprofile.uorg .upic svg{width:100%;max-width:190px;height:auto}.uprofile .uq p{font-size:.78rem}.utype{width:200px;min-height:280px}.utype .utype-body{flex-direction:column;align-items:flex-start}
+.uprofile.uorg .upic svg{width:100%;max-width:190px;height:auto}.uprofile.uorg .upic svg.orgscene{max-width:none;border-radius:4px}.uprofile.uexample .ugrid{grid-template-columns:3fr 2fr}.uprofile .uq p{font-size:.78rem}.utype{width:200px;min-height:280px}.utype .utype-body{flex-direction:column;align-items:flex-start}
 svg.jfig{width:auto;max-width:100%}
 .blist{margin:.2rem 0 0;padding-left:1.1rem}.blist li{margin:.1rem 0}.nlist{list-style:none;margin:0;padding:0}
 section>h2{position:sticky;top:0;z-index:30;font-size:2rem;margin:1.6rem 0 .8rem;padding:.35rem 0;background:var(--paper);box-shadow:0 1px 0 var(--line);border:0}

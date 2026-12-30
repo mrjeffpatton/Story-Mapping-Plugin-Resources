@@ -1,6 +1,6 @@
 # Security notes: Story Mapping plugin, secure edition
 
-Version 0.19.1-secure. For the person reviewing this plugin before it's allowed in.
+Version 0.20.0-secure. For the person reviewing this plugin before it's allowed in.
 
 ## The short version
 
@@ -63,15 +63,15 @@ Every release of this edition is built by a script from the standard edition, an
 ## File checksums (SHA-256)
 
 ```
-31601c0ebed3b358f0499501a555b6156a6ee25b2e10e7c57279c2ce687009c6  .claude-plugin/plugin.json
+9aa79cd252ce181a60684c7698ee141b9b8fe3b28e09ede01f66a87f49acdbcd  .claude-plugin/plugin.json
 be4a51409ffa30efc563730b691c524995d23e3128c95cb725b6a6fcea1d3e56  LICENSE
-ad983987a3a04a8b4d5261efd26437b11185ec31190efd14c10d7bf9e22c6ec4  README.md
+e69162928a59f44b1a036fc03714248c8215a2819bccdced7dfde7e236067f91  README.md
 9a7075b658e69585d7297136758de984cbc13690b03e34b48042fa2e69fc4c7e  shared/art-style.md
-9884ca5da705dc1706604931df85846818a1d7d6dac15ed26f26a22c86b7c7b9  shared/book-guide.md
-8c4373c2e3c41e0a31d93151911c63b6bd5cc44593ac40d110d5fcb0e01cba21  shared/core-principles.md
+d392a95cb1cfb83e92a65e5a6d42958b2471ac9a8fbb8209ae32e4185e66ba59  shared/book-guide.md
+e41623a3a3ae0787955c4994701b307068b373e4cbf912ffeb305b29629d6658  shared/core-principles.md
 52ce1024f1e680f8170ed4c4b3eee48fe4ffe2b322fd1c5da6629a5054854af0  shared/examples/clinic-booking.comic.html
 684b2ab0eb10eed30799682c24b759e5516312ed9a08bff236ad21b710662127  shared/examples/clinic-booking.storymap.md
-ca6b417f985be10e58478654b57a4a27e8f418bf9d5a8d841f3332b5fd766273  shared/explanations.md
+83b9a8ccbdb3f5efea0094a0b078aa9768994566aa7a5f6f188690d83337d2ea  shared/explanations.md
 0e359cb82d51eee35724dff778f5514a9cf3e4da6778038c472265f846e1df67  shared/images/evidence-board.webp
 a4c10ebc68a066ed3c31968148d67b67bfc3a19e17b1c66d7f7f2b0f317fbdb6  shared/images/example-board-miro.png
 5ab1c5a1aa6db1a29c5b83d32b3487fa5600cc6b266d9b6fa05ee9244cfaf81a  shared/images/example-board-webpage.png
@@ -113,18 +113,18 @@ a5712240b6fbbc6fec4763fc70ab2ad8332726d0aecdd7df251cc653808a381a  shared/images/
 b7bcb5548a8a55ad6e78159f36f76f9799830dd7b0254ae86bbb1fbb00668d09  shared/images/team-at-the-wall-sketch.png
 1075e10af1d19c959e1b1488c44a8ae79d57b39982df5bbc52c4e152b206dd57  shared/images/type-profile-persona.png
 798eb73b01448424b2e3f52ae2c4d099f428238259a0961ff781dcb0ac11750e  shared/pen-style.md
-f7804aeb134a5888af9cdedde68979b36ee60a8322e9439e6d84a69e18217254  shared/scripts/jeff_figures.py
+282975b8982a86cf93618c0fed1cc24a82a164a58d89a9c895ac236d8968ae39  shared/scripts/jeff_figures.py
 992af196eef5722fb7a9fd12c2dc805dde30abcfe6876bff2bfdf1fec8e20717  shared/scripts/picture_page.py
-65227b89cf9e368e16725fc71b2d1bd62013285c77e2b4c6945d13a8d2ca3526  shared/scripts/render_map.py
+266c6b22cd0d9db6fde6d596491b8b03036bc35a8c656d4b103d316d85cc88ba  shared/scripts/render_map.py
 c43d0fecd76053f89a50b8dc7f6e8e394de40489efb79a7567fae04045a90918  shared/scripts/tracker.py
-ed6fe74da6609e25bb47e97befa6bacdc2afc9b2359bfd7d044c56b19d8397b7  shared/story-mapping-concepts.md
-48cb52dfd7a76f38fadfe08d46cea998f3f95d98cb5157bceed19e06a2f0460d  shared/storymap-file-format.md
+58c7a896334e5c5ee96b6bd7046ebeb88921b9590af1a296a764cafc78e39ece  shared/story-mapping-concepts.md
+e49dfc22de2eda9848393ea0d872a46b617740c911fc0318844fe1e73d92a7be  shared/storymap-file-format.md
 23c6ba16ee7bca087d329e1dd8e54b58b41046d54d2906aada55b59c3ec3ec4c  shared/templates/storymap-template.md
-19a0d4206f6426cc8e0a5cc845ae107a38ff88528bf987d53253c9552569cbf5  shared/visuals.md
-4f670b6b4a8a6720a85ed934c51847f9927b7d19ae5c75ed102a39e9a7c5106d  skills/build-the-backbone/SKILL.md
+fd371394db7bbede478a07d0fdc7cde0d06121b0edf9488d2d55491454303816  shared/visuals.md
+dbf76cfbb435ccffd735f63d3c18c3d4668e56c1f5ba3e3805114f4c7544e6c5  skills/build-the-backbone/SKILL.md
 0bb8ef82c20e15577f1a473660c179e009ec0c306433ff7e5f88b066436734e0  skills/envision-the-experience/SKILL.md
 c612af9a9218ccac896defe7eeb2361167e94850509c580bdbf633c83cffa2b4  skills/envision-the-experience/references/visual-formats.md
-2acac5c31aca943345f88522b309ce7391145e50ae6dc8219d744906d58b3fc2  skills/expand-the-map/SKILL.md
+3eb46137913040efca824a883ba7961098b32a24455cb420e035d26f4277bb00  skills/expand-the-map/SKILL.md
 359d8943c1fe035e300b439d532c27328378304189f13ee7a66b71babaca12b9  skills/explore-possible-solutions/SKILL.md
 23df2c7cc0555f14ba1f7dcec8dc44f8c3ce86c4af9b9783431a2e28dce719a4  skills/explore-possible-solutions/references/ideation.md
 8273fe8a6358bcb142c87726c124ea340cab79c12fb962527873cc5f6cc71961  skills/frame-the-story/SKILL.md
@@ -146,8 +146,8 @@ af0614f03b30c8d7892be62958455299239eb40af74e383b3dcc7acef72cfb2c  skills/story-m
 c123d2d4875151d2e36ef239b0679fb1b57f32dbb294ebd91ec62395b58fdf43  skills/story-mapping-guide/references/tour.md
 ae83581d73df3063c1eee8372740814381001b1dbd2dfea640afdd1000cb4f31  skills/test-risky-assumptions/SKILL.md
 dbf6e4fa1db6fc205a0ea4a516487d1041d45aed828a9223427e20fdedfbf9c0  skills/test-risky-assumptions/references/risk-and-testing.md
-f80abdc5385f174b1d3a8ecc17102a08c706969996eb07c3f8129f87d85cea67  skills/understand-users/SKILL.md
-7b6e4cfa540baff4fdfc379312490285d2612c7df7012cf3b2da00a67c5802b6  skills/understand-users/references/user-models.md
+e5cbfd2402a793a39ea4886f5fc44565a863001d3e747faf760a9f7524bb5efb  skills/understand-users/SKILL.md
+b4693ab5c8d0c76e7dcbf206ed57a11765c4ba783a9b692c82c3c3e722ef4b24  skills/understand-users/references/user-models.md
 ```
 
 (This file isn't in its own list.)

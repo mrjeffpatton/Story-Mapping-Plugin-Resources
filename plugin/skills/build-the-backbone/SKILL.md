@@ -43,6 +43,7 @@ Ask them to tell it: "The parent opens the app, then…?" Capture each step as a
 
 As they talk:
 - Turn nouns into verbs. If they say "calendar," ask what the person does with it ("choose a time"). If every card is a noun, explain they're making a feature list, not a story.
+- **Too early for what-abouts.** "But what about when…" is a good question at the wrong time. Write it down as a discussion, promise to come back to it in **expand-the-map**, and get to the end of the story.
 - **Listen for the joining words.** "And then they…" is the next step, to the right. "Or they might…" is an option or a detail, and goes underneath (**expand-the-map** picks it up). Read the row back with "and then" between the cards: if it sounds odd, something's missing or misplaced.
 - **Use the words their users use.** If the people doing it say "delivery" and the team says "class," the card says "delivery." When two people in the room use different words for one thing, stop and settle it. That's a hole you just found.
 - Reject vague verbs — "manage," "process," "handle," "use." Ask what the person is really trying to do.
