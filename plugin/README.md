@@ -105,7 +105,12 @@ shared/scripts/render_map.py      — HTML view and JSON export (Python 3, stand
 shared/scripts/tracker.py         — your usage record and dashboard
 ```
 
-Version 0.19.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.19.1. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.19.1
+*It turns out a book from 2014 was written in 2014.*
+- **Jeff today beats Jeff then.** Where his thinking has moved on since the book, the plugin follows what he says now, and can tell you what changed.
+- **One word removed.** It was harmless in English. English isn't the only language.
 
 ### What's new in 0.19.0
 *Claude finally read the book. All of it, in order, like nobody does.*

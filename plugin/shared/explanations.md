@@ -134,7 +134,7 @@ Say it once or twice, lightly: when someone asks what story mapping is or what t
 
 ## Users: types, profiles, and proto-personas
 
-*Sources: "Pragmatic Personas" (StickyMinds); User Story Mapping (ch. 1; ch. 14, which credits Lane Halley with organizational profiles).*
+*Sources: "Pragmatic Personas" (StickyMinds); User Story Mapping (ch. 1 and 14).*
 
 **You are not your user.** It's easy to design for yourself, or for whoever spoke loudest last week. Writing down who the users really are keeps us honest.
 

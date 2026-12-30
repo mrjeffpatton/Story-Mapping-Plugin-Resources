@@ -51,7 +51,7 @@ On the card, General information → **About**, Behavior → **Behavior**, Motiv
 
 ## Organization types and profiles
 
-*Jeff, 2026-12-29, and User Story Mapping ch. 14, where he credits his friend Lane Halley with the idea. For fun, she called them "orgzonas."*
+*Jeff, 2026-12-29. Organizational profiles are also in User Story Mapping (ch. 14), where Jeff credits Lane Halley for showing him how to write one as an example, the way you'd write a persona.*
 
 Sometimes what makes people different is the kind of organization they work for. People at a security-first organization may have the same job and goals as everyone else, but someone inside is wringing their hands about what Claude might share with the outside world. That changes what they need, so it changes the product.
 

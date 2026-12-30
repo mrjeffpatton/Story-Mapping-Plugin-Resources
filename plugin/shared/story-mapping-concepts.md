@@ -1,6 +1,6 @@
 # Story Mapping Concepts — Jeff Patton's vocabulary
 
-Use this as the shared vocabulary for every skill. Jeff Patton's book *User Story Mapping* (O'Reilly, 2014) takes precedence over any other source. If another author's idea isn't covered here, don't introduce it as part of story mapping without saying it comes from elsewhere.
+Use this as the shared vocabulary for every skill. **What Jeff says now comes first,** and this plugin holds his current thinking. After that come his newer articles, then his book *User Story Mapping* (O'Reilly, 2014), then anyone else. Where the book differs, `book-guide.md` says how. If another author's idea isn't covered here, don't introduce it as part of story mapping without saying it comes from elsewhere.
 
 ## Why we map
 

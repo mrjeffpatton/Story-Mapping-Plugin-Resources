@@ -1,7 +1,7 @@
 {
-  "version": "0.19.0",
+  "version": "0.19.1",
   "date": "2026-12-29",
-  "whats_new": "Claude finally read Jeff's book. All of it, in order, like nobody does.\n\nSo now it can bundle your 400 tiny backlog items back into a few worth talking about, grade your release before you ship it, and remind you about the dull bits everyone forgets while imagining the car chase. It will also tell you when something's too small to need a map. Jeff wrote a whole book about mapping, so that one took some courage.",
+  "whats_new": "It turns out a book from 2014 was written in 2014. Jeff has had a few thoughts since.\n\nWhere they differ, Claude now goes with what Jeff thinks today, and can tell you what changed. If you've got the book open to prove a point, bad news: the author disagrees with himself.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

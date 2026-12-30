@@ -1,6 +1,6 @@
 # Security notes: Story Mapping plugin, secure edition
 
-Version 0.19.0-secure. For the person reviewing this plugin before it's allowed in.
+Version 0.19.1-secure. For the person reviewing this plugin before it's allowed in.
 
 ## The short version
 
@@ -63,15 +63,15 @@ Every release of this edition is built by a script from the standard edition, an
 ## File checksums (SHA-256)
 
 ```
-06b70c93877d51838900889bf2e8ded3cfc7fab24188ce90b4b08fe2c85c75db  .claude-plugin/plugin.json
+31601c0ebed3b358f0499501a555b6156a6ee25b2e10e7c57279c2ce687009c6  .claude-plugin/plugin.json
 be4a51409ffa30efc563730b691c524995d23e3128c95cb725b6a6fcea1d3e56  LICENSE
-75a57904c4d96e9def0e0e050176c5f511d038190def30145054f00558d234d5  README.md
+ad983987a3a04a8b4d5261efd26437b11185ec31190efd14c10d7bf9e22c6ec4  README.md
 9a7075b658e69585d7297136758de984cbc13690b03e34b48042fa2e69fc4c7e  shared/art-style.md
-4fdb27d7c680a42ab8ef7af0efbb0ad6fd6ceb78d4b4463c2d2feb140c25be66  shared/book-guide.md
+9884ca5da705dc1706604931df85846818a1d7d6dac15ed26f26a22c86b7c7b9  shared/book-guide.md
 8c4373c2e3c41e0a31d93151911c63b6bd5cc44593ac40d110d5fcb0e01cba21  shared/core-principles.md
 52ce1024f1e680f8170ed4c4b3eee48fe4ffe2b322fd1c5da6629a5054854af0  shared/examples/clinic-booking.comic.html
 684b2ab0eb10eed30799682c24b759e5516312ed9a08bff236ad21b710662127  shared/examples/clinic-booking.storymap.md
-a627d9114310d336fec06e20535a4a598fb081544e87615faff1c5338749b09c  shared/explanations.md
+ca6b417f985be10e58478654b57a4a27e8f418bf9d5a8d841f3332b5fd766273  shared/explanations.md
 0e359cb82d51eee35724dff778f5514a9cf3e4da6778038c472265f846e1df67  shared/images/evidence-board.webp
 a4c10ebc68a066ed3c31968148d67b67bfc3a19e17b1c66d7f7f2b0f317fbdb6  shared/images/example-board-miro.png
 5ab1c5a1aa6db1a29c5b83d32b3487fa5600cc6b266d9b6fa05ee9244cfaf81a  shared/images/example-board-webpage.png
@@ -117,7 +117,7 @@ f7804aeb134a5888af9cdedde68979b36ee60a8322e9439e6d84a69e18217254  shared/scripts
 992af196eef5722fb7a9fd12c2dc805dde30abcfe6876bff2bfdf1fec8e20717  shared/scripts/picture_page.py
 65227b89cf9e368e16725fc71b2d1bd62013285c77e2b4c6945d13a8d2ca3526  shared/scripts/render_map.py
 c43d0fecd76053f89a50b8dc7f6e8e394de40489efb79a7567fae04045a90918  shared/scripts/tracker.py
-7721fb01551275d620ebf9dde7a614a502defc82f08d0d20bc2be541b2dfe377  shared/story-mapping-concepts.md
+ed6fe74da6609e25bb47e97befa6bacdc2afc9b2359bfd7d044c56b19d8397b7  shared/story-mapping-concepts.md
 48cb52dfd7a76f38fadfe08d46cea998f3f95d98cb5157bceed19e06a2f0460d  shared/storymap-file-format.md
 23c6ba16ee7bca087d329e1dd8e54b58b41046d54d2906aada55b59c3ec3ec4c  shared/templates/storymap-template.md
 19a0d4206f6426cc8e0a5cc845ae107a38ff88528bf987d53253c9552569cbf5  shared/visuals.md
@@ -147,7 +147,7 @@ c123d2d4875151d2e36ef239b0679fb1b57f32dbb294ebd91ec62395b58fdf43  skills/story-m
 ae83581d73df3063c1eee8372740814381001b1dbd2dfea640afdd1000cb4f31  skills/test-risky-assumptions/SKILL.md
 dbf6e4fa1db6fc205a0ea4a516487d1041d45aed828a9223427e20fdedfbf9c0  skills/test-risky-assumptions/references/risk-and-testing.md
 f80abdc5385f174b1d3a8ecc17102a08c706969996eb07c3f8129f87d85cea67  skills/understand-users/SKILL.md
-8ba8fa64151bf77aa3b35d3919989b439d851c0333a6e6a533dc331b20d0bc76  skills/understand-users/references/user-models.md
+7b6e4cfa540baff4fdfc379312490285d2612c7df7012cf3b2da00a67c5802b6  skills/understand-users/references/user-models.md
 ```
 
 (This file isn't in its own list.)
