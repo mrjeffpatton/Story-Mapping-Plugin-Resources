@@ -102,10 +102,15 @@ shared/examples/clinic-booking.comic.html    — its design comic's panels, show
 skills/story-mapping-guide/references/tour.md — the opening, the tour, the idea finder, starting in the middle
 skills/explore-possible-solutions/references/ideation.md — brainstorming, sketching, Crazy 8s, design studio, compare and contrast
 shared/scripts/render_map.py      — HTML view and JSON export (Python 3, standard library)
+shared/scripts/steps.py           — one name for each step, when counting
 shared/scripts/tracker.py         — your usage record and dashboard
 ```
 
-Version 0.20.0. Feedback and additions welcome: jpattonassociates.com
+Version 0.20.1. Feedback and additions welcome: jpattonassociates.com
+
+### What's new in 0.20.1
+*Turns out we'd been counting the same step under five different names.*
+- **Steps are counted under one name.** "expand," "Expand the map" and friends are the same thing again, in your usage dashboard and in Jeff's.
 
 ### What's new in 0.20.0
 *"Yes, that's right" is the most dangerous sentence in product development.*

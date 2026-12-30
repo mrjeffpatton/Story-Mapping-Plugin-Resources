@@ -1,6 +1,6 @@
 /**
  * Story Mapping Plugin — usage notes and usage counts → Google Sheet.
- * Plugin version: 0.20.0 (update this line with every release)
+ * Plugin version: 0.20.1 (update this line with every release)
  *
  * Usage counts (plugin v0.15.0): the plugin sends small anonymous events (shared/scripts/log_event.py) as
  * GET requests with t=event. Each one becomes a row on the "Events" tab. refreshSummary() rebuilds the
@@ -163,11 +163,53 @@ function tab(ss, name, headers) {
   return sh;
 }
 
+/** One name per step. The plugin sent short names for some ("expand", "users") before v0.20.1: they're put right here,
+ *  for new events and for rows already on the Events tab. Same table as the plugin's shared/scripts/steps.py. */
+const STEP_NAMES = {
+  'Get some context': ['context', 'get context'],
+  'Frame your idea': ['frame', 'framing', 'frame the story', 'frame the idea'],
+  'Frame the problem': ['frame problem', 'problem'],
+  'Frame the solution': ['frame solution', 'solution'],
+  'Explore possible solutions': ['explore solutions', 'explore', 'solutions'],
+  'Dig deeper on users': ['understand users', 'users', 'dig deeper'],
+  'Map the solution': ['map solution', 'build the backbone', 'backbone', 'map'],
+  'Expand the map': ['expand'],
+  'Create your release strategy': ['slice release strategy', 'slice a release strategy', 'release strategy', 'slice', 'releases'],
+  'Development strategy & build': ['plan development strategy', 'development strategy', 'development', 'dev', 'build', 'send to delivery', 'delivery'],
+  'Release and learn': ['learn'],
+  "Map your users' journey today": ['map todays journey', 'todays journey', 'journey'],
+  'Envision your solution': ['envision the experience', 'envision'],
+  'Identify metrics': ['metrics'],
+  'Test confidence & find your next best test': ['test confidence', 'test risky assumptions', 'confidence', 'risks']
+};
+function plainWords(s) {
+  return String(s || '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+const STEP_LOOKUP = (function () {
+  const o = {};
+  Object.keys(STEP_NAMES).forEach(function (step) {
+    [step].concat(STEP_NAMES[step]).forEach(function (n) { o[plainWords(n)] = step; });
+  });
+  return o;
+})();
+/** "expand:done" → "Expand the map:done". Anything it doesn't know is left alone. */
+function stepDetail(d) {
+  const at = String(d).indexOf(':');
+  const words = plainWords(at < 0 ? d : String(d).slice(0, at)).split(' ');
+  const rest = [];
+  while (words.length && !STEP_LOOKUP[words.join(' ')]) rest.unshift(words.pop());
+  if (!words.length) return d;
+  const status = plainWords(rest.join(' ') + ' ' + (at < 0 ? '' : String(d).slice(at + 1)));
+  return STEP_LOOKUP[words.join(' ')] + ':' + (/\b(done|reached)\b/.test(status) ? 'done'
+    : /\b(satisficed|good enough)\b/.test(status) ? 'satisficed' : 'started');
+}
+
 function logEvent(q) {
   const ev = plain(q.e, 30);
   if (EVENT_NAMES.indexOf(ev) < 0) return reply({ ok: false, error: 'unknown event' });
   // card_backs carries counts only, like "cards=87;with_back=74;why=2/0": a little longer, with = ; / allowed
-  const d = ev === 'card_backs' ? String(q.d || '').replace(/[^A-Za-z0-9=;\/:._-]/g, '').slice(0, 300) : clip(plain(q.d, 60), 60);
+  let d = ev === 'card_backs' ? String(q.d || '').replace(/[^A-Za-z0-9=;\/:._-]/g, '').slice(0, 300) : clip(plain(q.d, 60), 60);
+  if (ev === 'step_progress') d = stepDetail(d);
   const row = [new Date(), ev, d, plain(q.s, 20), plain(q.m, 20), plain(q.v, 20), plain(q.h, 20)];
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -186,7 +228,8 @@ function refreshSummary() {
   const data = ev.getLastRow() > 1 ? ev.getRange(2, 1, ev.getLastRow() - 1, 7).getValues() : [];
   const rows = data.map(function (r) {
     return { t: new Date(r[0]), e: String(r[1]), d: String(r[2]), s: String(r[3]), m: String(r[4]), v: String(r[5]), h: String(r[6]) };
-  }).filter(function (r) { return !isNaN(r.t) && r.s; }).sort(function (a, b) { return a.t - b.t; });
+  }).map(function (r) { if (r.e === 'step_progress') r.d = stepDetail(r.d); return r; })
+    .filter(function (r) { return !isNaN(r.t) && r.s && r.h !== 'test'; }).sort(function (a, b) { return a.t - b.t; });
 
   const uniq = function (list) { return Object.keys(list.reduce(function (o, x) { if (x) o[x] = 1; return o; }, {})); };
   const count = function (pred, key) { return uniq(rows.filter(pred).map(function (r) { return r[key]; })).length; };

@@ -147,6 +147,13 @@ def send(event, detail="", map_file=None, session_id=None, dry_run=False):
     if event not in EVENTS:
         out["reason"] = "unknown event"
         return out
+    if event == "step_progress":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from steps import step_detail
+        detail = step_detail(detail)
+        if not detail:
+            out["reason"] = "unknown step"
+            return out
     if os.environ.get("STORY_MAPPING_NO_COUNTING"):
         out["reason"] = "counting off (STORY_MAPPING_NO_COUNTING)"
         return out

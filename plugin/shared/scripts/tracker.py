@@ -41,6 +41,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from steps import STEPS, step_detail  # noqa: E402
+
 LOG, PAGE, COPY = "story-mapping-usage.jsonl", "story-mapping-usage.html", "story-mapping-usage-to-share.html"
 PENDING = Path(tempfile.gettempdir()) / "story-mapping-usage-pending.jsonl"
 BREAK_MINUTES = 30      # a longer gap is a break, not time spent
@@ -136,6 +138,11 @@ def record(event, detail, map_file, folder, session):
         if skill not in SKILLS or (event == "skill_end" and what not in ("reached", "good-enough", "stopped")) \
                 or (event == "skill_win" and what not in WINS):
             return {"saved": False, "reason": f"unknown detail for {event}: {detail}"}
+    if event == "step_progress":
+        fixed = step_detail(detail)
+        if not fixed:
+            return {"saved": False, "reason": f"unknown step: {detail}. Use one of: " + "; ".join(STEPS)}
+        detail = fixed
     folder = Path(map_file).resolve().parent if map_file else Path(folder) if folder else None
     target = folder / LOG if folder else PENDING
     session = clean(session, 20)

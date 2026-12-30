@@ -549,7 +549,7 @@ Jeff's rule: every product should track its use and its outcomes, and this plugi
 | `skill_start` | every time a skill starts (§0) | the skill's name, e.g. `build-the-backbone` |
 | `skill_end` | every time a skill ends (§11), or they leave it for another | `<skill>:reached` (they confirmed the result its **Track it** line names), `<skill>:good-enough` (they satisficed), `<skill>:stopped` (they left before either) |
 | `skill_win` | the moment something really changes because of a skill | `<skill>:<what>`, from the list below |
-| `step_progress` | a dot on the progress map changes (§11c) | `<step>:<started, satisficed or done>` |
+| `step_progress` | a dot on the progress map changes (§11c) | `<step>:<started, satisficed or done>`, with the step's full name from the progress map: `Expand the map:done`, not `expand:done` |
 | `whiteboard_shared` | *share-to-whiteboard* finishes | `web-page`, `miro`, `figjam`, `mural`, `other` |
 | `pace` | Claude sets or the person picks their pace (§3) | `get-going` or `think-it-through` |
 

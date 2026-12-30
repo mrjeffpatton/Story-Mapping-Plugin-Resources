@@ -1,6 +1,6 @@
 # Security notes: Story Mapping plugin, secure edition
 
-Version 0.20.0-secure. For the person reviewing this plugin before it's allowed in.
+Version 0.20.1-secure. For the person reviewing this plugin before it's allowed in.
 
 ## The short version
 
@@ -63,12 +63,12 @@ Every release of this edition is built by a script from the standard edition, an
 ## File checksums (SHA-256)
 
 ```
-9aa79cd252ce181a60684c7698ee141b9b8fe3b28e09ede01f66a87f49acdbcd  .claude-plugin/plugin.json
+a30b57407fcfacd1c5091e6cdbdc46d165348ec4e3b58f27d55217dc13ade748  .claude-plugin/plugin.json
 be4a51409ffa30efc563730b691c524995d23e3128c95cb725b6a6fcea1d3e56  LICENSE
-e69162928a59f44b1a036fc03714248c8215a2819bccdced7dfde7e236067f91  README.md
+c3a98ab6bae824bc1748367778678ec3cce7e686176ba96dbe788286a3759a2a  README.md
 9a7075b658e69585d7297136758de984cbc13690b03e34b48042fa2e69fc4c7e  shared/art-style.md
 d392a95cb1cfb83e92a65e5a6d42958b2471ac9a8fbb8209ae32e4185e66ba59  shared/book-guide.md
-e41623a3a3ae0787955c4994701b307068b373e4cbf912ffeb305b29629d6658  shared/core-principles.md
+cb9bd1f8a62a11ee8b2ebd83974a382c06eb073bedbb30f219dea23ef223db7e  shared/core-principles.md
 52ce1024f1e680f8170ed4c4b3eee48fe4ffe2b322fd1c5da6629a5054854af0  shared/examples/clinic-booking.comic.html
 684b2ab0eb10eed30799682c24b759e5516312ed9a08bff236ad21b710662127  shared/examples/clinic-booking.storymap.md
 83b9a8ccbdb3f5efea0094a0b078aa9768994566aa7a5f6f188690d83337d2ea  shared/explanations.md
@@ -116,7 +116,8 @@ b7bcb5548a8a55ad6e78159f36f76f9799830dd7b0254ae86bbb1fbb00668d09  shared/images/
 282975b8982a86cf93618c0fed1cc24a82a164a58d89a9c895ac236d8968ae39  shared/scripts/jeff_figures.py
 992af196eef5722fb7a9fd12c2dc805dde30abcfe6876bff2bfdf1fec8e20717  shared/scripts/picture_page.py
 266c6b22cd0d9db6fde6d596491b8b03036bc35a8c656d4b103d316d85cc88ba  shared/scripts/render_map.py
-c43d0fecd76053f89a50b8dc7f6e8e394de40489efb79a7567fae04045a90918  shared/scripts/tracker.py
+fdebb9a4a965c570b76be1b2749b064ab9095f16c8d2bd119d1e46c55b8a4703  shared/scripts/steps.py
+be665e31532e1bf67ab5b068dfbf9aea4e3c356e490a3f9ecb5a92115c00c9ac  shared/scripts/tracker.py
 58c7a896334e5c5ee96b6bd7046ebeb88921b9590af1a296a764cafc78e39ece  shared/story-mapping-concepts.md
 e49dfc22de2eda9848393ea0d872a46b617740c911fc0318844fe1e73d92a7be  shared/storymap-file-format.md
 23c6ba16ee7bca087d329e1dd8e54b58b41046d54d2906aada55b59c3ec3ec4c  shared/templates/storymap-template.md

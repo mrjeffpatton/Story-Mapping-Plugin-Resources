@@ -1,7 +1,7 @@
 {
-  "version": "0.20.0",
+  "version": "0.20.1",
   "date": "2026-12-29",
-  "whats_new": "\"Yes, that's right\" is the most dangerous sentence in product development. People nod at words and picture different things.\n\nSo Claude now checks with an example instead of parroting you. It also admits that when you come back another day, it wasn't there: it only has the vacation photos. And you can now invent an example company, complete with a sign and someone waving out front. Nobody knows who they're waving at.",
+  "whats_new": "A small one. Jeff teaches people to measure things, then found his plugin had been counting the same step under five different names. Now it's one.\n\nNothing you'll notice, except that your usage dashboard adds up.",
   "download": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/",
   "claude_code": "/plugin marketplace update story-mapping"
 }

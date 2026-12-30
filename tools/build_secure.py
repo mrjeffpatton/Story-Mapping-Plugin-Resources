@@ -298,7 +298,7 @@ def front(b, version):
 # ---------------------------------------------------------------- the check
 
 STDLIB_OK = {"argparse", "ast", "base64", "collections", "datetime", "hashlib", "html", "json", "math", "mimetypes",
-             "os", "pathlib", "random", "re", "secrets", "sys", "tempfile", "zlib", "render_map", "jeff_figures"}
+             "os", "pathlib", "random", "re", "secrets", "sys", "tempfile", "zlib", "render_map", "jeff_figures", "steps"}
 URL_OK = {"http://www.w3.org/2000/svg"}        # the SVG format's name, not an address anything visits
 BANNED = [r"urllib", r"http\.client", r"\bsocket\b", r"\bsubprocess\b", r"os\.(system|popen|exec\w*|spawn\w*)", r"\beval\(", r"\bexec\(", r"__import__", r"importlib",
           r"\bfetch\(", r"XMLHttpRequest", r"WebSocket", r"EventSource", r"sendBeacon", r"window\.open", r"window\.claude",
